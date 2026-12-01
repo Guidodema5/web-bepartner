@@ -6,14 +6,15 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Check, ArrowRight, Loader2 } from 'lucide-react'
 import { IconoWhatsApp, WHATSAPP_URL } from './Llamado'
 
-// Las claves son las columnas de la planilla de contactos (docs/apps-script-contactos.gs): "desafio" guarda el rubro y
-// "invierte_ads" cuánto invierte hoy en anuncios (Guido, 04/11/2026: formulario para negocios de servicios).
+// Las claves son las columnas de la planilla de contactos (docs/apps-script-contactos.gs): "desafio" guarda el rubro,
+// "url_tienda" el Instagram del negocio (01/12/2026) e "invierte_ads" cuánto invierte hoy en anuncios (Guido, 04/11/2026: formulario para negocios de servicios).
 type FormData = {
   nombre: string
   telefono: string
   email: string
   desafio: string
   invierte_ads: string
+  url_tienda: string
 }
 
 // Tipo de negocio (Guido, 24/11/2026): filtra y muestra de qué ángulo viene cada contacto. Se guarda en "desafio".
@@ -153,6 +154,9 @@ export default function CTAForm() {
                       ))}
                     </select>
                     {error(errors.desafio?.message)}
+                  </div>
+                  <div>
+                    <input {...register('url_tienda')} placeholder="Instagram de tu negocio (opcional)" className={inputClass} />
                   </div>
                   <div>
                     <select {...register('invierte_ads', { required: 'Elegí una opción' })} defaultValue="" className={inputClass}>

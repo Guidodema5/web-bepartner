@@ -12,8 +12,9 @@ function comoTexto(valor: string) {
 }
 
 // Link para escribirle por WhatsApp con un clic (Guido, 01/12/2026). Los números argentinos se pasan al formato de
-// WhatsApp: 54 + 9 + código de área + número, sin el 0 del código ni el 15. Va en la columna "url_tienda", que la
-// oferta de servicios no usa.
+// WhatsApp: 54 + 9 + código de área + número, sin el 0 del código ni el 15.
+// Las columnas de la planilla quedaron de la oferta de tiendas; con la de servicios se reaprovechan (01/12/2026):
+// "url_tienda" guarda el Instagram del negocio, "facturacion" el link de WhatsApp y "desafio" el tipo de negocio.
 function linkWhatsApp(telefono: string) {
   let n = telefono.replace(/\D/g, '')
   if (!n) return ''
@@ -55,7 +56,7 @@ export async function POST(req: Request) {
   if (!fila.email && !fila.telefono) {
     return NextResponse.json({ ok: false }, { status: 400 })
   }
-  fila.url_tienda = linkWhatsApp(fila.telefono)
+  fila.facturacion = linkWhatsApp(fila.telefono)
   // Oferta para negocios de servicios (04/11/2026): calificado = ya invierte en anuncios.
   fila.calificado = fila.invierte_ads && fila.invierte_ads !== 'todavia_no' ? 'si' : 'no'
 
