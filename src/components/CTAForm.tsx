@@ -17,13 +17,13 @@ type FormData = {
   url_tienda: string
 }
 
-// Tipo de negocio (Guido, 24/11/2026): filtra y muestra de qué ángulo viene cada contacto. Se guarda en "desafio".
-const tiposDeNegocio = [
-  'Inmobiliaria',
-  'Mayorista o distribuidora',
-  'Servicios (estudio, consultora, salud, oficios)',
-  'Empresa B2B',
-  'Tienda online',
+// Objetivo (Guido, 01/12/2026: reemplaza al tipo de negocio). Se guarda en la columna "desafio" de la planilla, que
+// ahora se llama "objetivo".
+const objetivos = [
+  'Conseguir más clientes',
+  'Que me consulten clientes más calificados',
+  'Dejar de depender del boca en boca y los referidos',
+  'Que mi publicidad rinda más',
   'Otro',
 ]
 
@@ -147,9 +147,9 @@ export default function CTAForm() {
                     {error(errors.email?.message)}
                   </div>
                   <div>
-                    <select {...register('desafio', { required: 'Elegí qué tipo de negocio tenés' })} defaultValue="" className={inputClass}>
-                      <option value="" disabled>¿Qué tipo de negocio tenés?</option>
-                      {tiposDeNegocio.map((t) => (
+                    <select {...register('desafio', { required: 'Elegí tu objetivo' })} defaultValue="" className={inputClass}>
+                      <option value="" disabled>¿Cuál es tu objetivo?</option>
+                      {objetivos.map((t) => (
                         <option key={t} value={t}>{t}</option>
                       ))}
                     </select>
