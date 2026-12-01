@@ -156,7 +156,8 @@ export default function CTAForm() {
                     {error(errors.desafio?.message)}
                   </div>
                   <div>
-                    <input {...register('url_tienda')} placeholder="Instagram de tu negocio (opcional)" className={inputClass} />
+                    <input {...register('url_tienda', { required: 'Tu Instagram es obligatorio' })} placeholder="Instagram de tu negocio" className={inputClass} />
+                    {error(errors.url_tienda?.message)}
                   </div>
                   <div>
                     <select {...register('invierte_ads', { required: 'Elegí una opción' })} defaultValue="" className={inputClass}>
