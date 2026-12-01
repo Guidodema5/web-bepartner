@@ -113,7 +113,7 @@ export default function CTAForm() {
                 transition={{ duration: 0.3 }}
                 className="p-6 sm:p-8"
               >
-                <h3 className="text-xl font-semibold text-text-heading">Diagnóstico de tu negocio</h3>
+                <h3 className="text-xl font-semibold text-text-heading">Completá tus datos y vemos si nuestro sistema es para vos</h3>
 
                 <form onSubmit={handleSubmit(onSubmit)} className="mt-5 flex flex-col gap-3">
                   <div>
