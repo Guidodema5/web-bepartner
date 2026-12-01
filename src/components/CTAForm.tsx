@@ -17,15 +17,9 @@ type FormData = {
   url_tienda: string
 }
 
-// Objetivo (Guido, 01/12/2026: reemplaza al tipo de negocio). Se guarda en la columna "desafio" de la planilla, que
-// ahora se llama "objetivo".
-const objetivos = [
-  'Conseguir más clientes',
-  'Que me consulten clientes más calificados',
-  'Dejar de depender del boca en boca y los referidos',
-  'Que mi publicidad rinda más',
-  'Otro',
-]
+// Clientes nuevos por mes hoy (Guido, 01/12/2026: reemplaza al objetivo, que todos contestaban igual). Muestra si ya
+// venden y de qué tamaño son. Se guarda en la columna "desafio" de la planilla, que se llama "clientes_por_mes".
+const clientesPorMes = ['Menos de 5', 'De 5 a 20', 'Más de 20']
 
 // Un solo paso (Guido, 29/10/2026): la persona deja sus datos (se guardan en el Google Sheet) y Bepartner le escribe
 // para coordinar la llamada. Sin calendario: la barrera de entrada tiene que ser baja para conseguir el contacto.
@@ -147,9 +141,9 @@ export default function CTAForm() {
                     {error(errors.email?.message)}
                   </div>
                   <div>
-                    <select {...register('desafio', { required: 'Elegí tu objetivo' })} defaultValue="" className={inputClass}>
-                      <option value="" disabled>¿Cuál es tu objetivo?</option>
-                      {objetivos.map((t) => (
+                    <select {...register('desafio', { required: 'Elegí una opción' })} defaultValue="" className={inputClass}>
+                      <option value="" disabled>¿Cuántos clientes nuevos cerrás por mes hoy?</option>
+                      {clientesPorMes.map((t) => (
                         <option key={t} value={t}>{t}</option>
                       ))}
                     </select>
