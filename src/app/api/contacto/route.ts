@@ -11,6 +11,28 @@ function comoTexto(valor: string) {
   return /^[=+\-@0-9]/.test(valor) ? `'${valor}` : valor
 }
 
+// Link para escribirle por WhatsApp con un clic (Guido, 01/12/2026). Los números argentinos se pasan al formato de
+// WhatsApp: 54 + 9 + código de área + número, sin el 0 del código ni el 15. Va en la columna "url_tienda", que la
+// oferta de servicios no usa.
+function linkWhatsApp(telefono: string) {
+  let n = telefono.replace(/\D/g, '')
+  if (!n) return ''
+  const esArgentino = !telefono.trim().startsWith('+') || n.startsWith('54')
+  if (!esArgentino) return `https://wa.me/${n}`
+  if (n.startsWith('54')) n = n.slice(2)
+  if (n.startsWith('9') && n.length === 11) n = n.slice(1)
+  if (n.startsWith('0')) n = n.slice(1)
+  if (n.length === 12) {
+    for (const area of [2, 3, 4]) {
+      if (n.slice(area, area + 2) === '15') {
+        n = n.slice(0, area) + n.slice(area + 2)
+        break
+      }
+    }
+  }
+  return n.length === 10 ? `https://wa.me/549${n}` : `https://wa.me/54${n}`
+}
+
 export async function POST(req: Request) {
   const url = process.env.SHEET_WEBHOOK_URL
   if (!url) {
@@ -33,6 +55,7 @@ export async function POST(req: Request) {
   if (!fila.email && !fila.telefono) {
     return NextResponse.json({ ok: false }, { status: 400 })
   }
+  fila.url_tienda = linkWhatsApp(fila.telefono)
   // Oferta para negocios de servicios (04/11/2026): calificado = ya invierte en anuncios.
   fila.calificado = fila.invierte_ads && fila.invierte_ads !== 'todavia_no' ? 'si' : 'no'
 
