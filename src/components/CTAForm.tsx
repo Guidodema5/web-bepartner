@@ -15,11 +15,16 @@ type FormData = {
   desafio: string
   invierte_ads: string
   url_tienda: string
+  facturacion: string
 }
 
 // Clientes nuevos por mes hoy (Guido, 01/12/2026: reemplaza al objetivo, que todos contestaban igual). Muestra si ya
 // venden y de qué tamaño son. Se guarda en la columna "desafio" de la planilla, que se llama "clientes_por_mes".
 const clientesPorMes = ['Menos de 5', 'De 5 a 20', 'Más de 20']
+
+// Tipo de negocio (Guido, 02/12/2026): filtra y muestra de qué rubro viene cada contacto. Se guarda en la columna
+// "facturacion" de la planilla (libre desde que el WhatsApp va en la del teléfono), que se llama "tipo_negocio".
+const tiposDeNegocio = ['Inmobiliaria o agente', 'Mayorista o distribuidora', 'Fábrica', 'Negocio de servicios', 'Empresa B2B', 'Tienda online', 'Otro']
 
 // Un solo paso (Guido, 29/10/2026): la persona deja sus datos (se guardan en el Google Sheet) y Bepartner le escribe
 // para coordinar la llamada. Sin calendario: la barrera de entrada tiene que ser baja para conseguir el contacto.
@@ -139,6 +144,15 @@ export default function CTAForm() {
                       className={inputClass}
                     />
                     {error(errors.email?.message)}
+                  </div>
+                  <div>
+                    <select {...register('facturacion', { required: 'Elegí qué tipo de negocio tenés' })} defaultValue="" className={inputClass}>
+                      <option value="" disabled>¿Qué tipo de negocio tenés?</option>
+                      {tiposDeNegocio.map((t) => (
+                        <option key={t} value={t}>{t}</option>
+                      ))}
+                    </select>
+                    {error(errors.facturacion?.message)}
                   </div>
                   <div>
                     <select {...register('desafio', { required: 'Elegí una opción' })} defaultValue="" className={inputClass}>
