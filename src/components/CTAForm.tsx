@@ -24,7 +24,7 @@ const clientesPorMes = ['Menos de 5', 'De 5 a 20', 'Más de 20']
 
 // Tipo de negocio (Guido, 02/12/2026): filtra y muestra de qué rubro viene cada contacto. Se guarda en la columna
 // "facturacion" de la planilla (libre desde que el WhatsApp va en la del teléfono), que se llama "tipo_negocio".
-const tiposDeNegocio = ['Inmobiliaria o agente', 'Mayorista o distribuidora', 'Fábrica', 'Negocio de servicios', 'Empresa B2B', 'Tienda online', 'Otro']
+const tiposDeNegocio = ['Inmobiliaria o agente', 'Mayorista o distribuidora', 'Fábrica', 'Negocio de servicios', 'Empresa B2B', 'Otro']
 
 // Un solo paso (Guido, 29/10/2026): la persona deja sus datos (se guardan en el Google Sheet) y Bepartner le escribe
 // para coordinar la llamada. Sin calendario: la barrera de entrada tiene que ser baja para conseguir el contacto.
