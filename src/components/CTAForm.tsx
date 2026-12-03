@@ -107,6 +107,16 @@ export default function CTAForm() {
                 className="p-6 sm:p-8"
               >
                 <h3 className="text-xl font-semibold text-text-heading">Completá tus datos y vemos si nuestro sistema es para vos</h3>
+                {/* Filtro antes del formulario (Guido, 03/12/2026): solo negocios estables, que ya venden y tienen Instagram. */}
+                <div className="mt-3 rounded-xl bg-surface-card-2 px-4 py-3 text-[13.5px] leading-relaxed text-text-secondary">
+                  <p className="font-medium text-text-heading">Trabajamos con negocios que ya están en marcha:</p>
+                  <ul className="mt-1.5 space-y-1">
+                    <li>✓ Ya tenés clientes y vendés todos los meses.</li>
+                    <li>✓ Tenés tu Instagram activo.</li>
+                    <li>✓ Querés crecer con un sistema, no probar suerte.</li>
+                  </ul>
+                  <p className="mt-1.5">Si recién estás arrancando, todavía no es el momento.</p>
+                </div>
 
                 <form onSubmit={handleSubmit(onSubmit)} className="mt-5 flex flex-col gap-3">
                   <div>
