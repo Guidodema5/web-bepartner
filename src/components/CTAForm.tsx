@@ -84,7 +84,7 @@ export default function CTAForm() {
           <h2 className="mt-5 font-display text-3xl font-semibold tracking-tight text-noche-texto sm:text-4xl lg:text-5xl">
             Contactanos
           </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-lg text-noche-suave">
+          <p className="mx-auto mt-4 max-w-2xl text-lg font-medium text-noche-texto">
             Si tu negocio ya vende todos los meses, tenés tu Instagram activo y querés sumar clientes calificados con un sistema, dejanos tus datos y coordinamos una llamada de diagnóstico de 10 minutos para ver si te podemos ayudar. Si no es así, te lo decimos.
           </p>
         </motion.div>
@@ -106,9 +106,8 @@ export default function CTAForm() {
                 transition={{ duration: 0.3 }}
                 className="p-6 sm:p-8"
               >
-                <h3 className="text-xl font-semibold text-text-heading">Completá tus datos y vemos si nuestro sistema es para vos</h3>
 
-                <form onSubmit={handleSubmit(onSubmit)} className="mt-5 flex flex-col gap-3">
+                <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-3">
                   <div>
                     <input {...register('nombre', { required: 'Tu nombre es obligatorio' })} placeholder="Nombre" className={inputClass} />
                     {error(errors.nombre?.message)}
