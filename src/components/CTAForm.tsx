@@ -85,7 +85,7 @@ export default function CTAForm() {
             Contactanos
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-noche-suave">
-            Si tu negocio ya vende todos los meses, tenés tu Instagram activo y querés sumar clientes calificados con un sistema, dejanos tus datos y coordinamos un diagnóstico para ver si aplica a tu caso. Si vemos que no te podemos ayudar, te lo decimos.
+            Si tu negocio ya vende todos los meses, tenés tu Instagram activo y querés sumar clientes calificados con un sistema, dejanos tus datos y coordinamos una llamada de diagnóstico de 10 minutos para ver si te podemos ayudar. Si no es así, te lo decimos.
           </p>
         </motion.div>
 
