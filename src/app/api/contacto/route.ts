@@ -14,7 +14,7 @@ function comoTexto(valor: string) {
 // Link para escribirle por WhatsApp con un clic (Guido, 01/12/2026). Los números argentinos se pasan al formato de
 // WhatsApp: 54 + 9 + código de área + número, sin el 0 del código ni el 15.
 // Las columnas de la planilla quedaron de la oferta de tiendas; con la de servicios se reaprovechan (01/12/2026):
-// "url_tienda" guarda el Instagram del negocio, "facturacion" guarda el tipo de negocio y "desafio" guarda cuántos clientes nuevos cierra por mes.
+// "url_tienda" guarda el Instagram del negocio, "facturacion" guarda el tipo de negocio. "desafio" ya no se usa (02/12/2026).
 function linkWhatsApp(telefono: string) {
   let n = telefono.replace(/\D/g, '')
   if (!n) return ''

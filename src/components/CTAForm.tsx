@@ -6,21 +6,15 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Check, ArrowRight, Loader2 } from 'lucide-react'
 import { IconoWhatsApp, WHATSAPP_URL } from './Llamado'
 
-// Las claves son las columnas de la planilla de contactos (docs/apps-script-contactos.gs): "desafio" guarda el rubro,
-// "url_tienda" el Instagram del negocio (01/12/2026) e "invierte_ads" cuánto invierte hoy en anuncios (Guido, 04/11/2026: formulario para negocios de servicios).
+// Las claves son las columnas de la planilla de contactos (docs/apps-script-contactos.gs): "url_tienda" el Instagram del negocio (01/12/2026) e "invierte_ads" cuánto invierte hoy en anuncios (Guido, 04/11/2026: formulario para negocios de servicios).
 type FormData = {
   nombre: string
   telefono: string
   email: string
-  desafio: string
   invierte_ads: string
   url_tienda: string
   facturacion: string
 }
-
-// Clientes nuevos por mes hoy (Guido, 01/12/2026: reemplaza al objetivo, que todos contestaban igual). Muestra si ya
-// venden y de qué tamaño son. Se guarda en la columna "desafio" de la planilla, que se llama "clientes_por_mes".
-const clientesPorMes = ['Menos de 5', 'De 5 a 20', 'Más de 20']
 
 // Tipo de negocio (Guido, 02/12/2026): filtra y muestra de qué rubro viene cada contacto. Se guarda en la columna
 // "facturacion" de la planilla (libre desde que el WhatsApp va en la del teléfono), que se llama "tipo_negocio".
@@ -153,15 +147,6 @@ export default function CTAForm() {
                       ))}
                     </select>
                     {error(errors.facturacion?.message)}
-                  </div>
-                  <div>
-                    <select {...register('desafio', { required: 'Elegí una opción' })} defaultValue="" className={inputClass}>
-                      <option value="" disabled>¿Cuántos clientes nuevos cerrás por mes hoy?</option>
-                      {clientesPorMes.map((t) => (
-                        <option key={t} value={t}>{t}</option>
-                      ))}
-                    </select>
-                    {error(errors.desafio?.message)}
                   </div>
                   <div>
                     <input {...register('url_tienda', { required: 'Tu Instagram es obligatorio' })} placeholder="Instagram de tu negocio" className={inputClass} />
