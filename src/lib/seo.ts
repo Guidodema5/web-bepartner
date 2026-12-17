@@ -6,7 +6,7 @@ export const ID_ORGANIZACION = `${SITIO}/#organizacion`
 export const ID_AUTOR = `${SITIO}/autor/guido-demaria#persona`
 
 export const DESCRIPCION_EMPRESA =
-  'Agencia especializada en leads: conseguimos clientes calificados todos los meses con anuncios en Meta y Google para negocios de servicios, mayoristas e inmobiliarias.'
+  'Agencia que consigue clientes calificados con publicidad digital para mayoristas, distribuidores, fábricas e inmobiliarias. Nos enfocamos en tus ventas, no en la cantidad de consultas.'
 
 export const organizacion = {
   '@type': 'ProfessionalService',
@@ -19,15 +19,13 @@ export const organizacion = {
   email: 'agencia.bepartner@gmail.com',
   telephone: '+54 9 11 4470-9617',
   areaServed: { '@type': 'Country', name: 'Argentina' },
-  priceRange: 'Fee mensual fijo',
   serviceType: [
-    'Generación de leads calificados',
+    'Clientes calificados con publicidad digital',
+    'Clientes para mayoristas, distribuidores y fábricas',
+    'Clientes para agentes e inmobiliarias',
     'Publicidad en Meta Ads y Google Ads',
-    'Leads para inmobiliarias',
-    'Clientes para mayoristas y fábricas',
-    'Leads para empresas de servicios',
   ],
-  knowsAbout: ['Generación de leads', 'Leads calificados', 'Meta Ads', 'Google Ads', 'Formularios de clientes potenciales', 'Costo por lead'],
+  knowsAbout: ['Clientes calificados', 'Publicidad digital', 'Meta Ads', 'Google Ads', 'Venta mayorista', 'Marketing inmobiliario'],
   founder: { '@id': ID_AUTOR },
   sameAs: ['https://www.instagram.com/bepartner.lat/'],
 }
@@ -39,7 +37,7 @@ export const autor = {
   url: `${SITIO}/autor/guido-demaria`,
   jobTitle: 'Fundador de Bepartner',
   worksFor: { '@id': ID_ORGANIZACION },
-  knowsAbout: ['Generación de leads', 'Meta Ads', 'Google Ads', 'Marketing para negocios de servicios'],
+  knowsAbout: ['Clientes calificados', 'Meta Ads', 'Google Ads', 'Publicidad para mayoristas e inmobiliarias'],
 }
 
 export const migas = (items: { nombre: string; url: string }[]) => ({

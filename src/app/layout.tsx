@@ -11,24 +11,21 @@ export const metadata: Metadata = {
   // La dirección oficial es con www: bepartner.lat redirige ahí (Vercel).
   metadataBase: new URL('https://www.bepartner.lat'),
   title: {
-    default: 'Bepartner | Agencia de leads calificados',
+    default: 'Bepartner | Clientes calificados con publicidad digital',
     template: '%s | Bepartner',
   },
   description:
-    'Agencia especializada en leads: conseguí clientes calificados todos los meses con anuncios en Meta y Google. Para negocios de servicios, mayoristas e inmobiliarias.',
+    'Agencia que consigue clientes calificados con publicidad digital para mayoristas, distribuidores, fábricas e inmobiliarias. Nos enfocamos en tus ventas, no en la cantidad de consultas.',
   keywords: [
-    'agencia de marketing para negocios de servicios',
-    'conseguir clientes con anuncios',
-    'leads calificados',
-    'contactos calificados',
-    'publicidad para empresas de servicios',
-    'meta ads argentina',
-    'google ads argentina',
-    'agencia de publicidad digital argentina',
+    'clientes calificados',
+    'conseguir clientes con publicidad',
     'publicidad para mayoristas',
-    'generación de leads',
-    'agencia de leads',
-    'leads para inmobiliarias',
+    'publicidad para distribuidores',
+    'publicidad para fábricas',
+    'clientes para inmobiliarias',
+    'publicidad para agentes inmobiliarios',
+    'agencia de publicidad digital argentina',
+    'meta ads argentina',
     'clientes mayoristas',
   ],
   authors: [{ name: 'Bepartner', url: 'https://www.bepartner.lat' }],
@@ -50,23 +47,23 @@ export const metadata: Metadata = {
     locale: 'es_AR',
     url: 'https://www.bepartner.lat',
     siteName: 'Bepartner',
-    title: 'Bepartner | Agencia de leads calificados',
+    title: 'Bepartner | Clientes calificados con publicidad digital',
     description:
-      'Agencia especializada en leads: conseguí clientes calificados todos los meses con anuncios en Meta y Google. Para negocios de servicios, mayoristas e inmobiliarias.',
+      'Agencia que consigue clientes calificados con publicidad digital para mayoristas, distribuidores, fábricas e inmobiliarias. Nos enfocamos en tus ventas, no en la cantidad de consultas.',
     images: [
       {
         url: '/og-image.jpg',
         width: 1200,
         height: 1200,
-        alt: 'Bepartner — Agencia especializada en leads calificados',
+        alt: 'Bepartner — Clientes calificados con publicidad digital',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Bepartner | Agencia de leads calificados',
+    title: 'Bepartner | Clientes calificados con publicidad digital',
     description:
-      'Agencia especializada en leads: conseguí clientes calificados todos los meses con anuncios en Meta y Google. Para negocios de servicios, mayoristas e inmobiliarias.',
+      'Agencia que consigue clientes calificados con publicidad digital para mayoristas, distribuidores, fábricas e inmobiliarias. Nos enfocamos en tus ventas, no en la cantidad de consultas.',
     images: ['/og-image.jpg'],
   },
   alternates: {

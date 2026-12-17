@@ -8,7 +8,7 @@ import Image from 'next/image'
 // Solo lo más importante en el menú (Guido, 09/11/2026). El logo lleva al inicio; el resto de las secciones y el blog
 // están en el pie: el blog es para Google, no para mostrarlo arriba.
 const navLinks = [
-  { label: 'Caso de éxito', href: '/#caso-exito' },
+  { label: 'Casos de éxito', href: '/#casos' },
   { label: 'Contacto', href: '/#contacto' },
 ]
 
@@ -28,7 +28,9 @@ function BepartnerLogo() {
 
 export { BepartnerLogo }
 
-export default function Navbar() {
+// `links` e `inicio` los usan las páginas nuevas (/nueva) para que el menú lleve a sus propias secciones; la web
+// publicada usa los de siempre.
+export default function Navbar({ links = navLinks, inicio = '/#inicio' }: { links?: { label: string; href: string }[]; inicio?: string } = {}) {
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
 
@@ -48,12 +50,12 @@ export default function Navbar() {
         }`}
       >
         <div className="flex items-center justify-between px-4 py-2 sm:px-6 lg:px-10">
-          <a href="/#inicio" className="flex items-center">
+          <a href={inicio} className="flex items-center">
             <BepartnerLogo />
           </a>
 
           <div className="hidden items-center gap-7 whitespace-nowrap lg:flex">
-            {navLinks.map((link) => (
+            {links.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
@@ -115,7 +117,7 @@ export default function Navbar() {
                 <X size={28} />
               </button>
               <div className="flex flex-col gap-6">
-                {navLinks.map((link) => (
+                {links.map((link) => (
                   <a
                     key={link.href}
                     href={link.href}

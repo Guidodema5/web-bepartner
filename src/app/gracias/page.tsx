@@ -24,7 +24,7 @@ export default function GraciasPage() {
           </h1>
 
           <p className="mb-8 text-lg text-text-secondary">
-            Recibimos tu consulta. En las próximas 48 horas nos ponemos en contacto con vos para coordinar el diagnóstico de tu negocio.
+            Recibimos tus datos. En las próximas 48 horas te escribimos por WhatsApp para coordinar la llamada y ver si podemos trabajar juntos.
           </p>
 
           <a

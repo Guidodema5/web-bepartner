@@ -7,7 +7,7 @@ import { autor, organizacion, migas, grafo } from '@/lib/seo'
 // Página del autor (Guido, 09/11/2026): Google valora saber quién escribe las notas y qué experiencia tiene.
 export const metadata: Metadata = {
   title: 'Guido Demaria, fundador de Bepartner',
-  description: 'Guido Demaria es el fundador de Bepartner, agencia especializada en leads calificados para negocios de servicios, mayoristas e inmobiliarias.',
+  description: 'Guido Demaria es el fundador de Bepartner, agencia que consigue clientes calificados con publicidad digital para mayoristas, distribuidores, fábricas e inmobiliarias.',
   alternates: { canonical: '/autor/guido-demaria' },
 }
 
@@ -27,12 +27,12 @@ export default function Autor() {
         <p className="mt-2 text-lg text-text-secondary">Fundador de Bepartner</p>
         <div className="mt-8 space-y-4 text-[17px] leading-relaxed">
           <p>
-            Guido Demaria fundó Bepartner, una agencia especializada en leads: ayuda a negocios que ya venden bien a conseguir
-            clientes calificados todos los meses con anuncios en Meta y Google.
+            Guido Demaria fundó Bepartner, una agencia que ayuda a negocios que ya venden a conseguir clientes calificados con
+            publicidad digital, enfocada en las ventas y no en la cantidad de consultas.
           </p>
           <p>
-            Trabaja con empresas de servicios, mayoristas, fábricas e inmobiliarias. Su método arranca por el cliente ideal y la
-            propuesta de cada negocio, y recién después pasa a los anuncios, con ajustes semana a semana según lo que pasa en las ventas.
+            Trabaja con mayoristas, distribuidores, fábricas, agentes e inmobiliarias, con un sistema que trabaja antes de la
+            publicidad, durante y después de cada contacto, hasta la venta.
           </p>
         </div>
       </div>

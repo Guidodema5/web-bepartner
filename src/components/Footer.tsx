@@ -2,14 +2,18 @@
 
 import { Instagram, Mail, ExternalLink } from 'lucide-react'
 import { BepartnerLogo } from './Navbar'
-import { rubros } from '@/data/rubros'
 
 const navLinks = [
-  { label: 'Inicio', href: '/#inicio' },
-  { label: 'Caso de éxito', href: '/#caso-exito' },
-  { label: 'El resultado', href: '/#resultado' },
-  { label: 'Por qué nosotros', href: '/#por-que' },
+  { label: 'Inicio', href: '/' },
+  { label: 'Casos de éxito', href: '/#casos' },
+  { label: 'Nuestro sistema', href: '/#que-hacemos' },
   { label: 'Contacto', href: '/#contacto' },
+]
+
+// Una página por tipo de negocio (17/12/2026).
+const paginas = [
+  { nombre: 'Mayoristas, distribuidores y fábricas', href: '/empresas' },
+  { nombre: 'Agentes e inmobiliarias', href: '/inmobiliarias' },
 ]
 
 export default function Footer() {
@@ -20,7 +24,7 @@ export default function Footer() {
           <div>
             <BepartnerLogo />
             <p className="mt-3 text-sm text-noche-suave">
-              Agencia especializada en leads calificados
+              Clientes calificados con publicidad digital
             </p>
           </div>
 
@@ -43,11 +47,11 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="section-label-noche mb-4">Leads para tu negocio</h4>
+            <h4 className="section-label-noche mb-4">Para tu negocio</h4>
             <ul className="flex flex-col gap-2">
-              {rubros.map((r) => (
-                <li key={r.slug}>
-                  <a href={`/leads-para/${r.slug}`} className="text-sm text-noche-suave transition-colors hover:text-noche-texto">
+              {paginas.map((r) => (
+                <li key={r.href}>
+                  <a href={r.href} className="text-sm text-noche-suave transition-colors hover:text-noche-texto">
                     {r.nombre}
                   </a>
                 </li>
