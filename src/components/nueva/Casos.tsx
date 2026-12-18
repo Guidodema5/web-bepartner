@@ -39,6 +39,7 @@ export default function Casos({
           <TarjetaCaso key={`${c.id}-${i}`} caso={c} />
         ))}
       </div>
+      <MasCasos />
       <Cierre ubicacion="Casos" pagina={pagina} noche />
     </Seccion>
   )
@@ -112,5 +113,21 @@ function TarjetaCaso({ caso }: { caso: Caso }) {
         </div>
       )}
     </motion.article>
+  )
+}
+
+/** Debajo de los casos (Guido, 17/12/2026): que se vea que no son solo estos, sino más de 50 negocios. */
+function MasCasos() {
+  return (
+    <motion.div
+      {...aparecer}
+      className="mt-6 flex flex-col items-center gap-4 rounded-tarjeta border border-dashed border-noche-linea-fuerte px-6 py-8 text-center sm:flex-row sm:gap-8 sm:px-10 sm:text-left"
+    >
+      <p className="font-display text-6xl font-semibold tracking-tight text-violeta-200 sm:text-7xl">+50</p>
+      <div>
+        <p className="font-display text-2xl font-semibold tracking-tight text-noche-texto">negocios más ya trabajaron con nosotros</p>
+        <p className="mt-1 text-[17px] text-noche-suave">Estos son solo algunos. Los demás te los contamos en la llamada.</p>
+      </div>
+    </motion.div>
   )
 }

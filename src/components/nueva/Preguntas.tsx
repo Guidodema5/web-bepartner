@@ -4,9 +4,9 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { ChevronDown } from 'lucide-react'
 import type { Pregunta } from './datos'
-import { aparecer, Cierre, Seccion } from './Bloques'
+import { aparecer, Seccion } from './Bloques'
 
-// Preguntas frecuentes, sacadas de las objeciones reales. Cierra con los dos botones: formulario y WhatsApp.
+// Preguntas frecuentes, sacadas de las objeciones reales. Sin botones: justo después viene el formulario.
 export default function Preguntas({ preguntas, pagina }: { preguntas: Pregunta[]; pagina: string }) {
   const [abierta, setAbierta] = useState<number | null>(null)
   return (
@@ -35,7 +35,6 @@ export default function Preguntas({ preguntas, pagina }: { preguntas: Pregunta[]
           )
         })}
       </motion.div>
-      <Cierre ubicacion="Preguntas" pagina={pagina} />
     </Seccion>
   )
 }

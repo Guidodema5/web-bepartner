@@ -27,24 +27,32 @@ export default function Empresas() {
           </>
         ),
         bajada: 'Sin depender de los métodos tradicionales ni perder plata con curiosos.',
-        tituloDolores: 'Lo que más nos cuentan las empresas',
-        dolores: [
-          'Le vendés siempre a la misma red de clientes.',
+        etiquetaIdentificacion: '¿Te pasa esto?',
+        tituloIdentificacion: 'Vendés bien, pero siempre a los mismos',
+        identificacion: [
+          'Le vendés siempre a la misma red de clientes y hay meses buenos y meses muertos.',
           'Dependés de que tus vendedores salgan a buscar.',
           'Vendés en tu zona y nunca llegaste a las provincias.',
           'Probaste publicidad y te escribían particulares, no negocios.',
-          'Hay meses buenos y meses muertos.',
         ],
-        loQuePerdes:
-          'Podés venderle a todo el país. Cada mes que solo le vendés a tu red, los clientes de las provincias le compran a otro.',
+        // Costo de oportunidad con una cuenta de ejemplo (Guido, 17/12/2026: más grande y concreto).
+        costo: {
+          titulo: 'Lo que te cuesta seguir vendiéndole solo a tu red',
+          pasos: [
+            { numero: '1 cliente', texto: 'mayorista nuevo no te compra una vez: te compra todos los meses.' },
+            { numero: '2 por mes', texto: 'negocios que te comprarían, pero no saben que existís.' },
+            { numero: '24 al año', texto: 'clientes que le compran todos los meses a tu competencia.' },
+          ],
+          cierre: 'No perdés una venta: perdés todo lo que esos negocios te iban a comprar durante años.',
+          nota: 'Es un ejemplo para hacer la cuenta: poné los números de tu negocio.',
+        },
         // deRentas siempre primero (Guido, 17/12/2026); después los mayoristas.
         casos: ['derentas', 'repuestos', 'joyeria', 'paracasaMayorista'],
-        tituloQueHacemos: 'Así funciona nuestro sistema',
-        queHacemos: [
-          'Entendemos a quién le vendés y qué negocios que compran por mayor son un buen cliente para vos.',
-          'Armamos lo que les vas a decir y una página que filtra a los curiosos y a los particulares.',
-          'Lanzamos y optimizamos tus anuncios todos los días.',
-          'Seguimos cada consulta con tus vendedores hasta la venta, y ves tus números en la App de Bepartner.',
+        sistema: [
+          { titulo: 'A quién le vendés', texto: 'Qué negocios que compran por mayor son un buen cliente para vos y dónde están.' },
+          { titulo: 'Por qué te eligen', texto: 'Por qué un comercio te tiene que comprar a vos y no a tu competencia.' },
+          { titulo: 'Qué les decís y dónde', texto: 'Anuncios que le hablan solo a ese cliente, no a particulares.' },
+          { titulo: 'Una página que filtra', texto: 'Para que te escriban negocios listos para comprar, no curiosos.' },
         ],
         queCambia: [
           'Te escriben negocios de todo el país que compran por mayor.',

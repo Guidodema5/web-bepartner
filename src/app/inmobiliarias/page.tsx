@@ -27,22 +27,31 @@ export default function Inmobiliarias() {
           </>
         ),
         bajada: 'Clientes calificados con publicidad digital, sin perder plata con curiosos.',
-        tituloDolores: 'Lo que más nos cuentan los agentes',
-        dolores: [
+        etiquetaIdentificacion: '¿Te pasa esto?',
+        tituloIdentificacion: 'Trabajás un montón, pero dependés de que te llegue el cliente',
+        identificacion: [
           'Dependés de los portales y de que te recomienden.',
           'Perdés tiempo saliendo a buscar propiedades y compradores.',
           'Hiciste publicidad y te escribieron curiosos que no compran ni venden.',
-          'Las buenas oportunidades se las lleva otro.',
+          'Hay meses que cerrás varias operaciones y meses que no cerrás ninguna.',
         ],
-        loQuePerdes:
-          'Cada mes que dependés de portales y referidos, las propiedades y los compradores que no te llegan se los lleva otro.',
+        // Costo de oportunidad con una cuenta de ejemplo (Guido, 17/12/2026: más grande y concreto).
+        costo: {
+          titulo: 'Lo que te cuesta depender de portales y referidos',
+          pasos: [
+            { numero: 'USD 3.000', texto: 'de comisión por vender una propiedad de USD 100.000 al 3%.' },
+            { numero: '2 por mes', texto: 'propietarios que quieren vender y no te encuentran.' },
+            { numero: 'USD 72.000', texto: 'al año en comisiones que cobra otra inmobiliaria.' },
+          ],
+          cierre: 'Y cada propiedad que capta otro se lleva también a los compradores que te iban a llamar a vos.',
+          nota: 'Es un ejemplo para hacer la cuenta: poné los números de tu negocio.',
+        },
         casos: ['derentas', 'paracasa'],
-        tituloQueHacemos: 'Así funciona nuestro sistema',
-        queHacemos: [
-          'Entendemos qué propiedades querés captar y qué es un buen comprador para vos.',
-          'Armamos lo que le vas a decir a propietarios y compradores, y una página que filtra a los curiosos.',
-          'Lanzamos y optimizamos tus anuncios todos los días.',
-          'Seguimos cada consulta con vos hasta que captás o vendés, y ves tus números en la App de Bepartner.',
+        sistema: [
+          { titulo: 'A quién le hablás', texto: 'Qué propiedades querés captar y qué es un buen comprador para vos.' },
+          { titulo: 'Por qué te eligen', texto: 'Por qué un propietario te tiene que dar su propiedad a vos y no a otro.' },
+          { titulo: 'Qué les decís y dónde', texto: 'Anuncios para propietarios y para compradores, no para curiosos.' },
+          { titulo: 'Una página que filtra', texto: 'Para que te escriban los que pueden vender o comprar de verdad.' },
         ],
         queCambia: [
           'Captás propiedades con publicidad propia.',

@@ -4,7 +4,8 @@ import { motion } from 'framer-motion'
 import { ArrowRight, Factory, Home } from 'lucide-react'
 import { aparecer, Cabecera, Cierre, Pie, Resaltado, Seccion, WhatsAppFlotante } from './Bloques'
 import Image from 'next/image'
-import { Portada, QueHacemos, Tarjetas } from './Secciones'
+import { Portada, Tarjetas } from './Secciones'
+import { AppBepartner, Sistema } from './Sistema'
 import Casos from './Casos'
 import Formulario from './Formulario'
 import Preguntas from './Preguntas'
@@ -13,7 +14,8 @@ import { medir } from '../Llamado'
 
 const PAGINA = 'Portada'
 
-// Portada con la oferta madre (Guido, 17/12/2026). Al publicar pasa a ser la principal de bepartner.lat.
+// Portada con la oferta madre (Guido, 17/12/2026), la principal de bepartner.lat. Botones en una sección sí y otra
+// no: portada, situación, casos, App y no es para vos; al final, el formulario.
 // La sección de tipo de negocio reparte a cada uno a su página.
 
 const tipos = [
@@ -53,12 +55,14 @@ const diferencial = [
   'Trabajamos con pocas empresas, y nos involucramos en cada una.',
 ]
 
-const queHacemos = [
-  'Entendemos a quién le vendés y qué es un buen cliente para vos.',
-  'Armamos lo que le vas a decir y una página que filtra a los curiosos.',
-  'Lanzamos y optimizamos tus anuncios todos los días.',
-  'Seguimos cada consulta con tu equipo hasta la venta, y ves tus números en la App de Bepartner.',
+const sistema = [
+  { titulo: 'A quién le vendés', texto: 'Quién te compra de verdad y dónde está.' },
+  { titulo: 'Por qué te eligen', texto: 'Por qué te tiene que elegir a vos y no a tu competencia.' },
+  { titulo: 'Qué le decís y dónde', texto: 'Anuncios que le hablan solo a ese cliente y que venden.' },
+  { titulo: 'Una página que filtra', texto: 'Para que te escriban los que pueden comprar, no curiosos.' },
 ]
+
+const queCambia = ['Te escriben clientes que pueden comprar, no curiosos.', 'Tu equipo atiende ventas, no preguntas de precio.']
 
 const noEsParaVos = ['Todavía no vendés.', 'No tenés quién atienda las consultas.', 'No vas a invertir en publicidad.', 'Buscás magia sin proceso.']
 
@@ -127,12 +131,13 @@ export default function PaginaPortada() {
           }
         >
           <Tarjetas items={diferencial} />
-          <Cierre ubicacion="Diferencial" pagina={PAGINA} />
         </Seccion>
 
         <Casos ids={['derentas', 'paracasa']} pagina={PAGINA} />
 
-        <QueHacemos titulo="Así funciona nuestro sistema" pasos={queHacemos} pagina={PAGINA} />
+        <Sistema pasos={sistema} cambia={queCambia} />
+
+        <AppBepartner pagina={PAGINA} />
 
         <Historia />
 
@@ -141,9 +146,9 @@ export default function PaginaPortada() {
           <Cierre ubicacion="No es para vos" pagina={PAGINA} />
         </Seccion>
 
-        <Formulario pagina={PAGINA} />
-
         <Preguntas preguntas={PREGUNTAS_PORTADA} pagina={PAGINA} />
+
+        <Formulario pagina={PAGINA} />
       </main>
       <Pie />
       <WhatsAppFlotante pagina={PAGINA} />
@@ -151,7 +156,7 @@ export default function PaginaPortada() {
   )
 }
 
-/** Nuestra historia (Guido, 17/12/2026: como la web publicada, con foto y más explicada). */
+/** Nuestra historia (Guido, 17/12/2026: con foto, más explicada y con el título de la web anterior). */
 function Historia() {
   return (
     <section id="historia" className="px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
@@ -162,7 +167,7 @@ function Historia() {
         <div className="flex flex-col justify-center p-7 sm:p-10">
           <span className="section-label text-violeta-600">Nuestra historia</span>
           <h2 className="mt-3 font-display text-3xl font-semibold leading-tight tracking-tight text-text-heading sm:text-4xl">
-            Fuimos esa agencia que te llena el WhatsApp
+            No somos una agencia más
           </h2>
           <p className="mt-5 text-[17px] leading-relaxed text-text-secondary">
             Hace 6 años arrancamos como cualquier agencia: packs de publicidad, muchas consultas y reportes de mensajes. Los

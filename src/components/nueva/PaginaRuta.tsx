@@ -1,7 +1,8 @@
 'use client'
 
-import { Cabecera, Cierre, Pie, Seccion, WhatsAppFlotante } from './Bloques'
-import { LoQuePerdes, Portada, QueHacemos, Tarjetas } from './Secciones'
+import { Cabecera, Pie, WhatsAppFlotante } from './Bloques'
+import { Portada } from './Secciones'
+import { AppBepartner, Identificacion, Sistema, type Costo, type Paso } from './Sistema'
 import Casos from './Casos'
 import Formulario from './Formulario'
 import Preguntas from './Preguntas'
@@ -9,17 +10,19 @@ import type { Pregunta } from './datos'
 
 // Página de ruta (empresas o inmobiliario): a donde llegan los anuncios. Sin fugas: sin menú, sin redes en el pie y
 // sin videos que saquen de la página. Solo el formulario (con el tipo de negocio ya elegido) y WhatsApp.
+// Los botones van en una sección sí y otra no (Guido, 17/12/2026): portada sí, identificación no, casos sí, sistema
+// no, App sí, preguntas no, y al final el formulario.
 export type Ruta = {
   pagina: string
   aQuien: string
   titulo: React.ReactNode
   bajada: string
-  tituloDolores: string
-  dolores: string[]
-  loQuePerdes: string
+  etiquetaIdentificacion: string
+  tituloIdentificacion: React.ReactNode
+  identificacion: string[]
+  costo: Costo
   casos: string[]
-  tituloQueHacemos: string
-  queHacemos: string[]
+  sistema: Paso[]
   queCambia: string[]
   tipo: string
   preguntas: Pregunta[]
@@ -32,25 +35,12 @@ export default function PaginaRuta({ r }: { r: Ruta }) {
       <Cabecera pagina={r.pagina} />
       <main>
         <Portada aQuien={r.aQuien} titulo={r.titulo} bajada={r.bajada} pagina={r.pagina} video={r.video} />
-
-        <Seccion id="dolores" etiqueta="Lo que nos cuentan" titulo={r.tituloDolores}>
-          <Tarjetas items={r.dolores} icono="guion" columnas={r.dolores.length % 2 === 1 ? 3 : 2} />
-        </Seccion>
-
-        <LoQuePerdes texto={r.loQuePerdes} pagina={r.pagina} />
-
+        <Identificacion etiqueta={r.etiquetaIdentificacion} titulo={r.tituloIdentificacion} items={r.identificacion} costo={r.costo} />
         <Casos ids={r.casos} pagina={r.pagina} />
-
-        <QueHacemos titulo={r.tituloQueHacemos} pasos={r.queHacemos} pagina={r.pagina} />
-
-        <Seccion id="que-cambia" etiqueta="Qué cambia" titulo="Qué cambia cuando trabajamos juntos" ancho="max-w-4xl">
-          <Tarjetas items={r.queCambia} columnas={r.queCambia.length === 3 ? 3 : 2} />
-          <Cierre ubicacion="Que cambia" pagina={r.pagina} />
-        </Seccion>
-
-        <Formulario pagina={r.pagina} tipo={r.tipo} />
-
+        <Sistema pasos={r.sistema} cambia={r.queCambia} />
+        <AppBepartner pagina={r.pagina} />
         <Preguntas preguntas={r.preguntas} pagina={r.pagina} />
+        <Formulario pagina={r.pagina} tipo={r.tipo} />
       </main>
       <Pie />
       <WhatsAppFlotante pagina={r.pagina} />

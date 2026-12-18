@@ -3,7 +3,7 @@
 import { motion } from 'framer-motion'
 import Image from 'next/image'
 import { Check, X, Minus } from 'lucide-react'
-import { aparecer, Botones, Cierre, Seccion } from './Bloques'
+import { aparecer, Botones } from './Bloques'
 
 const entrar = (delay: number) => ({
   initial: { opacity: 0, y: 20 },
@@ -135,50 +135,5 @@ export function Tarjetas({ items, icono = 'check', columnas = 2 }: { items: stri
         </motion.li>
       ))}
     </ul>
-  )
-}
-
-/** "Así funciona nuestro sistema" (Guido, 17/12/2026): cuatro líneas por su beneficio, con la App al lado. */
-export function QueHacemos({ titulo, pasos, pagina }: { titulo: string; pasos: string[]; pagina: string }) {
-  return (
-    <Seccion id="que-hacemos" etiqueta="Nuestro sistema" titulo={titulo} ancho="max-w-6xl">
-      <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.25fr] lg:gap-12">
-        <ol className="space-y-4">
-          {pasos.map((p, i) => (
-            <motion.li key={p} {...aparecer} transition={{ ...aparecer.transition, delay: i * 0.06 }} className="tarjeta flex items-start gap-4 p-5">
-              <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl bg-brand-violet font-mono text-sm font-semibold text-white">
-                {i + 1}
-              </span>
-              <span className="self-center text-[17px] leading-relaxed text-text-primary">{p}</span>
-            </motion.li>
-          ))}
-        </ol>
-        <motion.figure {...aparecer} className="tarjeta overflow-hidden p-3 sm:p-4">
-          <Image
-            src="/images/app-leads-ejemplo.png"
-            alt="App de Bepartner con datos de ejemplo: inversión, clientes calificados y costo por contacto por campaña y por mes"
-            width={2640}
-            height={1280}
-            sizes="(min-width: 1024px) 55vw, 100vw"
-            className="h-auto w-full rounded-xl"
-          />
-          <figcaption className="mt-3 text-center text-sm text-text-secondary">La App de Bepartner: tus números, de la consulta a la venta.</figcaption>
-        </motion.figure>
-      </div>
-      <Cierre ubicacion="Que hacemos" pagina={pagina} />
-    </Seccion>
-  )
-}
-
-/** Una frase grande que cierra la sección de dolores: lo que se pierde por no hacer nada. */
-export function LoQuePerdes({ texto, pagina }: { texto: string; pagina: string }) {
-  return (
-    <section className="px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-      <motion.div {...aparecer} className="mx-auto max-w-3xl text-center">
-        <span className="section-label text-violeta-600">Lo que te estás perdiendo</span>
-        <p className="mt-4 font-display text-2xl font-semibold leading-snug tracking-tight text-text-heading sm:text-3xl lg:text-4xl">{texto}</p>
-      </motion.div>
-      <Cierre ubicacion="Lo que te perdes" pagina={pagina} />
-    </section>
   )
 }
