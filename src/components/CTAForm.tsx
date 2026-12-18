@@ -5,6 +5,7 @@ import { useForm } from 'react-hook-form'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Check, ArrowRight, Loader2 } from 'lucide-react'
 import { IconoWhatsApp, WHATSAPP_URL } from './Llamado'
+import AvisoPrivacidad from '@/components/AvisoPrivacidad'
 
 // Las claves son las columnas de la planilla de contactos (docs/apps-script-contactos.gs): "url_tienda" el Instagram del negocio (01/12/2026) e "invierte_ads" cuánto invierte hoy en anuncios (Guido, 04/11/2026: formulario para negocios de servicios).
 type FormData = {
@@ -35,7 +36,7 @@ export default function CTAForm() {
   const onSubmit = async (data: FormData) => {
     setSubmitting(true)
     const telefono = data.telefono.trim().startsWith('+') ? data.telefono.trim() : `+54 ${data.telefono.trim()}`
-    const envio = { ...data, telefono }
+    const envio = { ...data, telefono, acepto_privacidad: true }
 
     // Guarda el contacto en el Google Sheet (ver app/api/contacto).
     let guardado = false
@@ -162,13 +163,11 @@ export default function CTAForm() {
                     {error(errors.invierte_ads?.message)}
                   </div>
 
-                  <p className="text-xs text-text-secondary">
-                    Usamos tus datos solo para contactarte.
-                  </p>
 
                   <button type="submit" disabled={submitting} className="btn-primary w-full gap-2">
                     {submitting ? <Loader2 size={18} className="animate-spin" /> : <>Enviar <ArrowRight size={18} /></>}
                   </button>
+                  <AvisoPrivacidad />
                 </form>
               </motion.div>
             )}

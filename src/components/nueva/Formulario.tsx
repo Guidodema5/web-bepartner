@@ -7,6 +7,7 @@ import { ArrowRight, Loader2 } from 'lucide-react'
 import { TIPOS_DE_NEGOCIO } from './datos'
 import { aparecer, BotonWhatsApp, LuzVioleta } from './Bloques'
 import { IconoWhatsApp, WHATSAPP_URL } from '../Llamado'
+import AvisoPrivacidad from '@/components/AvisoPrivacidad'
 
 // El mismo formulario de hoy (mismos campos, misma planilla por /api/contacto, mismos eventos del píxel), con solo dos
 // tipos de negocio. En cada página de ruta el tipo viene elegido. Si se guarda, lleva a /gracias, donde Meta mide la
@@ -39,7 +40,7 @@ export default function Formulario({ pagina, tipo }: { pagina: string; tipo?: st
       const r = await fetch('/api/contacto', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...data, telefono }),
+        body: JSON.stringify({ ...data, telefono, acepto_privacidad: true }),
       })
       guardado = r.ok
     } catch (e) {
@@ -145,11 +146,11 @@ export default function Formulario({ pagina, tipo }: { pagina: string; tipo?: st
               {error(errors.invierte_ads?.message)}
             </div>
 
-            <p className="text-xs text-text-secondary">Usamos tus datos solo para contactarte.</p>
 
             <button type="submit" disabled={enviando} className="btn-primary w-full gap-2">
               {enviando ? <Loader2 size={18} className="animate-spin" /> : <>Quiero coordinar una llamada <ArrowRight size={18} /></>}
             </button>
+            <AvisoPrivacidad />
 
             {fallo && (
               <div className="rounded-xl bg-surface-card-2 p-4 text-center">

@@ -16,7 +16,7 @@ export const organizacion = {
   logo: `${SITIO}/logo-violet.png`,
   image: `${SITIO}/og-image.jpg`,
   description: DESCRIPCION_EMPRESA,
-  email: 'agencia.bepartner@gmail.com',
+  email: 'agencia@bepartner.lat',
   telephone: '+54 9 11 4470-9617',
   areaServed: { '@type': 'Country', name: 'Argentina' },
   serviceType: [

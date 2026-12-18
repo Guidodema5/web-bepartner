@@ -5,6 +5,7 @@ import { ArrowRight } from 'lucide-react'
 import Image from 'next/image'
 import { medir, IconoWhatsApp, WHATSAPP_URL } from '../Llamado'
 import Navbar from '../Navbar'
+import Legales from '@/components/Legales'
 
 // Piezas compartidas de las páginas nuevas (Booking Funnel): cada sección termina con los dos botones, y todos los
 // botones llevan al formulario (#contacto) o a WhatsApp. Ninguno dice "gratis". Se vende una llamada para ver si
@@ -153,6 +154,7 @@ export function Pie() {
         <Logo />
         <p className="text-sm text-text-secondary">© {new Date().getFullYear()} Bepartner. Clientes calificados con publicidad digital.</p>
       </div>
+      <Legales className="mx-auto mt-4 max-w-6xl text-center text-text-secondary sm:text-left" />
     </footer>
   )
 }

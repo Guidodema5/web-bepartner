@@ -766,10 +766,10 @@ function ProgramaFooter() {
               Sitio principal
             </Link>
             <a
-              href="mailto:agencia.bepartner@gmail.com"
+              href="mailto:agencia@bepartner.lat"
               className="text-gray-400 transition-colors hover:text-white"
             >
-              agencia.bepartner@gmail.com
+              agencia@bepartner.lat
             </a>
           </div>
         </div>

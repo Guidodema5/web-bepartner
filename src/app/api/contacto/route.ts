@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { TEXTO_CONSENTIMIENTO } from '@/lib/legal'
 
 // Recibe el formulario de contacto y lo guarda como fila en el Google Sheet de
 // contactos, a través de un Apps Script publicado como app web. La dirección
@@ -56,6 +57,11 @@ export async function POST(req: Request) {
   if (!fila.email && !fila.telefono) {
     return NextResponse.json({ ok: false }, { status: 400 })
   }
+  // Aceptación de la política (Guido, 18/12/2026): dos columnas nuevas al final de la planilla, con el texto exacto
+  // que se mostraba debajo del botón. El texto sale del servidor, no del navegador.
+  const acepto = body.acepto_privacidad === true
+  fila.acepto_privacidad = acepto ? 'si' : 'no'
+  fila.texto_aceptado = acepto ? TEXTO_CONSENTIMIENTO : ''
   // Teléfono y WhatsApp en una sola columna (01/12/2026): el teléfono se guarda como link para escribirle.
   fila.telefono = linkWhatsApp(fila.telefono) || fila.telefono
   // Oferta para negocios de servicios (04/11/2026): calificado = ya invierte en anuncios.

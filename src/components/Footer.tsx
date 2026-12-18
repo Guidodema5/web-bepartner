@@ -2,6 +2,7 @@
 
 import { Instagram, Mail, ExternalLink } from 'lucide-react'
 import { BepartnerLogo } from './Navbar'
+import Legales from './Legales'
 
 const navLinks = [
   { label: 'Inicio', href: '/' },
@@ -71,11 +72,11 @@ export default function Footer() {
             <ul className="flex flex-col gap-3">
               <li>
                 <a
-                  href="mailto:agencia.bepartner@gmail.com"
+                  href="mailto:agencia@bepartner.lat"
                   className="flex items-center gap-2 text-sm text-noche-suave transition-colors hover:text-noche-texto"
                 >
                   <Mail size={16} />
-                  agencia.bepartner@gmail.com
+                  agencia@bepartner.lat
                 </a>
               </li>
               <li>
@@ -118,6 +119,7 @@ export default function Footer() {
               Los resultados que mostramos son de clientes reales y no están garantizados: cada negocio depende
               de su servicio, su mercado y su inversión.
             </p>
+            <Legales className="pt-2" />
           </div>
         </div>
       </div>
