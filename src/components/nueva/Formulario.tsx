@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { motion } from 'framer-motion'
 import { ArrowRight, Loader2 } from 'lucide-react'
@@ -8,6 +8,9 @@ import { TIPOS_DE_NEGOCIO } from './datos'
 import { aparecer, BotonWhatsApp, LuzVioleta } from './Bloques'
 import { IconoWhatsApp, WHATSAPP_URL } from '../Llamado'
 import AvisoPrivacidad from '@/components/AvisoPrivacidad'
+import CuidadosFormulario, { datosDeLaPagina, nuevoIdDeEnvio, type CamposDeCuidado } from '@/components/CuidadosFormulario'
+import { paraEnviar } from '@/lib/formulario'
+import { AYUDA_TELEFONO, telefonoCompleto } from '@/lib/telefono'
 
 // El mismo formulario de hoy (mismos campos, misma planilla por /api/contacto, mismos eventos del píxel), con solo dos
 // tipos de negocio. En cada página de ruta el tipo viene elegido. Si se guarda, lleva a /gracias, donde Meta mide la
@@ -19,16 +22,17 @@ type Datos = {
   invierte_ads: string
   url_tienda: string
   facturacion: string
-}
+} & CamposDeCuidado
 
 export default function Formulario({ pagina, tipo }: { pagina: string; tipo?: string }) {
   const [enviando, setEnviando] = useState(false)
   const [fallo, setFallo] = useState(false)
+  const idEnvio = useRef(nuevoIdDeEnvio())
   const {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm<Datos>({ defaultValues: { facturacion: tipo ?? '', invierte_ads: '' } })
+  } = useForm<Datos>({ defaultValues: { facturacion: tipo ?? '', invierte_ads: '', acepto_contacto: false, ref_interna: '' } })
 
   const enviar = async (data: Datos) => {
     setEnviando(true)
@@ -40,7 +44,7 @@ export default function Formulario({ pagina, tipo }: { pagina: string; tipo?: st
       const r = await fetch('/api/contacto', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...data, telefono, acepto_privacidad: true }),
+        body: JSON.stringify(paraEnviar({ ...data, telefono }, datosDeLaPagina(idEnvio.current))),
       })
       guardado = r.ok
     } catch (e) {
@@ -88,7 +92,7 @@ export default function Formulario({ pagina, tipo }: { pagina: string; tipo?: st
           {...aparecer}
           className="overflow-hidden rounded-tarjeta bg-surface-card p-6 shadow-[0_30px_80px_-30px_rgba(164,107,198,0.45)] sm:p-8"
         >
-          <form onSubmit={handleSubmit(enviar)} className="flex flex-col gap-3">
+          <form onSubmit={handleSubmit(enviar)} className="relative flex flex-col gap-3">
             <div>
               <input {...register('nombre', { required: 'Tu nombre es obligatorio' })} placeholder="Nombre" className={campo} />
               {error(errors.nombre?.message)}
@@ -99,7 +103,10 @@ export default function Formulario({ pagina, tipo }: { pagina: string; tipo?: st
                   +54
                 </span>
                 <input
-                  {...register('telefono', { required: 'Tu WhatsApp es obligatorio' })}
+                  {...register('telefono', {
+                    required: 'Tu WhatsApp es obligatorio',
+                    validate: (v) => telefonoCompleto(v.trim().startsWith('+') ? v : `+54 ${v}`) !== null || AYUDA_TELEFONO,
+                  })}
                   placeholder="WhatsApp (con código de área)"
                   type="tel"
                   className={`${campo} rounded-l-none`}
@@ -147,6 +154,7 @@ export default function Formulario({ pagina, tipo }: { pagina: string; tipo?: st
             </div>
 
 
+            <CuidadosFormulario register={register} error={errors.acepto_contacto?.message} />
             <button type="submit" disabled={enviando} className="btn-primary w-full gap-2">
               {enviando ? <Loader2 size={18} className="animate-spin" /> : <>Quiero coordinar una llamada <ArrowRight size={18} /></>}
             </button>

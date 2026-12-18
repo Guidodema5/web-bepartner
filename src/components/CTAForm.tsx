@@ -1,11 +1,14 @@
 'use client'
 
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Check, ArrowRight, Loader2 } from 'lucide-react'
 import { IconoWhatsApp, WHATSAPP_URL } from './Llamado'
 import AvisoPrivacidad from '@/components/AvisoPrivacidad'
+import CuidadosFormulario, { datosDeLaPagina, nuevoIdDeEnvio, type CamposDeCuidado } from '@/components/CuidadosFormulario'
+import { paraEnviar } from '@/lib/formulario'
+import { AYUDA_TELEFONO, telefonoCompleto } from '@/lib/telefono'
 
 // Las claves son las columnas de la planilla de contactos (docs/apps-script-contactos.gs): "url_tienda" el Instagram del negocio (01/12/2026) e "invierte_ads" cuánto invierte hoy en anuncios (Guido, 04/11/2026: formulario para negocios de servicios).
 type FormData = {
@@ -15,7 +18,7 @@ type FormData = {
   invierte_ads: string
   url_tienda: string
   facturacion: string
-}
+} & CamposDeCuidado
 
 // Tipo de negocio (Guido, 02/12/2026): filtra y muestra de qué rubro viene cada contacto. Se guarda en la columna
 // "facturacion" de la planilla (libre desde que el WhatsApp va en la del teléfono), que se llama "tipo_negocio".
@@ -26,17 +29,18 @@ const tiposDeNegocio = ['Inmobiliaria o agente', 'Mayorista o distribuidora', 'F
 export default function CTAForm() {
   const [estado, setEstado] = useState<'form' | 'listo' | 'error'>('form')
   const [submitting, setSubmitting] = useState(false)
+  const idEnvio = useRef(nuevoIdDeEnvio())
   const [datos, setDatos] = useState<FormData | null>(null)
   const {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm<FormData>()
+  } = useForm<FormData>({ defaultValues: { acepto_contacto: false, ref_interna: '' } })
 
   const onSubmit = async (data: FormData) => {
     setSubmitting(true)
     const telefono = data.telefono.trim().startsWith('+') ? data.telefono.trim() : `+54 ${data.telefono.trim()}`
-    const envio = { ...data, telefono, acepto_privacidad: true }
+    const envio = paraEnviar({ ...data, telefono }, datosDeLaPagina(idEnvio.current))
 
     // Guarda el contacto en el Google Sheet (ver app/api/contacto).
     let guardado = false
@@ -59,7 +63,7 @@ export default function CTAForm() {
       window.fbq('track', 'CompleteRegistration', { content_name: 'Formulario CTA' })
     }
 
-    setDatos(envio)
+    setDatos(data)
     setEstado(guardado ? 'listo' : 'error')
     setSubmitting(false)
   }
@@ -108,7 +112,7 @@ export default function CTAForm() {
                 className="p-6 sm:p-8"
               >
 
-                <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-3">
+                <form onSubmit={handleSubmit(onSubmit)} className="relative flex flex-col gap-3">
                   <div>
                     <input {...register('nombre', { required: 'Tu nombre es obligatorio' })} placeholder="Nombre" className={inputClass} />
                     {error(errors.nombre?.message)}
@@ -119,7 +123,10 @@ export default function CTAForm() {
                         +54
                       </span>
                       <input
-                        {...register('telefono', { required: 'Tu WhatsApp es obligatorio' })}
+                        {...register('telefono', {
+                    required: 'Tu WhatsApp es obligatorio',
+                    validate: (v) => telefonoCompleto(v.trim().startsWith('+') ? v : `+54 ${v}`) !== null || AYUDA_TELEFONO,
+                  })}
                         placeholder="WhatsApp (con código de área)"
                         type="tel"
                         className={`${inputClass} rounded-l-none`}
@@ -164,6 +171,7 @@ export default function CTAForm() {
                   </div>
 
 
+                  <CuidadosFormulario register={register} error={errors.acepto_contacto?.message} />
                   <button type="submit" disabled={submitting} className="btn-primary w-full gap-2">
                     {submitting ? <Loader2 size={18} className="animate-spin" /> : <>Enviar <ArrowRight size={18} /></>}
                   </button>
