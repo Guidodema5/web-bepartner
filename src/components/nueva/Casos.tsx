@@ -116,17 +116,17 @@ function TarjetaCaso({ caso }: { caso: Caso }) {
   )
 }
 
-/** Debajo de los casos (Guido, 17/12/2026): que se vea que no son solo estos, sino más de 50 negocios. */
+/** Debajo de los casos (Guido, 17/12/2026): que se vea que no son solo estos, sino más de 48 negocios. */
 function MasCasos() {
   return (
     <motion.div
       {...aparecer}
       className="mt-6 flex flex-col items-center gap-4 rounded-tarjeta border border-dashed border-noche-linea-fuerte px-6 py-8 text-center sm:flex-row sm:gap-8 sm:px-10 sm:text-left"
     >
-      <p className="font-display text-6xl font-semibold tracking-tight text-violeta-200 sm:text-7xl">+50</p>
+      <p className="font-display text-6xl font-semibold tracking-tight text-violeta-200 sm:text-7xl">+48</p>
       <div>
         <p className="font-display text-2xl font-semibold tracking-tight text-noche-texto">negocios más ya trabajaron con nosotros</p>
-        <p className="mt-1 text-[17px] text-noche-suave">Estos son solo algunos. Los demás te los contamos en la llamada.</p>
+        <p className="mt-1 text-[17px] text-noche-suave">De distintos rubros y de todo el país, que hoy venden más con nuestro sistema.</p>
       </div>
     </motion.div>
   )
