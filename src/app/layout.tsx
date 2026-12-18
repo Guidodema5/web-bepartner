@@ -111,15 +111,14 @@ export default function RootLayout({
             fbq('track', 'PageView');
           `}
         </Script>
-        <noscript>
-          <img
-            height="1"
-            width="1"
-            style={{ display: 'none' }}
-            src="https://www.facebook.com/tr?id=1482008153447212&ev=PageView&noscript=1"
-            alt=""
-          />
-        </noscript>
+        {/* Respaldo para navegadores sin JavaScript. Va como texto y no como <img>: si es un <img>, Next le agrega un
+            "preload" en la cabecera y todos los navegadores mandaban un segundo PageView (Guido, 18/12/2026). */}
+        <noscript
+          dangerouslySetInnerHTML={{
+            __html:
+              '<img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1482008153447212&ev=PageView&noscript=1" />',
+          }}
+        />
         {/* End Meta Pixel Code */}
       </head>
       <body className="font-sans">{children}</body>
