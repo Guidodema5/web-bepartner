@@ -73,9 +73,10 @@ export default function Privacidad() {
           </p>
           <p>
             El píxel tiene activadas las coincidencias avanzadas automáticas: cuando completás el formulario, toma tu
-            email, tu teléfono y tu nombre, los cifra en tu navegador (los convierte en un código que no se puede leer) y
-            se los manda a Meta. Meta los usa para reconocer si ya tenés una cuenta de Facebook o Instagram y así medir
-            qué anuncio te trajo. El resto de lo que escribís en el formulario no le llega a Meta.
+            email y tu teléfono (y puede tomar también tu nombre), los cifra en tu navegador (los convierte en un código que
+            no se puede leer) y se los manda a Meta, junto con el aviso de que enviaste el formulario y en tus visitas
+            siguientes al sitio. Meta los usa para reconocer si tenés una cuenta de Facebook o Instagram y así medir qué
+            anuncio te trajo. El resto de lo que escribís en el formulario no le llega a Meta.
           </p>
           <p>No te pedimos datos sensibles ni datos de pago, y el sitio no tiene cuentas ni contraseñas.</p>
         </Seccion>
@@ -106,7 +107,7 @@ export default function Privacidad() {
             </li>
             <li>
               <strong className="text-text-heading">Meta</strong> (Facebook e Instagram): recibe la información del píxel
-              que te contamos arriba, incluidos tu email, tu teléfono y tu nombre cifrados. Meta la usa según su propia{' '}
+              que te contamos arriba, incluidos tu email y tu teléfono cifrados. Meta la usa según su propia{' '}
               <a
                 href="https://www.facebook.com/privacy/policy/"
                 target="_blank"
