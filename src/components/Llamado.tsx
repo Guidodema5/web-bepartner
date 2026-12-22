@@ -3,8 +3,8 @@
 import { motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 
-// Número de WhatsApp de Bepartner (público): 54 9 11 4470-9617.
-const WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '5491144709617'
+// Número de WhatsApp de Bepartner (público): 54 9 11 2527-6593.
+const WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '5491125276593'
 export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}`
 
 /**

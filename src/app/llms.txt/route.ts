@@ -8,7 +8,7 @@ export function GET() {
   const texto = [
     '# Bepartner',
     '',
-    `> ${DESCRIPCION_EMPRESA} Trabaja en toda Argentina. Contacto: agencia@bepartner.lat, WhatsApp +54 9 11 4470-9617.`,
+    `> ${DESCRIPCION_EMPRESA} Trabaja en toda Argentina. Contacto: agencia@bepartner.lat, WhatsApp +54 9 11 2527-6593.`,
     '',
     '## Para cada tipo de negocio',
     `- [Mayoristas, distribuidores y fábricas](${SITIO}/empresas): clientes calificados en todo el país con publicidad digital.`,

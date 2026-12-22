@@ -17,7 +17,7 @@ export const organizacion = {
   image: `${SITIO}/og-image.jpg`,
   description: DESCRIPCION_EMPRESA,
   email: 'agencia@bepartner.lat',
-  telephone: '+54 9 11 4470-9617',
+  telephone: '+54 9 11 2527-6593',
   areaServed: { '@type': 'Country', name: 'Argentina' },
   serviceType: [
     'Clientes calificados con publicidad digital',
