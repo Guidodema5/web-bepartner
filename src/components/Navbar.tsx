@@ -73,6 +73,14 @@ export default function Navbar({ links = navLinks, inicio = '/#inicio' }: { link
               <Instagram size={20} />
             </a>
             <a
+              href="https://crm.bepartner.lat"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-xl border border-brand-violet/60 px-4 py-2 text-sm font-semibold text-noche-texto transition-colors hover:bg-brand-violet/15"
+            >
+              Bepartner CRM
+            </a>
+            <a
               href="https://bepartnerclientes.com.ar"
               target="_blank"
               rel="noopener noreferrer"
@@ -135,6 +143,14 @@ export default function Navbar({ links = navLinks, inicio = '/#inicio' }: { link
                   className="flex items-center gap-2 text-noche-suave hover:text-noche-texto"
                 >
                   <Instagram size={20} /> Instagram
+                </a>
+                <a
+                  href="https://crm.bepartner.lat"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-xl border border-brand-violet/60 px-5 py-3 text-center text-sm font-semibold text-noche-texto transition-colors hover:bg-brand-violet/15"
+                >
+                  Bepartner CRM
                 </a>
                 <a
                   href="https://bepartnerclientes.com.ar"
