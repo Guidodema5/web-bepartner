@@ -3,12 +3,12 @@
 import { motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import Image from 'next/image'
-import { medir, IconoWhatsApp, WHATSAPP_URL } from '../Llamado'
+import { medir } from '../Llamado'
 import Navbar from '../Navbar'
 import Legales from '@/components/Legales'
 
-// Piezas compartidas de las páginas nuevas (Booking Funnel): cada sección termina con los dos botones, y todos los
-// botones llevan al formulario (#contacto) o a WhatsApp. Ninguno dice "gratis". Se vende una llamada para ver si
+// Piezas compartidas de las páginas nuevas (Booking Funnel): cada sección termina con el botón al formulario
+// (#contacto). Sin WhatsApp desde el 22/12/2026 (pedido del closer): todos pasan por el formulario y la agenda. Ninguno dice "gratis". Se vende una llamada para ver si
 // podemos trabajar juntos, no un diagnóstico ni una auditoría (Guido, 17/12/2026).
 // Colores (Guido, 17/12/2026): portada, casos de éxito y formulario en el violeta oscuro de siempre; el resto, un solo
 // fondo lavanda liso.
@@ -20,7 +20,7 @@ export const aparecer = {
   transition: { duration: 0.5, ease: 'easeOut' as const },
 }
 
-/** Botón al formulario + WhatsApp. `ubicacion` va al píxel para saber qué botón se tocó. */
+/** Botón al formulario. `ubicacion` va al píxel para saber qué botón se tocó. */
 export function Botones({
   ubicacion,
   pagina,
@@ -45,26 +45,11 @@ export function Botones({
       >
         {texto} <ArrowRight size={18} />
       </a>
-      <BotonWhatsApp ubicacion={ubicacion} pagina={pagina} grande={grande} noche={noche} />
     </div>
   )
 }
 
-export function BotonWhatsApp({ ubicacion, pagina, grande = false, noche = false }: { ubicacion: string; pagina: string; grande?: boolean; noche?: boolean }) {
-  return (
-    <a
-      href={WHATSAPP_URL}
-      target="_blank"
-      rel="noopener noreferrer"
-      onClick={() => medir('Contact', { content_name: 'WhatsApp', ubicacion, pagina }, true)}
-      className={`${noche ? 'btn-noche' : 'btn-secondary'} gap-2 ${grande ? 'px-6 py-4 text-base' : 'text-[15px]'}`}
-    >
-      <IconoWhatsApp className="h-[18px] w-[18px] text-[#25d366]" /> WhatsApp
-    </a>
-  )
-}
-
-/** Cierre de sección: los dos botones, con su animación. */
+/** Cierre de sección: el botón, con su animación. */
 export function Cierre({ ubicacion, pagina, noche = false }: { ubicacion: string; pagina: string; noche?: boolean }) {
   return (
     <motion.div {...aparecer} className="mt-12">
@@ -159,23 +144,10 @@ export function Pie() {
   )
 }
 
-/** WhatsApp flotante, medido como el resto de los botones. */
-export function WhatsAppFlotante({ pagina }: { pagina: string }) {
-  return (
-    <motion.a
-      href={WHATSAPP_URL}
-      target="_blank"
-      rel="noopener noreferrer"
-      onClick={() => medir('Contact', { content_name: 'WhatsApp', ubicacion: 'Flotante', pagina }, true)}
-      className="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25d366] text-white shadow-lg transition-shadow hover:shadow-xl"
-      initial={{ scale: 0 }}
-      animate={{ scale: 1 }}
-      transition={{ delay: 2, type: 'spring', stiffness: 200 }}
-      whileHover={{ scale: 1.1 }}
-      whileTap={{ scale: 0.95 }}
-      aria-label="Escribinos por WhatsApp"
-    >
-      <IconoWhatsApp className="h-7 w-7" />
-    </motion.a>
-  )
+/**
+ * Sin WhatsApp flotante desde el 22/12/2026 (pedido del closer): todos pasan por el formulario y la agenda. Se deja el
+ * componente vacío para que las páginas que lo usan no cambien.
+ */
+export function WhatsAppFlotante(_: { pagina: string }) {
+  return null
 }

@@ -1,10 +1,14 @@
 import { NextResponse } from 'next/server'
 import { TEXTO_CONSENTIMIENTO } from '@/lib/legal'
+import { CAMPOS_NUEVOS, resumenRespuestas } from '@/lib/preguntas'
+import { telefonoCompleto } from '@/lib/telefono'
 
 // Recibe el formulario de contacto y lo guarda como fila en el Google Sheet de
 // contactos, a través de un Apps Script publicado como app web. La dirección
 // del script vive en la variable SHEET_WEBHOOK_URL de Vercel.
-const CAMPOS = ['nombre', 'email', 'telefono', 'url_tienda', 'facturacion', 'invierte_ads', 'desafio'] as const
+// Preguntas del closer (22/12/2026): van en columnas nuevas al final de la planilla (CAMPOS_NUEVOS) y, además, todas
+// juntas en "desafio", que no se usaba, para que se lean aunque la planilla todavía no tenga las columnas nuevas.
+const CAMPOS = ['nombre', 'email', 'telefono', 'url_tienda', 'facturacion', 'invierte_ads', 'desafio', 'pagina', ...CAMPOS_NUEVOS] as const
 
 // El apóstrofo hace que la planilla guarde el valor como texto: así no pierde
 // el + ni los ceros de un teléfono y no interpreta nada como fórmula.
@@ -57,6 +61,11 @@ export async function POST(req: Request) {
   if (!fila.email && !fila.telefono) {
     return NextResponse.json({ ok: false }, { status: 400 })
   }
+  // El teléfono, prolijo con la misma regla del formulario (acepta números de otros países con +). Si no cierra, se
+  // guarda como vino: el formulario ya lo controla y un contacto con mail no se pierde por eso.
+  fila.telefono = telefonoCompleto(fila.telefono) ?? fila.telefono
+  const resumen = resumenRespuestas(fila)
+  if (resumen) fila.desafio = resumen
   // Aceptación de la política (Guido, 18/12/2026): dos columnas nuevas al final de la planilla, con el texto exacto
   // que se mostraba debajo del botón. El texto sale del servidor, no del navegador.
   const acepto = body.acepto_privacidad === true

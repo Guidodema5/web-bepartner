@@ -1,0 +1,63 @@
+'use client'
+
+import { useEffect, useRef } from 'react'
+
+// Agenda de Cal.com (Guido, 22/12/2026): después del formulario la persona elige día y horario. La dirección del
+// evento va en NEXT_PUBLIC_CALCOM_LINK (por ejemplo "bepartner/llamada"); sin ella, el formulario lleva directo a
+// /gracias, como antes. Cuando confirma, Cal.com avisa con "bookingSuccessfulV2" (trae startTime) y pasamos a /gracias.
+export const CALCOM_LINK = (process.env.NEXT_PUBLIC_CALCOM_LINK ?? '').trim().replace(/^https?:\/\/(app\.)?cal\.com\//, '')
+
+type Cal = ((...args: unknown[]) => void) & { loaded?: boolean; ns?: Record<string, unknown>; q?: unknown[] }
+declare global {
+  interface Window {
+    Cal?: Cal
+  }
+}
+
+/** El código de inserción oficial de Cal.com: crea window.Cal y carga su script una sola vez. */
+function cargarCal(): Cal {
+  if (window.Cal) return window.Cal
+  const w = window as unknown as Record<string, unknown>
+  const d = document
+  const p = (a: { q: unknown[] }, ar: unknown) => a.q.push(ar)
+  const cal = function (...ar: unknown[]) {
+    const c = w.Cal as Cal & { q: unknown[]; ns: Record<string, unknown> }
+    if (!c.loaded) {
+      c.ns = {}
+      c.q = c.q || []
+      const s = d.createElement('script')
+      s.src = 'https://app.cal.com/embed/embed.js'
+      s.async = true
+      d.head.appendChild(s)
+      c.loaded = true
+    }
+    p(c, ar)
+  } as Cal
+  w.Cal = cal
+  return cal
+}
+
+export default function Agenda({ nombre, email, alAgendar }: { nombre: string; email: string; alAgendar: (inicio?: string) => void }) {
+  const caja = useRef<HTMLDivElement>(null)
+  const listo = useRef(false)
+
+  useEffect(() => {
+    if (!caja.current || listo.current || !CALCOM_LINK) return
+    listo.current = true
+    const Cal = cargarCal()
+    Cal('init', { origin: 'https://cal.com' })
+    Cal('inline', {
+      elementOrSelector: '#agenda-calcom',
+      calLink: CALCOM_LINK,
+      layout: 'month_view',
+      config: { name: nombre, email, layout: 'month_view' },
+    })
+    Cal('ui', { hideEventTypeDetails: false, layout: 'month_view' })
+    Cal('on', {
+      action: 'bookingSuccessfulV2',
+      callback: (e: { detail?: { data?: { startTime?: string } } }) => alAgendar(e.detail?.data?.startTime),
+    })
+  }, [nombre, email, alAgendar])
+
+  return <div id="agenda-calcom" ref={caja} className="min-h-[560px] w-full overflow-auto rounded-tarjeta" />
+}

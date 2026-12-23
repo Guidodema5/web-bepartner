@@ -1,7 +1,6 @@
 import Link from 'next/link'
 import Navbar from './Navbar'
 import Footer from './Footer'
-import WhatsAppButton from './WhatsAppButton'
 
 /** Marco de las páginas del blog, las guías por rubro y el autor: menú, migas de pan visibles y pie. */
 export default function PaginaInterna({ migas, children }: { migas: { nombre: string; url: string }[]; children: React.ReactNode }) {
@@ -20,7 +19,6 @@ export default function PaginaInterna({ migas, children }: { migas: { nombre: st
         {children}
       </main>
       <Footer />
-      <WhatsAppButton />
     </>
   )
 }
