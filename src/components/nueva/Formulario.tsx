@@ -76,7 +76,7 @@ function irAGracias(nombre: string, inicio?: string) {
 export default function Formulario({ pagina, tipo }: { pagina: string; tipo?: string }) {
   const [enviando, setEnviando] = useState(false)
   const [fallo, setFallo] = useState(false)
-  const [agenda, setAgenda] = useState<{ nombre: string; email: string } | null>(null)
+  const [agenda, setAgenda] = useState<{ nombre: string; email: string; telefono: string } | null>(null)
   const {
     register,
     handleSubmit,
@@ -136,7 +136,7 @@ export default function Formulario({ pagina, tipo }: { pagina: string; tipo?: st
       return
     }
     setEnviando(false)
-    setAgenda({ nombre: data.nombre.trim(), email: data.email.trim() })
+    setAgenda({ nombre: data.nombre.trim(), email: data.email.trim(), telefono })
     document.getElementById('contacto')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
@@ -184,7 +184,7 @@ export default function Formulario({ pagina, tipo }: { pagina: string; tipo?: st
             </h2>
             <p className="mt-4 text-lg text-noche-suave">Ya tenemos tus datos. Reservá el horario que te quede mejor.</p>
           </div>
-          <Agenda nombre={agenda.nombre} email={agenda.email} alAgendar={agendado} />
+          <Agenda nombre={agenda.nombre} email={agenda.email} telefono={agenda.telefono} alAgendar={agendado} />
         </div>
       </section>
     )

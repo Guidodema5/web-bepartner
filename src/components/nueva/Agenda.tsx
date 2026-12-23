@@ -37,7 +37,7 @@ function cargarCal(): Cal {
   return cal
 }
 
-export default function Agenda({ nombre, email, alAgendar }: { nombre: string; email: string; alAgendar: (inicio?: string) => void }) {
+export default function Agenda({ nombre, email, telefono, alAgendar }: { nombre: string; email: string; telefono: string; alAgendar: (inicio?: string) => void }) {
   const caja = useRef<HTMLDivElement>(null)
   const listo = useRef(false)
 
@@ -50,14 +50,15 @@ export default function Agenda({ nombre, email, alAgendar }: { nombre: string; e
       elementOrSelector: '#agenda-calcom',
       calLink: CALCOM_LINK,
       layout: 'month_view',
-      config: { name: nombre, email, layout: 'month_view' },
+      // El WhatsApp va en los datos extra de la reserva, para que el CRM encuentre al contacto cuando llegue el aviso.
+      config: { name: nombre, email, 'metadata[telefono]': telefono, layout: 'month_view' },
     })
     Cal('ui', { hideEventTypeDetails: false, layout: 'month_view' })
     Cal('on', {
       action: 'bookingSuccessfulV2',
       callback: (e: { detail?: { data?: { startTime?: string } } }) => alAgendar(e.detail?.data?.startTime),
     })
-  }, [nombre, email, alAgendar])
+  }, [nombre, email, telefono, alAgendar])
 
   return <div id="agenda-calcom" ref={caja} className="min-h-[560px] w-full overflow-auto rounded-tarjeta" />
 }
