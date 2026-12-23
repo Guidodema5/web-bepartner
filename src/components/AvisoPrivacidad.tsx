@@ -5,8 +5,8 @@ export default function AvisoPrivacidad() {
       Al enviar, aceptás nuestra{' '}
       <a href="/privacidad" target="_blank" className="underline underline-offset-2 hover:text-text-heading">
         Política de privacidad
-      </a>{' '}
-      y que te contactemos por WhatsApp o mail.
+      </a>
+      .
     </p>
   )
 }

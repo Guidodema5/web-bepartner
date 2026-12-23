@@ -1,94 +1,82 @@
 import { NextResponse } from 'next/server'
-import { TEXTO_CONSENTIMIENTO } from '@/lib/legal'
-import { CAMPOS_NUEVOS, resumenRespuestas } from '@/lib/preguntas'
-import { telefonoCompleto } from '@/lib/telefono'
+import { armarEnvio, armarFila, cayoEnLaTrampa, CAMPO_TRAMPA, crearLimite, crmConfigurado, enviarAlCrm, huella, revisar, TAMANO_MAXIMO, type EstadoCrm } from '@/lib/contacto'
 
-// Recibe el formulario de contacto y lo guarda como fila en el Google Sheet de
-// contactos, a través de un Apps Script publicado como app web. La dirección
-// del script vive en la variable SHEET_WEBHOOK_URL de Vercel.
-// Preguntas del closer (22/12/2026): van en columnas nuevas al final de la planilla (CAMPOS_NUEVOS) y, además, todas
-// juntas en "desafio", que no se usaba, para que se lean aunque la planilla todavía no tenga las columnas nuevas.
-const CAMPOS = ['nombre', 'email', 'telefono', 'url_tienda', 'facturacion', 'invierte_ads', 'desafio', 'pagina', ...CAMPOS_NUEVOS] as const
+// Recibe el formulario de contacto. Cuidados (Guido, 18/12/2026):
+//   · tamaño máximo, límite de envíos y trampa para robots;
+//   · el teléfono se valida acá también (no alcanza con el navegador) y la aceptación de contacto es la que la
+//     persona eligió en la casilla: se guarda eso y el texto exacto;
+//   · se guarda como fila en el Google Sheet de contactos (Apps Script, variable SHEET_WEBHOOK_URL), como siempre;
+//   · si el CRM está conectado (CRM_ENTRADAS_URL y CRM_ENTRADAS_SECRETO), además se le manda firmado. Si el CRM no
+//     responde, la planilla guarda igual y el envío queda "pendiente": se reintenta solo (api/contacto/reintentar).
+export const dynamic = 'force-dynamic'
+export const maxDuration = 30
 
-// El apóstrofo hace que la planilla guarde el valor como texto: así no pierde
-// el + ni los ceros de un teléfono y no interpreta nada como fórmula.
-function comoTexto(valor: string) {
-  return /^[=+\-@0-9]/.test(valor) ? `'${valor}` : valor
-}
+const pasaElLimite = crearLimite()
+const responder = (estado: number, cuerpo: Record<string, unknown>) => NextResponse.json(cuerpo, { status: estado, headers: { 'Cache-Control': 'no-store' } })
 
-// Link para escribirle por WhatsApp con un clic (Guido, 01/12/2026). Los números argentinos se pasan al formato de
-// WhatsApp: 54 + 9 + código de área + número, sin el 0 del código ni el 15.
-// Las columnas de la planilla quedaron de la oferta de tiendas; con la de servicios se reaprovechan (01/12/2026):
-// "url_tienda" guarda el Instagram del negocio, "facturacion" guarda el tipo de negocio. "desafio" ya no se usa (02/12/2026).
-function linkWhatsApp(telefono: string) {
-  let n = telefono.replace(/\D/g, '')
-  if (!n) return ''
-  const esArgentino = !telefono.trim().startsWith('+') || n.startsWith('54')
-  if (!esArgentino) return `https://wa.me/${n}`
-  if (n.startsWith('54')) n = n.slice(2)
-  if (n.startsWith('9') && n.length === 11) n = n.slice(1)
-  if (n.startsWith('0')) n = n.slice(1)
-  if (n.length === 12) {
-    for (const area of [2, 3, 4]) {
-      if (n.slice(area, area + 2) === '15') {
-        n = n.slice(0, area) + n.slice(area + 2)
-        break
-      }
-    }
-  }
-  return n.length === 10 ? `https://wa.me/549${n}` : `https://wa.me/54${n}`
-}
-
-export async function POST(req: Request) {
-  const url = process.env.SHEET_WEBHOOK_URL
-  if (!url) {
-    console.error('Falta SHEET_WEBHOOK_URL: el contacto no se guardó')
-    return NextResponse.json({ ok: false }, { status: 500 })
-  }
-
-  let body: Record<string, unknown>
-  try {
-    body = await req.json()
-  } catch {
-    return NextResponse.json({ ok: false }, { status: 400 })
-  }
-
-  const fecha = new Date().toLocaleString('es-AR', { timeZone: 'America/Argentina/Buenos_Aires', hour12: false })
-  const fila: Record<string, string> = { fecha }
-  for (const campo of CAMPOS) {
-    fila[campo] = String(body[campo] ?? '').trim().slice(0, 2000)
-  }
-  if (!fila.email && !fila.telefono) {
-    return NextResponse.json({ ok: false }, { status: 400 })
-  }
-  // El teléfono, prolijo con la misma regla del formulario (acepta números de otros países con +). Si no cierra, se
-  // guarda como vino: el formulario ya lo controla y un contacto con mail no se pierde por eso.
-  fila.telefono = telefonoCompleto(fila.telefono) ?? fila.telefono
-  const resumen = resumenRespuestas(fila)
-  if (resumen) fila.desafio = resumen
-  // Aceptación de la política (Guido, 18/12/2026): dos columnas nuevas al final de la planilla, con el texto exacto
-  // que se mostraba debajo del botón. El texto sale del servidor, no del navegador.
-  const acepto = body.acepto_privacidad === true
-  fila.acepto_privacidad = acepto ? 'si' : 'no'
-  fila.texto_aceptado = acepto ? TEXTO_CONSENTIMIENTO : ''
-  // Teléfono y WhatsApp en una sola columna (01/12/2026): el teléfono se guarda como link para escribirle.
-  fila.telefono = linkWhatsApp(fila.telefono) || fila.telefono
-  // Oferta para negocios de servicios (04/11/2026): calificado = ya invierte en anuncios.
-  fila.calificado = fila.invierte_ads && fila.invierte_ads !== 'todavia_no' ? 'si' : 'no'
-
+async function guardarEnLaPlanilla(url: string, fila: Record<string, string>): Promise<boolean> {
   try {
     const res = await fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(Object.fromEntries(Object.entries(fila).map(([k, v]) => [k, comoTexto(v)]))),
+      body: JSON.stringify(fila),
       redirect: 'follow',
       signal: AbortSignal.timeout(15000),
     })
     if (!res.ok) throw new Error(`Apps Script respondió ${res.status}`)
+    return true
   } catch (e) {
     console.error('No se pudo guardar el contacto en el Sheet:', e)
-    return NextResponse.json({ ok: false }, { status: 502 })
+    return false
+  }
+}
+
+export async function POST(req: Request) {
+  const planilla = process.env.SHEET_WEBHOOK_URL
+  const crm = crmConfigurado()
+  if (!planilla && !crm) {
+    console.error('Falta SHEET_WEBHOOK_URL: el contacto no se guardó')
+    return responder(500, { ok: false })
   }
 
-  return NextResponse.json({ ok: true })
+  if (Number(req.headers.get('content-length') ?? 0) > TAMANO_MAXIMO) return responder(413, { ok: false })
+  const texto = await req.text()
+  if (Buffer.byteLength(texto, 'utf8') > TAMANO_MAXIMO) return responder(413, { ok: false })
+  let body: Record<string, unknown>
+  try {
+    const leido: unknown = JSON.parse(texto)
+    if (!leido || typeof leido !== 'object' || Array.isArray(leido)) throw new Error('forma')
+    body = leido as Record<string, unknown>
+  } catch {
+    return responder(400, { ok: false })
+  }
+
+  const ip = req.headers.get('x-real-ip')?.trim() || req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'sin-ip'
+  if (!pasaElLimite(ip)) return responder(429, { ok: false, error: 'limite' })
+  const remitente = crm ? huella(crm.secreto, ip) : undefined
+
+  // Robot: no va a la planilla. Se le contesta que sí, para que no aprenda. El CRM lo guarda aparte, sin avisar.
+  if (cayoEnLaTrampa(body)) {
+    if (crm) {
+      const r = revisar({ ...body, acepto_contacto: true })
+      if (r.ok) await enviarAlCrm(JSON.stringify(armarEnvio(r.contacto, { ahora: new Date(), remitente, trampa: String(body[CAMPO_TRAMPA]) })), { ...crm, intentos: 1 })
+    }
+    return responder(200, { ok: true })
+  }
+
+  const r = revisar(body)
+  if (!r.ok) return responder(400, { ok: false, campos: r.campos })
+
+  const ahora = new Date()
+  const envio = JSON.stringify(armarEnvio(r.contacto, { ahora, remitente }))
+  const estadoCrm: EstadoCrm | '' = crm ? await enviarAlCrm(envio, crm) : ''
+  // Si pasó el límite del CRM, allá quedó guardado aparte (y el equipo recibe un aviso). Acá se guarda igual en la
+  // planilla y a la persona se le dice que salió bien: nunca ve un error si su contacto quedó guardado.
+  const enElCrm: EstadoCrm | '' = estadoCrm === 'limite' ? 'apartado' : estadoCrm
+  const fecha = ahora.toLocaleString('es-AR', { timeZone: 'America/Argentina/Buenos_Aires', hour12: false })
+  const enPlanilla = planilla ? await guardarEnLaPlanilla(planilla, armarFila(r.contacto, { fecha, crm: enElCrm, envio })) : false
+
+  // Alcanza con que haya quedado en un lugar. Si no quedó en ninguno, la página le ofrece escribir por WhatsApp.
+  if (enPlanilla || enElCrm === 'ok' || enElCrm === 'apartado') return responder(200, { ok: true })
+  return responder(502, { ok: false })
 }

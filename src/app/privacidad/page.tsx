@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import PaginaInterna from '@/components/PaginaInterna'
-import { TITULAR, CUIT, EMAIL_CONTACTO, ACTUALIZADO_LEGALES } from '@/lib/legal'
+import { TITULAR, CUIT, EMAIL_CONTACTO, ACTUALIZADO_LEGALES, TEXTO_CONTACTO } from '@/lib/legal'
 
 // Política de privacidad (Guido, 18/12/2026). Describe solo lo que el sitio hace de verdad: el formulario de contacto
 // (src/app/api/contacto/route.ts → Google Sheet por Apps Script), el píxel de Meta (src/app/layout.tsx y los eventos de
@@ -59,11 +59,19 @@ export default function Privacidad() {
             <li>Tu email.</li>
             <li>Qué tipo de negocio tenés.</li>
             <li>El Instagram de tu negocio.</li>
-            <li>Cuánto invertís por mes en anuncios (en rangos).</li>
+            <li>Cuánto invertís por mes en anuncios y cuánto factura tu negocio (en rangos).</li>
+            <li>
+              Tu objetivo, qué te frena, con qué urgencia lo querés resolver, cuánto podrías invertir (en rangos), si ya
+              trabajaste con una agencia, quién más decide y si algo te impide llegar a horario a la reunión.
+            </li>
           </ul>
           <p>
-            Junto con eso guardamos la fecha y hora en que lo enviaste y el aviso que aceptaste al enviarlo: que estás de
-            acuerdo con esta política y con que te contactemos por WhatsApp o mail.
+            Junto con eso guardamos la fecha y hora en que lo enviaste, que aceptaste esta política al enviarlo y lo que
+            elegiste en la casilla para que te contactemos por WhatsApp o mail, con el texto exacto que tildaste.
+          </p>
+          <p>
+            También guardamos la dirección de la página desde la que lo enviaste, que puede decir de qué anuncio venís. Si
+            reservás una llamada, guardamos el día, el horario y el link de la reunión.
           </p>
           <p>
             Además, mientras navegás, el píxel de Meta (una herramienta de Facebook e Instagram) registra qué páginas
@@ -76,14 +84,20 @@ export default function Privacidad() {
             email y tu teléfono (y puede tomar también tu nombre), los cifra en tu navegador (los convierte en un código que
             no se puede leer) y se los manda a Meta, junto con el aviso de que enviaste el formulario y en tus visitas
             siguientes al sitio. Meta los usa para reconocer si tenés una cuenta de Facebook o Instagram y así medir qué
-            anuncio te trajo. El resto de lo que escribís en el formulario no le llega a Meta.
+            anuncio te trajo. Más adelante también podemos avisarle a Meta, con esos mismos datos cifrados, si calificaste, si
+            agendaste una llamada o si nos contrataste y por qué monto. Lo demás que escribís en el formulario no le llega a
+            Meta.
           </p>
           <p>No te pedimos datos sensibles ni datos de pago, y el sitio no tiene cuentas ni contraseñas.</p>
         </Seccion>
 
         <Seccion titulo="Para qué los usamos">
           <ul className="list-disc space-y-1 pl-6">
-            <li>Para responderte y coordinar una llamada, por WhatsApp o por email.</li>
+            <li>Para responderte por tu consulta y coordinar una llamada, por WhatsApp o por email.</li>
+            <li>
+              Para escribirte por nuestros servicios, por WhatsApp o por email. Solo si lo aceptaste: en el formulario hay una
+              casilla, que no viene marcada, con este texto: «{TEXTO_CONTACTO}»
+            </li>
             <li>Para ver si tu negocio encaja con lo que hacemos antes de hablar.</li>
             <li>Para guardar constancia de que aceptaste esta política al enviar el formulario.</li>
             <li>
@@ -91,6 +105,10 @@ export default function Privacidad() {
               a personas parecidas a quienes ya nos visitaron.
             </li>
           </ul>
+          <p>
+            Podés pedir la baja cuando quieras: respondé «baja» al mensaje que te mandamos, o escribinos a {EMAIL_CONTACTO}. No
+            te volvemos a escribir.
+          </p>
           <p>No vendemos ni alquilamos tus datos.</p>
         </Seccion>
 
@@ -103,7 +121,15 @@ export default function Privacidad() {
             </li>
             <li>
               <strong className="text-text-heading">Google</strong>: los datos del formulario se guardan en una planilla de
-              Google (Google Sheets) a la que solo accede nuestro equipo.
+              Google (Google Sheets) a la que solo accede nuestro equipo. Las llamadas son por Google Meet.
+            </li>
+            <li>
+              <strong className="text-text-heading">Supabase</strong>: guarda la base de nuestro sistema de contactos (CRM),
+              donde también quedan los datos del formulario y de la reunión. Solo accede nuestro equipo.
+            </li>
+            <li>
+              <strong className="text-text-heading">Cal.com</strong>: es la agenda donde elegís el día y el horario. Recibe tu
+              nombre, tu email y tu WhatsApp.
             </li>
             <li>
               <strong className="text-text-heading">Meta</strong> (Facebook e Instagram): recibe la información del píxel

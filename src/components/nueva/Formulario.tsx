@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { motion } from 'framer-motion'
 import { ArrowRight, Loader2 } from 'lucide-react'
@@ -8,6 +8,8 @@ import { TIPOS_DE_NEGOCIO } from './datos'
 import { aparecer, LuzVioleta } from './Bloques'
 import { IconoWhatsApp, WHATSAPP_URL } from '../Llamado'
 import AvisoPrivacidad from '@/components/AvisoPrivacidad'
+import CuidadosFormulario, { datosDeLaPagina, nuevoIdDeEnvio, type CamposDeCuidado } from '@/components/CuidadosFormulario'
+import { paraEnviar } from '@/lib/formulario'
 import Agenda, { CALCOM_LINK } from './Agenda'
 import { AYUDA_TELEFONO, telefonoCompleto } from '@/lib/telefono'
 import {
@@ -58,7 +60,7 @@ type Datos = {
   decisor: string
   decisor_quien: string
   puntualidad: string
-}
+} & CamposDeCuidado
 
 /** El teléfono completo con su país ("+5491155550142"), o null si no está bien escrito. */
 function armarTelefono(pais: string, numero: string): string | null {
@@ -76,6 +78,7 @@ function irAGracias(nombre: string, inicio?: string) {
 export default function Formulario({ pagina, tipo }: { pagina: string; tipo?: string }) {
   const [enviando, setEnviando] = useState(false)
   const [fallo, setFallo] = useState(false)
+  const idEnvio = useRef(nuevoIdDeEnvio())
   const [agenda, setAgenda] = useState<{ nombre: string; email: string; telefono: string } | null>(null)
   const {
     register,
@@ -95,6 +98,8 @@ export default function Formulario({ pagina, tipo }: { pagina: string; tipo?: st
       urgencia: '',
       capital: '',
       decisor: '',
+      acepto_contacto: false,
+      ref_interna: '',
     },
   })
   const pais = watch('pais')
@@ -111,7 +116,9 @@ export default function Formulario({ pagina, tipo }: { pagina: string; tipo?: st
       const r = await fetch('/api/contacto', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...resto, decisor_quien: data.decisor === 'Sí' ? data.decisor_quien : '', telefono, pagina, acepto_privacidad: true }),
+        body: JSON.stringify(
+          paraEnviar({ ...resto, decisor_quien: data.decisor === 'Sí' ? data.decisor_quien : '', telefono, seccion: pagina }, datosDeLaPagina(idEnvio.current)),
+        ),
       })
       guardado = r.ok
     } catch (e) {
@@ -210,7 +217,7 @@ export default function Formulario({ pagina, tipo }: { pagina: string; tipo?: st
           {...aparecer}
           className="overflow-hidden rounded-tarjeta bg-surface-card p-6 shadow-[0_30px_80px_-30px_rgba(164,107,198,0.45)] sm:p-8"
         >
-          <form onSubmit={handleSubmit(enviar)} className="flex flex-col gap-4">
+          <form onSubmit={handleSubmit(enviar)} className="relative flex flex-col gap-4">
             <div>
               <input {...register('nombre', { required: 'Tu nombre y apellido son obligatorios' })} placeholder="Nombre y apellido" autoComplete="name" className={campo} />
               {error(errors.nombre?.message)}
@@ -313,6 +320,7 @@ export default function Formulario({ pagina, tipo }: { pagina: string; tipo?: st
               {error(errors.puntualidad?.message)}
             </div>
 
+            <CuidadosFormulario register={register} error={errors.acepto_contacto?.message} />
             <button type="submit" disabled={enviando} className="btn-primary mt-2 w-full gap-2">
               {enviando ? <Loader2 size={18} className="animate-spin" /> : <>Quiero coordinar una llamada <ArrowRight size={18} /></>}
             </button>
