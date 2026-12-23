@@ -3,6 +3,7 @@ import { GeistSans } from 'geist/font/sans'
 import { GeistMono } from 'geist/font/mono'
 import './globals.css'
 import Script from 'next/script'
+import AnotarLlegada from '@/components/AnotarLlegada'
 import { SITIO, ID_ORGANIZACION, organizacion, grafo } from '@/lib/seo'
 
 // Misma tipografía que la app de anuncios: Geist para todo y Geist Mono para etiquetas y números.
@@ -125,7 +126,10 @@ export default function RootLayout({
         {/* Solo mide en bepartner.lat: las pruebas en la computadora no cuentan como leads (23/12/2026). */}
         {/* End Meta Pixel Code */}
       </head>
-      <body className="font-sans">{children}</body>
+      <body className="font-sans">
+        <AnotarLlegada />
+        {children}
+      </body>
     </html>
   )
 }

@@ -67,7 +67,10 @@ export default function Privacidad() {
             elegiste en la casilla para que te contactemos por WhatsApp o mail, con el texto exacto que tildaste.
           </p>
           <p>
-            También guardamos la dirección de la página desde la que lo enviaste, que puede decir de qué anuncio venís. Si
+            También guardamos la dirección de la página desde la que lo enviaste, que puede decir de qué anuncio venís.
+            Para no perder ese dato si cambiás de página o volvés otro día, tu navegador recuerda por 90 días por dónde
+            llegaste al sitio la primera vez y la última. Lo recibimos solo si enviás el formulario, junto con los códigos
+            que el píxel de Meta deja en tu navegador. Si
             reservás una llamada, guardamos el día, el horario y el link de la reunión. Si la vamos a grabar, te lo avisamos
             antes: en ese caso guardamos también lo que se habló, por escrito.
           </p>

@@ -60,7 +60,11 @@ export type Contacto = {
   aceptoContacto: boolean
   pagina: string
   referente: string
+  /** Cómo llegó al sitio: el anuncio que tocó, aunque haya sido días antes (lib/llegada). */
+  llegada: LlegadaRecibida | null
 }
+type Paso = { en: string; pagina: string; referente: string }
+export type LlegadaRecibida = Paso & { primera?: Paso; fbc?: string; fbp?: string }
 
 export type Revision = { ok: true; contacto: Contacto } | { ok: false; campos: string[] }
 
@@ -73,6 +77,22 @@ export function cayoEnLaTrampa(cuerpo: Record<string, unknown>): boolean {
 export function numeroDeEnvio(v: unknown): string {
   const t = texto(v, 100)
   return /^[A-Za-z0-9_.:-]{8,100}$/.test(t) ? t : randomUUID()
+}
+
+/** Es un dato de más: si llega mal, el contacto se guarda igual y sin él. */
+export function leerLlegada(v: unknown): LlegadaRecibida | null {
+  const paso = (x: unknown): Paso | null => {
+    const o = (x ?? {}) as Record<string, unknown>
+    const p = { en: texto(o.en, 40), pagina: texto(o.pagina, 1200), referente: texto(o.referente, 300) }
+    return p.pagina && !Number.isNaN(Date.parse(p.en)) ? p : null
+  }
+  const vale = paso(v)
+  if (!vale) return null
+  const o = v as Record<string, unknown>
+  const primera = paso(o.primera)
+  const fbc = texto(o.fbc, 700)
+  const fbp = texto(o.fbp, 100)
+  return { ...vale, ...(primera ? { primera } : {}), ...(fbc ? { fbc } : {}), ...(fbp ? { fbp } : {}) }
 }
 
 export function revisar(cuerpo: Record<string, unknown>): Revision {
@@ -101,6 +121,7 @@ export function revisar(cuerpo: Record<string, unknown>): Revision {
       aceptoContacto: true,
       pagina: texto(cuerpo.pagina),
       referente: texto(cuerpo.referente),
+      llegada: leerLlegada(cuerpo.llegada),
     },
   }
 }
@@ -159,6 +180,7 @@ export function armarEnvio(c: Contacto, o: { ahora: Date; remitente?: string; tr
     formulario: 'contacto',
     ...(c.pagina ? { pagina: c.pagina } : {}),
     ...(c.referente ? { referente: c.referente } : {}),
+    ...(c.llegada ? { llegada: c.llegada } : {}),
     contacto: { nombre: c.nombre, telefono: c.telefono, email: c.email },
     respuestas,
     consentimiento: { acepto: c.aceptoContacto, texto: c.aceptoContacto ? TEXTO_CONTACTO : '', fecha },

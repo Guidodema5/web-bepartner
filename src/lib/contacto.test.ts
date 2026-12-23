@@ -123,6 +123,17 @@ describe('envío al CRM', () => {
     })
   })
 
+  it('lleva el anuncio que tocó aunque haya sido otro día y en otra página; si ese dato llega mal, el contacto entra igual', () => {
+    const paso = { en: '2026-12-16T10:00:00.000Z', pagina: 'https://bepartner.lat/?utm_source=meta&utm_campaign=x', referente: 'https://l.instagram.com/' }
+    const con = (llegada: unknown) => {
+      const r = revisar({ ...bueno, llegada })
+      if (!r.ok) throw new Error('datos de prueba mal')
+      return armarEnvio(r.contacto, { ahora })
+    }
+    expect(con({ ...paso, primera: paso, fbc: 'fb.1.1797000000000.abc', fbp: 'fb.1.1797000000000.123', otra: 'cosa' }).llegada).toEqual({ ...paso, primera: paso, fbc: 'fb.1.1797000000000.abc', fbp: 'fb.1.1797000000000.123' })
+    for (const mal of [undefined, null, 'x', 7, {}, { ...paso, en: 'ayer' }]) expect(con(mal)).not.toHaveProperty('llegada')
+  })
+
   it('si entró por la portada, no manda un tipo de negocio que nadie eligió', () => {
     const envio = armarEnvio({ ...contacto, facturacion: 'Sin especificar (entró por la portada)' }, { ahora }) as { respuestas: { clave: string }[] }
     expect(envio.respuestas.map((r) => r.clave)).not.toContain('facturacion')

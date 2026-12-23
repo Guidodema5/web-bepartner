@@ -1,6 +1,7 @@
 import type { UseFormRegister } from 'react-hook-form'
 import { ETIQUETA_TRAMPA, TRAMPA_EN_LA_PAGINA } from '@/lib/formulario'
 import { TEXTO_CONTACTO } from '@/lib/legal'
+import { llegadaParaEnviar } from '@/lib/llegada'
 
 // Dos cuidados que comparten los formularios de contacto (Guido, 18/12/2026):
 //   · la casilla para aceptar el contacto: nunca viene marcada, la tilda la persona. Sin tildar no se envía;
@@ -35,7 +36,7 @@ export default function CuidadosFormulario({ register, error }: { register: UseF
 
 /** Lo que cada formulario le suma a sus datos antes de enviar. */
 export function datosDeLaPagina(idEnvio: string) {
-  return { id_envio: idEnvio, pagina: window.location.href.slice(0, 2000), referente: document.referrer.slice(0, 2000) }
+  return { id_envio: idEnvio, pagina: window.location.href.slice(0, 2000), referente: document.referrer.slice(0, 2000), llegada: llegadaParaEnviar() }
 }
 
 /** Número único del envío: uno por formulario abierto. Si se reintenta, es el mismo y no se duplica. */
