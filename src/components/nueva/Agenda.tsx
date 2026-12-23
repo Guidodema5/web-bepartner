@@ -2,10 +2,10 @@
 
 import { useEffect, useRef } from 'react'
 
-// Agenda de Cal.com (Guido, 22/12/2026): después del formulario la persona elige día y horario. La dirección del
-// evento va en NEXT_PUBLIC_CALCOM_LINK (por ejemplo "bepartner/llamada"); sin ella, el formulario lleva directo a
-// /gracias, como antes. Cuando confirma, Cal.com avisa con "bookingSuccessfulV2" (trae startTime) y pasamos a /gracias.
-export const CALCOM_LINK = (process.env.NEXT_PUBLIC_CALCOM_LINK ?? '').trim().replace(/^https?:\/\/(app\.)?cal\.com\//, '')
+// Agenda de Cal.com (Guido, 22/12/2026): después del formulario la persona elige día y horario. El evento es
+// "Llamada con Bepartner" de la cuenta de Cal.com de la agencia (cal.com/guido-dy6jgp/llamada, 60 minutos, Google Meet,
+// lunes a viernes, próximos 4 días hábiles). Se puede cambiar con NEXT_PUBLIC_CALCOM_LINK. Cuando confirma, Cal.com avisa con "bookingSuccessfulV2" (trae startTime) y pasamos a /gracias.
+export const CALCOM_LINK = (process.env.NEXT_PUBLIC_CALCOM_LINK || 'guido-dy6jgp/llamada').trim().replace(/^https?:\/\/(app\.)?cal\.com\//, '')
 
 type Cal = ((...args: unknown[]) => void) & { loaded?: boolean; ns?: Record<string, unknown>; q?: unknown[] }
 declare global {
