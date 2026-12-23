@@ -21,7 +21,7 @@ function doPost(e) {
 // Reintento de lo que quedó "pendiente" porque el CRM no respondió. Se programa una sola vez:
 // Activadores > Agregar activador > función "reintentarPendientes" · según tiempo · cada 10 minutos.
 // Necesita dos datos en Configuración del proyecto > Propiedades de la secuencia de comandos:
-//   REINTENTO_URL      https://bepartner.lat/api/contacto/reintentar
+//   REINTENTO_URL      https://www.bepartner.lat/api/contacto/reintentar
 //   REINTENTO_SECRETO  el mismo valor que la variable REINTENTO_SECRETO de Vercel
 // Mandar dos veces el mismo envío no duplica el contacto: el CRM reconoce su número.
 // La primera vez que corre, Google pide permiso para mandar mails en tu nombre: es para el aviso de pendientes.
