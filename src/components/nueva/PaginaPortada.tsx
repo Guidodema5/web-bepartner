@@ -75,7 +75,7 @@ export default function PaginaPortada() {
           aQuien="Para mayoristas, distribuidores, fábricas e inmobiliarias"
           titulo={
             <>
-              Conseguí <Resaltado>clientes calificados</Resaltado> con publicidad digital
+              Conseguí <Resaltado>clientes calificados</Resaltado> con la publicidad digital
             </>
           }
           bajada="Sin depender de los métodos tradicionales ni perder plata con curiosos que no compran."
@@ -160,11 +160,11 @@ export default function PaginaPortada() {
 function Historia() {
   return (
     <section id="historia" className="px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-      <motion.div {...aparecer} className="tarjeta mx-auto grid max-w-5xl overflow-hidden md:grid-cols-[1fr_1.2fr]">
-        <div className="relative aspect-[4/3] md:aspect-auto md:min-h-[440px]">
-          <Image src="/demaria.jpg" alt="Guido Demaria, fundador de Bepartner" fill sizes="(min-width: 768px) 460px, 100vw" className="object-cover object-[35%_30%]" />
+      <motion.div {...aparecer} className="tarjeta mx-auto grid max-w-5xl items-center gap-2 p-7 sm:p-10 md:grid-cols-[240px_1fr] md:gap-12">
+        <div className="relative mx-auto aspect-[4/5] w-44 overflow-hidden rounded-2xl md:w-full">
+          <Image src="/demaria.jpg" alt="Guido Demaria, fundador de Bepartner" fill sizes="240px" className="object-cover object-[35%_30%]" />
         </div>
-        <div className="flex flex-col justify-center p-7 sm:p-10">
+        <div className="mt-6 flex flex-col justify-center md:mt-0">
           <span className="section-label text-violeta-600">Nuestra historia</span>
           <h2 className="mt-3 font-display text-3xl font-semibold leading-tight tracking-tight text-text-heading sm:text-4xl">
             No somos una agencia más
