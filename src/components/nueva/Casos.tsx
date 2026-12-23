@@ -13,12 +13,15 @@ import { aparecer, Cierre, Seccion } from './Bloques'
 
 const ICONOS: Record<string, typeof Truck> = { repuestos: Truck, joyeria: Gem }
 
+// Los mismos casos en las 3 páginas (Guido, 23/12/2026); deRentas siempre primero.
+const CASOS_DE_EXITO = ['derentas', 'repuestos', 'joyeria', 'paracasa']
+
 export default function Casos({
-  ids,
+  ids = CASOS_DE_EXITO,
   pagina,
-  titulo = 'Negocios que ya consiguen clientes calificados',
+  titulo = 'Dependían de lo tradicional. Hoy sus clientes les llegan por internet.',
 }: {
-  ids: string[]
+  ids?: string[]
   pagina: string
   titulo?: React.ReactNode
 }) {

@@ -23,41 +23,37 @@ export default function Empresas() {
         aQuien: 'Para mayoristas, distribuidores y fábricas',
         titulo: (
           <>
-            Conseguí clientes calificados <Resaltado>en todo el país</Resaltado>
+            Vendé en todo el país <Resaltado>sin depender de tus vendedores ni de tu red de siempre</Resaltado>
           </>
         ),
-        bajada: 'Sin depender de los métodos tradicionales ni perder plata con curiosos.',
+        bajada: 'Con publicidad digital que te trae negocios que compran, no curiosos.',
         etiquetaIdentificacion: '¿Te pasa esto?',
         tituloIdentificacion: 'Vendés bien, pero siempre a los mismos',
         identificacion: [
           'Le vendés siempre a la misma red de clientes y hay meses buenos y meses muertos.',
-          'Dependés de que tus vendedores salgan a buscar.',
+          'Dependés de tus vendedores: si uno se va, se lleva clientes y ventas.',
           'Vendés en tu zona y nunca llegaste a las provincias.',
           'Probaste publicidad y te escribían particulares, no negocios.',
         ],
-        // Costo de oportunidad con una cuenta de ejemplo (Guido, 17/12/2026: más grande y concreto).
+        // Costo de oportunidad, sin cifras inventadas (Guido, 23/12/2026).
         costo: {
-          titulo: 'Lo que te cuesta seguir vendiéndole solo a tu red',
-          pasos: [
-            { numero: '1 cliente', texto: 'mayorista nuevo no te compra una vez: te compra todos los meses.' },
-            { numero: '2 por mes', texto: 'negocios que te comprarían, pero no saben que existís.' },
-            { numero: '24 al año', texto: 'clientes que le compran todos los meses a tu competencia.' },
+          titulo: 'Cada mes que seguís igual, le dejás ventas a tu competencia',
+          items: [
+            'Hay negocios en otras provincias que compran lo que vendés y no saben que existís.',
+            'Le compran a otro, y un cliente mayorista vuelve a comprar.',
+            'Tu facturación sigue atada a los mismos clientes y a lo que consigan tus vendedores.',
           ],
-          cierre: 'No perdés una venta: perdés todo lo que esos negocios te iban a comprar durante años.',
-          nota: 'Es un ejemplo para hacer la cuenta: poné los números de tu negocio.',
         },
-        // deRentas siempre primero (Guido, 17/12/2026); después los mayoristas.
-        casos: ['derentas', 'repuestos', 'joyeria', 'paracasaMayorista'],
         sistema: [
           { titulo: 'A quién le vendés', texto: 'Qué negocios que compran por mayor son un buen cliente para vos y dónde están.' },
           { titulo: 'Por qué te eligen', texto: 'Por qué un comercio te tiene que comprar a vos y no a tu competencia.' },
           { titulo: 'Qué les decís y dónde', texto: 'Anuncios que le hablan solo a ese cliente, no a particulares.' },
           { titulo: 'Una página que filtra', texto: 'Para que te escriban negocios listos para comprar, no curiosos.' },
         ],
-        queCambia: [
-          'Te escriben negocios de todo el país que compran por mayor.',
-          'Tus vendedores atienden pedidos, no curiosos.',
-        ],
+        cambio: {
+          hoy: ['Le vendés a tu red de siempre.', 'Dependés de que tus vendedores salgan a buscar.', 'No sabés qué te trae ventas.'],
+          con: ['Te compran negocios de todo el país.', 'Tus vendedores reciben interesados y se dedican a cerrar.', 'Sabés qué anuncio trae clientes.'],
+        },
         tipo: TIPO_EMPRESA,
         preguntas: PREGUNTAS_EMPRESAS,
       }}

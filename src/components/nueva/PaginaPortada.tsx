@@ -5,7 +5,7 @@ import { ArrowRight, Factory, Home } from 'lucide-react'
 import { aparecer, Cabecera, Cierre, Pie, Resaltado, Seccion, WhatsAppFlotante } from './Bloques'
 import Image from 'next/image'
 import { Portada, Tarjetas } from './Secciones'
-import { AppBepartner, Sistema } from './Sistema'
+import { AppBepartner, QueCambia, Sistema } from './Sistema'
 import Casos from './Casos'
 import Formulario from './Formulario'
 import Preguntas from './Preguntas'
@@ -62,7 +62,10 @@ const sistema = [
   { titulo: 'Una página que filtra', texto: 'Para que te escriban los que pueden comprar, no curiosos.' },
 ]
 
-const queCambia = ['Te escriben clientes que pueden comprar, no curiosos.', 'Tu equipo atiende ventas, no preguntas de precio.']
+const cambio = {
+  hoy: ['Le vendés siempre a la misma red.', 'Perdés tiempo con curiosos que preguntan y desaparecen.', 'No sabés qué te trae ventas.'],
+  con: ['Te compran clientes nuevos que hoy no te conocen.', 'Tu equipo habla con gente que puede comprar.', 'Sabés qué anuncio te trae clientes.'],
+}
 
 const noEsParaVos = ['Todavía no vendés.', 'No tenés quién atienda las consultas.', 'No vas a invertir en publicidad.', 'Buscás magia sin proceso.']
 
@@ -133,9 +136,11 @@ export default function PaginaPortada() {
           <Tarjetas items={diferencial} />
         </Seccion>
 
-        <Casos ids={['derentas', 'paracasa']} pagina={PAGINA} />
+        <Casos pagina={PAGINA} />
 
-        <Sistema pasos={sistema} cambia={queCambia} />
+        <Sistema pasos={sistema} />
+
+        <QueCambia cambio={cambio} />
 
         <AppBepartner pagina={PAGINA} />
 

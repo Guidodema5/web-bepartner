@@ -2,7 +2,7 @@
 
 import { Cabecera, Pie, WhatsAppFlotante } from './Bloques'
 import { Portada } from './Secciones'
-import { AppBepartner, Identificacion, Sistema, type Costo, type Paso } from './Sistema'
+import { AppBepartner, Identificacion, QueCambia, Sistema, type Cambio, type Costo, type Paso } from './Sistema'
 import Casos from './Casos'
 import Formulario from './Formulario'
 import Preguntas from './Preguntas'
@@ -21,9 +21,8 @@ export type Ruta = {
   tituloIdentificacion: React.ReactNode
   identificacion: string[]
   costo: Costo
-  casos: string[]
   sistema: Paso[]
-  queCambia: string[]
+  cambio: Cambio
   tipo: string
   preguntas: Pregunta[]
   video?: string
@@ -36,8 +35,9 @@ export default function PaginaRuta({ r }: { r: Ruta }) {
       <main>
         <Portada aQuien={r.aQuien} titulo={r.titulo} bajada={r.bajada} pagina={r.pagina} video={r.video} />
         <Identificacion etiqueta={r.etiquetaIdentificacion} titulo={r.tituloIdentificacion} items={r.identificacion} costo={r.costo} />
-        <Casos ids={r.casos} pagina={r.pagina} />
-        <Sistema pasos={r.sistema} cambia={r.queCambia} />
+        <Casos pagina={r.pagina} />
+        <Sistema pasos={r.sistema} />
+        <QueCambia cambio={r.cambio} />
         <AppBepartner pagina={r.pagina} />
         <Formulario pagina={r.pagina} tipo={r.tipo} />
         <Preguntas preguntas={r.preguntas} pagina={r.pagina} />
