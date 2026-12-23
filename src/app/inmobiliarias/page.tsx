@@ -23,7 +23,7 @@ export default function Inmobiliarias() {
         aQuien: 'Para agentes e inmobiliarias',
         titulo: (
           <>
-            Captá y vendé más <Resaltado>sin depender de referidos ni portales</Resaltado>
+            Captá y vendé más propiedades <Resaltado>sin depender de referidos ni portales</Resaltado>
           </>
         ),
         bajada: 'Clientes calificados con publicidad digital, sin perder plata con curiosos.',

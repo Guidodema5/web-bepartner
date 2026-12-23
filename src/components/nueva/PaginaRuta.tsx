@@ -11,7 +11,7 @@ import type { Pregunta } from './datos'
 // Página de ruta (empresas o inmobiliario): a donde llegan los anuncios. Sin fugas: sin menú, sin redes en el pie y
 // sin videos que saquen de la página. Solo el formulario (con el tipo de negocio ya elegido) y WhatsApp.
 // Los botones van en una sección sí y otra no (Guido, 17/12/2026): portada sí, identificación no, casos sí, sistema
-// no, App sí, preguntas no, y al final el formulario.
+// no, App sí, el formulario y, siempre al final, las preguntas frecuentes (Guido, 22/12/2026).
 export type Ruta = {
   pagina: string
   aQuien: string
@@ -39,8 +39,8 @@ export default function PaginaRuta({ r }: { r: Ruta }) {
         <Casos ids={r.casos} pagina={r.pagina} />
         <Sistema pasos={r.sistema} cambia={r.queCambia} />
         <AppBepartner pagina={r.pagina} />
-        <Preguntas preguntas={r.preguntas} pagina={r.pagina} />
         <Formulario pagina={r.pagina} tipo={r.tipo} />
+        <Preguntas preguntas={r.preguntas} pagina={r.pagina} />
       </main>
       <Pie />
       <WhatsAppFlotante pagina={r.pagina} />

@@ -29,7 +29,7 @@ const tipos = [
     href: RUTAS.inmobiliario,
     icono: Home,
     titulo: 'Agentes e inmobiliarias',
-    texto: 'Captá y vendé más sin depender de referidos ni portales.',
+    texto: 'Captá y vendé más propiedades sin depender de referidos ni portales.',
   },
 ]
 
@@ -146,9 +146,9 @@ export default function PaginaPortada() {
           <Cierre ubicacion="No es para vos" pagina={PAGINA} />
         </Seccion>
 
-        <Preguntas preguntas={PREGUNTAS_PORTADA} pagina={PAGINA} />
-
         <Formulario pagina={PAGINA} />
+
+        <Preguntas preguntas={PREGUNTAS_PORTADA} pagina={PAGINA} />
       </main>
       <Pie />
       <WhatsAppFlotante pagina={PAGINA} />
