@@ -6,7 +6,22 @@
 import { createHmac, randomUUID, timingSafeEqual } from 'node:crypto'
 import { telefonoCompleto } from './telefono'
 import { TEXTO_CONSENTIMIENTO, TEXTO_CONTACTO } from './legal'
-import { CAMPOS_NUEVOS, INVERSION_ADS, PREGUNTA_DECISOR_QUIEN, PREGUNTA_PUNTUALIDAD, DECISOR, PREGUNTAS_ANTES_DE_ADS, PREGUNTAS_DESPUES_DE_ADS, resumenRespuestas } from './preguntas'
+import {
+  AGENCIA_ANTES,
+  CAMPOS_NUEVOS,
+  CAPITAL,
+  DECISOR,
+  FACTURACION_HOY,
+  FACTURACION_META,
+  IMPEDIMENTO,
+  INVERSION_ADS,
+  OBJETIVO,
+  PREGUNTA_DECISOR_QUIEN,
+  PREGUNTA_PUNTUALIDAD,
+  resumenRespuestas,
+  SIN_TIPO,
+  URGENCIA,
+} from './preguntas'
 
 /** Tamaño máximo de un envío. Es el mismo tope que pone el CRM. */
 export const TAMANO_MAXIMO = 16 * 1024
@@ -18,9 +33,9 @@ type Campo = 'facturacion' | 'url_tienda' | 'invierte_ads' | (typeof CAMPOS_NUEV
 export const PREGUNTAS: { clave: Campo; pregunta: string }[] = [
   { clave: 'facturacion', pregunta: '¿Qué tipo de negocio tenés?' },
   { clave: 'url_tienda', pregunta: 'Instagram de tu negocio' },
-  ...PREGUNTAS_ANTES_DE_ADS.map((p) => ({ clave: p.id as Campo, pregunta: p.pregunta })),
+  ...[OBJETIVO, FACTURACION_HOY].map((p) => ({ clave: p.id as Campo, pregunta: p.pregunta })),
   { clave: 'invierte_ads', pregunta: INVERSION_ADS.pregunta },
-  ...PREGUNTAS_DESPUES_DE_ADS.map((p) => ({ clave: p.id as Campo, pregunta: p.pregunta })),
+  ...[AGENCIA_ANTES, FACTURACION_META, IMPEDIMENTO, URGENCIA, CAPITAL].map((p) => ({ clave: p.id as Campo, pregunta: p.pregunta })),
   { clave: 'decisor', pregunta: DECISOR.pregunta },
   { clave: 'decisor_quien', pregunta: PREGUNTA_DECISOR_QUIEN },
   { clave: 'puntualidad', pregunta: PREGUNTA_PUNTUALIDAD },
@@ -136,7 +151,7 @@ export function firmar(secreto: string, hora: number, cuerpo: string): string {
 /** El envío con la forma que lee el CRM (crm-bepartner, src/domain/entrada.ts). */
 export function armarEnvio(c: Contacto, o: { ahora: Date; remitente?: string; trampa?: string }): Record<string, unknown> {
   const valor = (clave: Campo) => (clave === 'invierte_ads' ? (INVERSION[c.invierte_ads] ?? c.invierte_ads) : clave === 'facturacion' || clave === 'url_tienda' ? c[clave] : c.respuestas[clave])
-  const respuestas = PREGUNTAS.map((p) => ({ ...p, respuesta: valor(p.clave) })).filter((r) => r.respuesta)
+  const respuestas = PREGUNTAS.map((p) => ({ ...p, respuesta: valor(p.clave) })).filter((r) => r.respuesta && r.respuesta !== SIN_TIPO)
   const fecha = o.ahora.toISOString()
   return {
     id_envio: c.idEnvio,

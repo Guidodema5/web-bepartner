@@ -23,41 +23,41 @@ export default function Inmobiliarias() {
         aQuien: 'Para agentes e inmobiliarias',
         titulo: (
           <>
-            Captá y vendé más <Resaltado>sin depender de referidos ni portales</Resaltado>
+            Captá y vendé más propiedades <Resaltado>sin depender de referidos ni portales</Resaltado>
           </>
         ),
         bajada: 'Clientes calificados con publicidad digital, sin perder plata con curiosos.',
         etiquetaIdentificacion: '¿Te pasa esto?',
         tituloIdentificacion: 'Trabajás un montón, pero dependés de que te llegue el cliente',
         identificacion: [
-          'Dependés de los portales y de que te recomienden.',
+          'Dependés de portales y referidos: si este mes nadie te recomienda, no tenés a quién venderle.',
           'Perdés tiempo saliendo a buscar propiedades y compradores.',
           'Hiciste publicidad y te escribieron curiosos que no compran ni venden.',
           'Hay meses que cerrás varias operaciones y meses que no cerrás ninguna.',
         ],
-        // Costo de oportunidad con una cuenta de ejemplo (Guido, 17/12/2026: más grande y concreto).
+        // Costo de oportunidad, sin cifras inventadas (Guido, 23/12/2026).
         costo: {
-          titulo: 'Lo que te cuesta depender de portales y referidos',
-          pasos: [
-            { numero: 'USD 3.000', texto: 'de comisión por vender una propiedad de USD 100.000 al 3%.' },
-            { numero: '2 por mes', texto: 'propietarios que quieren vender y no te encuentran.' },
-            { numero: 'USD 72.000', texto: 'al año en comisiones que cobra otra inmobiliaria.' },
+          titulo: 'Cada mes que seguís igual, otro capta las propiedades que podrías tener vos',
+          items: [
+            'El propietario que hoy quiere vender llama al que ve primero.',
+            'Con esa propiedad también se van los compradores que consultan.',
+            'Tu mes sigue dependiendo de que alguien te recomiende.',
           ],
-          cierre: 'Y cada propiedad que capta otro se lleva también a los compradores que te iban a llamar a vos.',
-          nota: 'Es un ejemplo para hacer la cuenta: poné los números de tu negocio.',
         },
-        casos: ['derentas', 'paracasa'],
         sistema: [
           { titulo: 'A quién le hablás', texto: 'Qué propiedades querés captar y qué es un buen comprador para vos.' },
           { titulo: 'Por qué te eligen', texto: 'Por qué un propietario te tiene que dar su propiedad a vos y no a otro.' },
           { titulo: 'Qué les decís y dónde', texto: 'Anuncios para propietarios y para compradores, no para curiosos.' },
           { titulo: 'Una página que filtra', texto: 'Para que te escriban los que pueden vender o comprar de verdad.' },
         ],
-        queCambia: [
-          'Captás propiedades con publicidad propia.',
-          'Te escriben compradores que pueden comprar.',
-          'No dejás los portales: sumás un canal tuyo.',
-        ],
+        cambio: {
+          hoy: ['Esperás un referido o un portal.', 'Perdés tiempo con curiosos.', 'Meses buenos y meses en cero.'],
+          con: [
+            'Tenés un canal propio que te trae propietarios y compradores.',
+            'Hablás con gente que puede comprar o vender.',
+            'Sabés de dónde sale tu próxima operación.',
+          ],
+        },
         tipo: TIPO_INMOBILIARIO,
         preguntas: PREGUNTAS_INMOBILIARIO,
       }}

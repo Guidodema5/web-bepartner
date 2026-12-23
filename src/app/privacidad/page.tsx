@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import PaginaInterna from '@/components/PaginaInterna'
-import { TITULAR, CUIT, EMAIL_CONTACTO, ACTUALIZADO_LEGALES, TEXTO_CONTACTO } from '@/lib/legal'
+import { TITULAR, CUIT, EMAIL_CONTACTO, ACTUALIZADO_PRIVACIDAD, TEXTO_CONTACTO } from '@/lib/legal'
 
 // Política de privacidad (Guido, 18/12/2026). Describe solo lo que el sitio hace de verdad: el formulario de contacto
 // (src/app/api/contacto/route.ts → Google Sheet por Apps Script), el píxel de Meta (src/app/layout.tsx y los eventos de
@@ -37,7 +37,7 @@ export default function Privacidad() {
       <article className="mx-auto max-w-3xl text-[16px] leading-relaxed">
         <span className="section-label">Legales</span>
         <h1 className="section-title mt-3">Política de privacidad</h1>
-        <p className="mt-2 text-sm text-text-secondary">Última actualización: {ACTUALIZADO_LEGALES}</p>
+        <p className="mt-2 text-sm text-text-secondary">Última actualización: {ACTUALIZADO_PRIVACIDAD}</p>
 
         <p className="mt-8">
           Acá te contamos, en simple, qué datos tuyos recibimos cuando usás www.bepartner.lat, para qué los usamos y qué
@@ -57,13 +57,10 @@ export default function Privacidad() {
             <li>Tu nombre.</li>
             <li>Tu número de WhatsApp.</li>
             <li>Tu email.</li>
-            <li>Qué tipo de negocio tenés.</li>
+            <li>Qué tipo de negocio tenés, según la página desde la que nos escribís.</li>
             <li>El Instagram de tu negocio.</li>
-            <li>Cuánto invertís por mes en anuncios y cuánto factura tu negocio (en rangos).</li>
-            <li>
-              Tu objetivo, qué te frena, con qué urgencia lo querés resolver, cuánto podrías invertir (en rangos), si ya
-              trabajaste con una agencia, quién más decide y si algo te impide llegar a horario a la reunión.
-            </li>
+            <li>Cuánto factura tu negocio, cuánto querés facturar y cuánto invertís por mes en anuncios (en rangos).</li>
+            <li>Si ya trabajaste con una agencia, qué te frena hoy y cuánto podrías invertir (en rangos).</li>
           </ul>
           <p>
             Junto con eso guardamos la fecha y hora en que lo enviaste, que aceptaste esta política al enviarlo y lo que
@@ -71,7 +68,8 @@ export default function Privacidad() {
           </p>
           <p>
             También guardamos la dirección de la página desde la que lo enviaste, que puede decir de qué anuncio venís. Si
-            reservás una llamada, guardamos el día, el horario y el link de la reunión.
+            reservás una llamada, guardamos el día, el horario y el link de la reunión. Si la vamos a grabar, te lo avisamos
+            antes: en ese caso guardamos también lo que se habló, por escrito.
           </p>
           <p>
             Además, mientras navegás, el píxel de Meta (una herramienta de Facebook e Instagram) registra qué páginas
@@ -130,6 +128,10 @@ export default function Privacidad() {
             <li>
               <strong className="text-text-heading">Cal.com</strong>: es la agenda donde elegís el día y el horario. Recibe tu
               nombre, tu email y tu WhatsApp.
+            </li>
+            <li>
+              <strong className="text-text-heading">Fathom y Anthropic</strong>: solo si grabamos la llamada. Fathom la pasa a
+              texto y Anthropic (una inteligencia artificial) la analiza para que atendamos mejor.
             </li>
             <li>
               <strong className="text-text-heading">Meta</strong> (Facebook e Instagram): recibe la información del píxel

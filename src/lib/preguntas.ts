@@ -1,6 +1,8 @@
 // Preguntas del formulario de contacto (pedido del closer, 22/12/2026), iguales para empresas e inmobiliario.
 // Cada pregunta guarda el texto de la opción elegida, así la planilla se lee sin traducir nada.
 // Los rangos de facturación son en pesos (decisión de Guido, 22/12/2026).
+// Guido, 23/12/2026: para bajar la fricción se dejaron de mostrar OBJETIVO, URGENCIA, DECISOR y PUNTUALIDAD (y el tipo
+// de negocio, que sale de la página). Quedan acá, con sus columnas, por si vuelven.
 
 export type Opciones = { id: string; pregunta: string; opciones: string[] }
 
@@ -34,7 +36,14 @@ export const FACTURACION_META: Opciones = {
 export const IMPEDIMENTO: Opciones = {
   id: 'impedimento',
   pregunta: '¿Qué te impide hoy llegar a ese objetivo?',
-  opciones: ['No sé cómo conseguir clientes', 'Tengo que mejorar mi oferta', 'Necesito llegar a más personas', 'No sé cómo crecer'],
+  // En palabras de alguien que no sabe de digital (Guido, 23/12/2026).
+  opciones: [
+    'Dependo de que me recomienden',
+    'Le vendo siempre a los mismos clientes',
+    'Me consultan muchos, pero pocos compran',
+    'Hice publicidad y no me funcionó',
+    'No sé cómo vender por internet',
+  ],
 }
 export const URGENCIA: Opciones = {
   id: 'urgencia',
@@ -65,9 +74,8 @@ export const INVERSION_ADS = {
   ],
 }
 
-/** Las preguntas de opciones, en el orden en que se muestran (después de nombre, mail, WhatsApp, negocio e Instagram). */
-export const PREGUNTAS_ANTES_DE_ADS = [OBJETIVO, FACTURACION_HOY]
-export const PREGUNTAS_DESPUES_DE_ADS = [AGENCIA_ANTES, FACTURACION_META, IMPEDIMENTO, URGENCIA, CAPITAL]
+/** Lo que se anota cuando la persona entró por la portada, donde no se sabe el tipo de negocio. */
+export const SIN_TIPO = 'Sin especificar (entró por la portada)'
 
 /** Columnas nuevas de la planilla, al final, en este orden (docs/apps-script-contactos.gs). */
 export const CAMPOS_NUEVOS = [

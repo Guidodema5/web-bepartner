@@ -3,6 +3,7 @@ export const TITULAR = 'Guido Demaria'
 export const CUIT = '20-44686490-5'
 export const EMAIL_CONTACTO = 'agencia@bepartner.lat'
 export const ACTUALIZADO_LEGALES = '18 de diciembre de 2026'
+export const ACTUALIZADO_PRIVACIDAD = '23 de diciembre de 2026'
 // El mismo número que src/components/Llamado.tsx (ese archivo es de cliente: no se puede importar desde una página del servidor).
 export const WHATSAPP_CONTACTO = `https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '5491125276593'}`
 

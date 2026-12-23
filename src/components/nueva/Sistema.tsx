@@ -2,11 +2,13 @@
 
 import { motion } from 'framer-motion'
 import Image from 'next/image'
-import { ArrowRight, BarChart3, Check, Cpu, Fuel, Gift, Megaphone, Minus, MonitorSmartphone, Sparkles, UserCheck, Users } from 'lucide-react'
+import { BarChart3, Camera, Check, Cpu, Gift, Megaphone, Minus, MonitorSmartphone, Trophy, Users } from 'lucide-react'
 import { aparecer, Cierre, LuzVioleta, Seccion } from './Bloques'
 
 export type Paso = { titulo: string; texto: string }
-export type Costo = { titulo: string; pasos: { numero: string; texto: string }[]; cierre: string; nota: string }
+/** Lo que se pierde cada mes que sigue igual. Sin cifras inventadas (Guido, 23/12/2026). */
+export type Costo = { titulo: string; items: string[] }
+export type Cambio = { hoy: string[]; con: string[] }
 
 /**
  * Para que el cliente se sienta identificado (Guido, 17/12/2026): lo que le pasa, y abajo, grande, lo que le cuesta
@@ -39,31 +41,22 @@ export function Identificacion({
         ))}
       </ul>
 
-      {/* El costo de oportunidad, con una cuenta concreta */}
+      {/* El costo de oportunidad: qué pierde cada mes que sigue igual */}
       <motion.div {...aparecer} className="mt-14 overflow-hidden rounded-tarjeta bg-noche-fondo">
-        <div className="relative px-6 py-10 sm:px-10 sm:py-12">
+        <div className="relative px-6 py-10 sm:px-10 sm:py-14">
           <LuzVioleta />
           <div className="relative">
-            <p className="section-label-noche text-center">Hacé la cuenta</p>
-            <h3 className="mx-auto mt-3 max-w-2xl text-center font-display text-3xl font-semibold tracking-tight text-noche-texto sm:text-4xl">
+            <p className="section-label-noche text-center">Lo que te cuesta no hacerlo</p>
+            <h3 className="mx-auto mt-3 max-w-3xl text-center font-display text-3xl font-semibold leading-tight tracking-tight text-noche-texto sm:text-4xl">
               {costo.titulo}
             </h3>
-            <div className="mt-10 grid items-stretch gap-4 lg:grid-cols-[1fr_auto_1fr_auto_1fr]">
-              {costo.pasos.map((p, i) => (
-                <Fragmento key={p.numero} flecha={i < costo.pasos.length - 1}>
-                  <div
-                    className={`rounded-2xl border p-6 text-center ${
-                      i === costo.pasos.length - 1 ? 'border-violeta-400/40 bg-brand-violet/20' : 'border-noche-linea bg-white/[0.03]'
-                    }`}
-                  >
-                    <p className="font-display text-4xl font-semibold tracking-tight text-violeta-200 sm:text-5xl">{p.numero}</p>
-                    <p className="mt-3 text-[16px] leading-snug text-noche-suave">{p.texto}</p>
-                  </div>
-                </Fragmento>
+            <ul className="mt-10 grid gap-8 md:grid-cols-3">
+              {costo.items.map((t) => (
+                <li key={t} className="border-t-2 border-violeta-400 pt-5 text-lg leading-relaxed text-noche-texto">
+                  {t}
+                </li>
               ))}
-            </div>
-            <p className="mx-auto mt-8 max-w-2xl text-center text-lg leading-relaxed text-noche-texto">{costo.cierre}</p>
-            <p className="mt-3 text-center text-sm text-noche-suave">{costo.nota}</p>
+            </ul>
           </div>
         </div>
       </motion.div>
@@ -71,86 +64,122 @@ export function Identificacion({
   )
 }
 
-function Fragmento({ flecha, children }: { flecha: boolean; children: React.ReactNode }) {
-  return (
-    <>
-      {children}
-      {flecha && (
-        <div className="flex items-center justify-center text-violeta-300">
-          <ArrowRight size={22} className="rotate-90 lg:rotate-0" />
-        </div>
-      )}
-    </>
-  )
-}
-
 const ICONOS_PASOS = [Users, Gift, Megaphone, MonitorSmartphone]
 
+const DURANTE = ['Te damos los guiones para tus videos.', 'Editamos los videos que grabás.', 'Mejoramos los anuncios todos los días.']
+const DESPUES = [
+  'Le damos un manual de ventas a tu equipo.',
+  'Cada semana vemos qué pasó con las consultas.',
+  'Encontramos dónde se pierden ventas y lo corregimos con vos.',
+]
+
 /**
- * El sistema, como en la web anterior (Guido, 17/12/2026): qué ordenamos antes de prender la publicidad, la nafta, y
- * abajo qué cambia en tu negocio (antes era una sección suelta).
+ * El sistema (Guido, 23/12/2026): que se vea que no hacemos solo publicidad. Trabajamos antes (los 4 pilares, propios
+ * de cada página), durante y después de cada consulta.
  */
-export function Sistema({ pasos, cambia }: { pasos: Paso[]; cambia: string[] }) {
+export function Sistema({ pasos }: { pasos: Paso[] }) {
   return (
     <Seccion
       id="sistema"
       etiqueta="Nuestro sistema"
-      titulo="El problema no son los anuncios. Es lo que falta antes de prender la publicidad."
-      bajada="Antes de invertir un peso en publicidad, ordenamos lo que hace que te consulte el que te puede comprar:"
+      titulo="No hacemos solo publicidad. Trabajamos antes, durante y después."
     >
-      <div className="grid gap-4 sm:grid-cols-2">
-        {pasos.map((p, i) => {
-          const Icono = ICONOS_PASOS[i % ICONOS_PASOS.length]
-          return (
-            <motion.div
-              key={p.titulo}
-              {...aparecer}
-              transition={{ ...aparecer.transition, delay: i * 0.06 }}
-              className="tarjeta flex items-start gap-4 p-6"
-            >
-              <span className="icono h-11 w-11 flex-shrink-0">
-                <Icono size={20} strokeWidth={1.75} />
-              </span>
-              <div>
-                <h3 className="text-lg font-semibold text-text-heading">
-                  {i + 1}. {p.titulo}
-                </h3>
-                <p className="mt-1 text-[16px] leading-relaxed text-text-secondary">{p.texto}</p>
+      <motion.div {...aparecer} className="tarjeta p-6 sm:p-9">
+        <Etapa cuando="Antes" titulo="Preparamos tu negocio para vender por internet" />
+        <div className="mt-7 grid gap-x-8 gap-y-7 sm:grid-cols-2">
+          {pasos.map((p, i) => {
+            const Icono = ICONOS_PASOS[i % ICONOS_PASOS.length]
+            return (
+              <div key={p.titulo} className="flex items-start gap-4">
+                <span className="icono h-11 w-11 flex-shrink-0">
+                  <Icono size={20} strokeWidth={1.75} />
+                </span>
+                <div>
+                  <h4 className="text-lg font-semibold text-text-heading">{p.titulo}</h4>
+                  <p className="mt-1 text-[16px] leading-relaxed text-text-secondary">{p.texto}</p>
+                </div>
               </div>
-            </motion.div>
-          )
-        })}
+            )
+          })}
+        </div>
+      </motion.div>
+
+      <div className="mt-5 grid gap-5 md:grid-cols-2">
+        <motion.div {...aparecer} className="tarjeta p-6 sm:p-9">
+          <Etapa cuando="Durante" titulo="Hacemos tu publicidad" />
+          <Lista items={DURANTE} />
+        </motion.div>
+        <motion.div {...aparecer} className="tarjeta p-6 sm:p-9">
+          <Etapa cuando="Después" titulo="Seguimos hasta la venta" />
+          <Lista items={DESPUES} />
+        </motion.div>
       </div>
-
-      <motion.div
-        {...aparecer}
-        className="mx-auto mt-6 flex max-w-3xl items-center justify-center gap-3 rounded-tarjeta border border-violeta-500/25 bg-white/60 px-6 py-4 text-center text-text-heading"
-      >
-        <Fuel size={20} strokeWidth={1.75} className="flex-shrink-0 text-violeta-600" />
-        <p className="font-medium">
-          La publicidad es la nafta: la prendemos cuando el sistema está armado. Y seguimos cada contacto con tu equipo hasta la venta.
-        </p>
-      </motion.div>
-
-      <motion.div {...aparecer} className="tarjeta mt-12 p-7 sm:p-9">
-        <p className="section-label text-center text-violeta-600">Qué cambia en tu negocio</p>
-        <ul className={`mt-6 grid gap-4 ${cambia.length === 3 ? 'md:grid-cols-3' : 'sm:grid-cols-2'}`}>
-          {cambia.map((c) => (
-            <li key={c} className="flex items-start gap-3 text-[17px] leading-relaxed text-text-primary">
-              <Check size={20} className="mt-1 flex-shrink-0 text-violeta-600" />
-              <span>{c}</span>
-            </li>
-          ))}
-        </ul>
-      </motion.div>
     </Seccion>
   )
 }
 
+function Etapa({ cuando, titulo }: { cuando: string; titulo: string }) {
+  return (
+    <>
+      <span className="inline-block rounded-full bg-violeta-600 px-3.5 py-1 text-sm font-semibold text-white">{cuando}</span>
+      <h3 className="mt-4 font-display text-2xl font-semibold tracking-tight text-text-heading">{titulo}</h3>
+    </>
+  )
+}
+
+function Lista({ items }: { items: string[] }) {
+  return (
+    <ul className="mt-5 space-y-3">
+      {items.map((t) => (
+        <li key={t} className="flex items-start gap-3 text-[17px] leading-relaxed text-text-primary">
+          <Check size={20} className="mt-1 flex-shrink-0 text-violeta-600" />
+          <span>{t}</span>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+/** Qué cambia en tu negocio (Guido, 23/12/2026): la situación de hoy al lado de la situación con Bepartner. */
+export function QueCambia({ cambio }: { cambio: Cambio }) {
+  return (
+    <Seccion id="que-cambia" etiqueta="El resultado" titulo="Qué cambia en tu negocio">
+      <div className="grid gap-5 md:grid-cols-2">
+        <motion.div {...aparecer} className="rounded-tarjeta border border-linea-fuerte p-7 sm:p-9">
+          <h3 className="font-display text-2xl font-semibold tracking-tight text-text-secondary">Hoy</h3>
+          <ul className="mt-6 space-y-5">
+            {cambio.hoy.map((t) => (
+              <li key={t} className="flex items-start gap-3 text-lg leading-snug text-text-secondary md:min-h-[52px]">
+                <Minus size={20} className="mt-0.5 flex-shrink-0" />
+                <span>{t}</span>
+              </li>
+            ))}
+          </ul>
+        </motion.div>
+        <motion.div {...aparecer} className="relative overflow-hidden rounded-tarjeta bg-noche-fondo p-7 sm:p-9">
+          <LuzVioleta />
+          <div className="relative">
+            <h3 className="font-display text-2xl font-semibold tracking-tight text-noche-texto">Con Bepartner</h3>
+            <ul className="mt-6 space-y-5">
+              {cambio.con.map((t) => (
+                <li key={t} className="flex items-start gap-3 text-lg font-medium leading-snug text-noche-texto md:min-h-[52px]">
+                  <Check size={20} className="mt-0.5 flex-shrink-0 text-violeta-300" />
+                  <span>{t}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </motion.div>
+      </div>
+    </Seccion>
+  )
+}
+
+// Solo lo que la App hace hoy. El seguimiento de cada contacto va cuando esté el CRM (Guido, 23/12/2026).
 const FUNCIONES_APP = [
-  { icono: UserCheck, texto: 'El seguimiento de cada contacto, desde que consulta hasta que compra.' },
-  { icono: BarChart3, texto: 'Tu tablero semanal: cuántos clientes calificados llegaron, cuánto costó cada uno y qué anuncio trae los mejores.' },
-  { icono: Sparkles, texto: 'Sistemas con inteligencia artificial a medida de tu negocio.' },
+  { icono: BarChart3, texto: 'Cuánto invertiste, cuántas consultas llegaron y cuánto costó cada una.' },
+  { icono: Trophy, texto: 'Qué campañas funcionan mejor, por semana y por mes.' },
+  { icono: Camera, texto: 'Qué grabar para tus redes cada semana.' },
 ]
 
 /** La App de Bepartner con su propio espacio, oscura, como en la web anterior (Guido, 17/12/2026). */
@@ -167,10 +196,10 @@ export function AppBepartner({ pagina }: { pagina: string }) {
                 <span className="section-label-noche">La App de Bepartner</span>
               </div>
               <h2 className="mt-4 font-display text-3xl font-semibold tracking-tight text-noche-texto sm:text-4xl lg:text-[44px] lg:leading-[1.1]">
-                Cada contacto, de la consulta a la venta, en una sola app.
+                Tu publicidad, clara y en un solo lugar
               </h2>
               <p className="mt-4 text-lg leading-relaxed text-noche-suave">
-                No te mandamos un reporte de mensajes: ves cuántos se convierten en ventas y qué hacer para que sean más.
+                Entrás cuando querés y ves cómo rinde tu inversión, sin esperar un reporte.
               </p>
             </motion.div>
             <div className="mt-8 space-y-4">

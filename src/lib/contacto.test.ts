@@ -123,6 +123,11 @@ describe('envío al CRM', () => {
     })
   })
 
+  it('si entró por la portada, no manda un tipo de negocio que nadie eligió', () => {
+    const envio = armarEnvio({ ...contacto, facturacion: 'Sin especificar (entró por la portada)' }, { ahora }) as { respuestas: { clave: string }[] }
+    expect(envio.respuestas.map((r) => r.clave)).not.toContain('facturacion')
+  })
+
   it('la firma es la que espera el CRM (mismo resultado que crm-bepartner, tests/contrato-web.test.ts)', () => {
     expect(firmar(secreto, 1797600000, '{"id_envio":"contrato-0001"}')).toBe('3824b5c7b118b88a3bde90d4be8efe7a24a194eb8d8c9595ae109e2906c699ff')
   })
