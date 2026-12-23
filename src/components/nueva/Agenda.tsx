@@ -51,7 +51,8 @@ export default function Agenda({ nombre, email, telefono, alAgendar }: { nombre:
       calLink: CALCOM_LINK,
       layout: 'month_view',
       // El WhatsApp va en los datos extra de la reserva, para que el CRM encuentre al contacto cuando llegue el aviso.
-      config: { name: nombre, email, 'metadata[telefono]': telefono, layout: 'month_view' },
+      // `attendeePhoneNumber` completa la pregunta «Teléfono» de Cal.com, así nadie lo escribe dos veces.
+      config: { name: nombre, email, 'metadata[telefono]': telefono, attendeePhoneNumber: telefono, layout: 'month_view' },
     })
     Cal('ui', { hideEventTypeDetails: false, layout: 'month_view' })
     Cal('on', {
