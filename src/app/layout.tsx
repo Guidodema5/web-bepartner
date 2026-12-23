@@ -99,6 +99,7 @@ export default function RootLayout({
         {/* Meta Pixel Code (píxel 1482008153447212, Guido 30/10/2026: reemplaza al 2325479608251375) */}
         <Script id="facebook-pixel" strategy="afterInteractive">
           {`
+            if (/(^|\\.)bepartner\\.lat$/.test(location.hostname)) {
             !function(f,b,e,v,n,t,s)
             {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
             n.callMethod.apply(n,arguments):n.queue.push(arguments)};
@@ -109,6 +110,7 @@ export default function RootLayout({
             'https://connect.facebook.net/en_US/fbevents.js');
             fbq('init', '1482008153447212');
             fbq('track', 'PageView');
+            }
           `}
         </Script>
         <noscript>
@@ -120,6 +122,7 @@ export default function RootLayout({
             alt=""
           />
         </noscript>
+        {/* Solo mide en bepartner.lat: las pruebas en la computadora no cuentan como leads (23/12/2026). */}
         {/* End Meta Pixel Code */}
       </head>
       <body className="font-sans">{children}</body>

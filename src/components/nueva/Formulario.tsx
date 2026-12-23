@@ -4,29 +4,23 @@ import { useCallback, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { motion } from 'framer-motion'
 import { ArrowLeft, ArrowRight, Loader2 } from 'lucide-react'
-import { TIPOS_DE_NEGOCIO } from './datos'
 import { aparecer, LuzVioleta } from './Bloques'
 import { IconoWhatsApp, WHATSAPP_URL } from '../Llamado'
 import AvisoPrivacidad from '@/components/AvisoPrivacidad'
 import Agenda, { CALCOM_LINK } from './Agenda'
 import { AYUDA_TELEFONO, telefonoCompleto } from '@/lib/telefono'
 import {
-  DECISOR,
   INVERSION_ADS,
-  PREGUNTA_DECISOR_QUIEN,
-  PREGUNTA_PUNTUALIDAD,
   AGENCIA_ANTES,
   CAPITAL,
   FACTURACION_HOY,
   FACTURACION_META,
   IMPEDIMENTO,
-  OBJETIVO,
-  URGENCIA,
   type Opciones,
 } from '@/lib/preguntas'
 
 // Formulario + agenda (pedido del closer, 22/12/2026). Las mismas preguntas en empresas e inmobiliario; el tipo de
-// negocio viene elegido según la página. Se guarda en la planilla por /api/contacto (mismos eventos del píxel) y, si
+// negocio se guarda solo, según la página. Se guarda en la planilla por /api/contacto (mismos eventos del píxel) y, si
 // hay agenda configurada, en el mismo lugar se abre Cal.com para elegir día y horario. Al agendar lleva a /gracias con
 // el nombre y el horario; sin agenda, lleva a /gracias como antes (con recarga completa, para que el píxel cuente la
 // visita a /gracias).
@@ -50,19 +44,15 @@ const PAISES = [
 const PASOS: { titulo: string; campos: (keyof Datos)[] }[] = [
   {
     titulo: 'Tus datos',
-    campos: ['nombre', 'email', 'telefono', 'facturacion', 'url_tienda'],
+    campos: ['nombre', 'email', 'telefono', 'url_tienda'],
   },
   {
     titulo: 'Tu negocio hoy',
-    campos: ['objetivo', 'facturacion_mes', 'invierte_ads', 'agencia_antes'],
+    campos: ['facturacion_mes', 'invierte_ads', 'agencia_antes'],
   },
   {
     titulo: 'Adónde querés llegar',
-    campos: ['facturacion_meta', 'impedimento', 'urgencia'],
-  },
-  {
-    titulo: 'Antes de la llamada',
-    campos: ['capital', 'decisor', 'decisor_quien', 'puntualidad'],
+    campos: ['facturacion_meta', 'impedimento', 'capital'],
   },
 ]
 
@@ -71,19 +61,13 @@ type Datos = {
   pais: string
   telefono: string
   email: string
-  facturacion: string
   url_tienda: string
   invierte_ads: string
-  objetivo: string
   facturacion_mes: string
   agencia_antes: string
   facturacion_meta: string
   impedimento: string
-  urgencia: string
   capital: string
-  decisor: string
-  decisor_quien: string
-  puntualidad: string
 }
 
 /** El teléfono completo con su país ("+5491155550142"), o null si no está bien escrito. */
@@ -117,23 +101,18 @@ export default function Formulario({ pagina, tipo }: { pagina: string; tipo?: st
     formState: { errors },
   } = useForm<Datos>({
     defaultValues: {
-      facturacion: tipo ?? '',
       pais: '54',
       invierte_ads: '',
-      objetivo: '',
       facturacion_mes: '',
       agencia_antes: '',
       facturacion_meta: '',
       impedimento: '',
-      urgencia: '',
       capital: '',
-      decisor: '',
     },
   })
   const [paso, setPaso] = useState(0)
   const ultimo = paso === PASOS.length - 1
   const pais = watch('pais')
-  const decisor = watch('decisor')
 
   const enviar = async (data: Datos) => {
     setEnviando(true)
@@ -148,7 +127,8 @@ export default function Formulario({ pagina, tipo }: { pagina: string; tipo?: st
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           ...resto,
-          decisor_quien: data.decisor === 'Sí' ? data.decisor_quien : '',
+          // El tipo de negocio sale de la página: en la portada no se sabe.
+          facturacion: tipo ?? 'Sin especificar (entró por la portada)',
           telefono,
           pagina,
           acepto_privacidad: true,
@@ -345,28 +325,6 @@ export default function Formulario({ pagina, tipo }: { pagina: string; tipo?: st
                 {error(errors.telefono?.message)}
               </div>
               <div>
-                <label htmlFor="facturacion" className={etiqueta}>
-                  ¿Qué tipo de negocio tenés?
-                </label>
-                <select
-                  id="facturacion"
-                  {...register('facturacion', {
-                    required: 'Elegí qué tipo de negocio tenés',
-                  })}
-                  className={campo}
-                >
-                  <option value="" disabled>
-                    Elegí una opción
-                  </option>
-                  {TIPOS_DE_NEGOCIO.map((t) => (
-                    <option key={t} value={t}>
-                      {t}
-                    </option>
-                  ))}
-                </select>
-                {error(errors.facturacion?.message)}
-              </div>
-              <div>
                 <input
                   {...register('url_tienda', {
                     required: 'Tu Instagram es obligatorio',
@@ -379,7 +337,6 @@ export default function Formulario({ pagina, tipo }: { pagina: string; tipo?: st
             </div>
 
             <div className={paso === 1 ? 'flex flex-col gap-4' : 'hidden'}>
-              {opciones(OBJETIVO)}
               {opciones(FACTURACION_HOY)}
 
               <div>
@@ -411,39 +368,7 @@ export default function Formulario({ pagina, tipo }: { pagina: string; tipo?: st
             <div className={paso === 2 ? 'flex flex-col gap-4' : 'hidden'}>
               {opciones(FACTURACION_META)}
               {opciones(IMPEDIMENTO)}
-              {opciones(URGENCIA)}
-            </div>
-
-            <div className={paso === 3 ? 'flex flex-col gap-4' : 'hidden'}>
               {opciones(CAPITAL)}
-              {opciones(DECISOR)}
-              {decisor === 'Sí' && (
-                <div>
-                  <input
-                    {...register('decisor_quien', {
-                      validate: (v, d) => d.decisor !== 'Sí' || !!v.trim() || 'Contanos quién',
-                    })}
-                    placeholder={`${PREGUNTA_DECISOR_QUIEN} (por ejemplo, mi socio)`}
-                    className={campo}
-                  />
-                  {error(errors.decisor_quien?.message)}
-                </div>
-              )}
-
-              <div>
-                <label htmlFor="puntualidad" className={etiqueta}>
-                  {PREGUNTA_PUNTUALIDAD}
-                </label>
-                <input
-                  id="puntualidad"
-                  {...register('puntualidad', {
-                    required: 'Contanos, aunque sea "no"',
-                  })}
-                  placeholder="Por ejemplo: no, ninguno"
-                  className={campo}
-                />
-                {error(errors.puntualidad?.message)}
-              </div>
             </div>
 
             <div className="mt-2 flex items-center gap-3">
