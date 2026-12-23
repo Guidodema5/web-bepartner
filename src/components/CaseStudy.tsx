@@ -9,7 +9,7 @@ import { ArrowRight } from 'lucide-react'
 // blueprint. Los casos de tiendas online salieron de la página principal.
 const antesDespues = [
   { cuando: 'Antes', numero: 'Unas 1.000', detalle: 'consultas por mes, poco calificadas', destacado: false },
-  { cuando: 'Hoy', numero: 'Unos 13.000', detalle: 'clientes calificados por mes, y en crecimiento', destacado: true },
+  { cuando: 'Hoy', numero: 'Unos 16.000', detalle: 'clientes calificados por mes, y en crecimiento', destacado: true },
 ]
 
 // Empresas que confiaron en Bepartner (Guido, 05/11/2026). deRentas y Para Casa juntas al centro, más grandes y sin

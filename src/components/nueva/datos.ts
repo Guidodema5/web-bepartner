@@ -40,7 +40,7 @@ export const CASOS: Record<string, Caso> = {
     hicimos: 'Ordenamos cómo consigue clientes por internet, de la publicidad a la venta.',
     numeros: {
       antes: { numero: 'Unas 900', detalle: 'consultas por mes que no calificaban' },
-      hoy: { numero: 'Unas 13.000', detalle: 'consultas calificadas por mes' },
+      hoy: { numero: 'Unas 16.000', detalle: 'consultas calificadas por mes' },
       extra: { numero: '10% → 90%', detalle: 'de sus clientes llegan por lo digital' },
     },
     nota: 'Su crecimiento salió en Forbes.',
