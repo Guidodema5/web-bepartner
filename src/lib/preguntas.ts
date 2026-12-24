@@ -1,16 +1,16 @@
 // Preguntas del formulario de contacto (pedido del closer, 22/12/2026), iguales para empresas e inmobiliario.
 // Cada pregunta guarda el texto de la opción elegida, así la planilla se lee sin traducir nada.
-// Los rangos de facturación son en pesos (decisión de Guido, 22/12/2026).
+// Todos los montos van en dólares (closer y Guido, 23/12/2026): el WhatsApp acepta países de toda Latinoamérica.
 // Guido, 23/12/2026: para bajar la fricción se dejaron de mostrar OBJETIVO, URGENCIA, DECISOR y PUNTUALIDAD (y el tipo
 // de negocio, que sale de la página). Quedan acá, con sus columnas, por si vuelven.
 
 export type Opciones = { id: string; pregunta: string; opciones: string[] }
 
 const RANGOS_FACTURACION = [
-  'Menos de $10 millones',
-  'De $10 a $50 millones',
-  'De $50 a $200 millones',
-  'Más de $200 millones',
+  'Menos de USD 5.000',
+  'De USD 5.000 a 30.000',
+  'De USD 30.000 a 100.000',
+  'Más de USD 100.000',
 ]
 
 export const OBJETIVO: Opciones = {
@@ -63,15 +63,23 @@ export const DECISOR: Opciones = {
 export const PREGUNTA_DECISOR_QUIEN = '¿Quién?'
 export const PREGUNTA_PUNTUALIDAD = '¿Hay algo que te impida estar puntual en la reunión?'
 
-// Opciones que ya estaban (se guardan con su código en la columna invierte_ads, como siempre).
+// Se guardan con su código en la columna invierte_ads. Códigos nuevos al pasar a dólares, para no mezclarlos con los
+// contactos anteriores, que contestaron en pesos.
 export const INVERSION_ADS = {
   pregunta: '¿Cuánto invertís hoy por mes en anuncios?',
   opciones: [
     { valor: 'todavia_no', texto: 'Todavía no invierto' },
-    { valor: 'menos_500k', texto: 'Menos de $500.000' },
-    { valor: '500k_2m', texto: '$500.000 a $2.000.000' },
-    { valor: 'mas_2m', texto: 'Más de $2.000.000' },
+    { valor: 'menos_300usd', texto: 'Menos de USD 300' },
+    { valor: '300_1000usd', texto: 'De USD 300 a 1.000' },
+    { valor: 'mas_1000usd', texto: 'Más de USD 1.000' },
   ],
+}
+
+/** Códigos en pesos de los contactos anteriores al 23/12/2026: se siguen leyendo si se reenvían al CRM. */
+export const INVERSION_ADS_EN_PESOS: Record<string, string> = {
+  menos_500k: 'Menos de $500.000',
+  '500k_2m': '$500.000 a $2.000.000',
+  mas_2m: 'Más de $2.000.000',
 }
 
 /** Lo que se anota cuando la persona entró por la portada, donde no se sabe el tipo de negocio. */

@@ -163,9 +163,9 @@ export default function CTAForm() {
                     <select {...register('invierte_ads', { required: 'Elegí una opción' })} defaultValue="" className={inputClass}>
                       <option value="" disabled>¿Cuánto invertís hoy en anuncios por mes?</option>
                       <option value="todavia_no">Todavía no invierto</option>
-                      <option value="menos_500k">Menos de $500.000</option>
-                      <option value="500k_2m">$500.000 a $2.000.000</option>
-                      <option value="mas_2m">Más de $2.000.000</option>
+                      <option value="menos_300usd">Menos de USD 300</option>
+                      <option value="300_1000usd">De USD 300 a 1.000</option>
+                      <option value="mas_1000usd">Más de USD 1.000</option>
                     </select>
                     {error(errors.invierte_ads?.message)}
                   </div>

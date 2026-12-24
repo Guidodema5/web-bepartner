@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { motion } from 'framer-motion'
 import { ArrowLeft, ArrowRight, Loader2 } from 'lucide-react'
@@ -168,7 +168,17 @@ export default function Formulario({ pagina, tipo }: { pagina: string; tipo?: st
     document.getElementById('contacto')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
-  const arribaDelFormulario = () => document.getElementById('formulario-pasos')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  // Al cambiar de paso, deja la tarjeta justo debajo del menú. Mueve solo la página: con scrollIntoView el navegador
+  // también corría por dentro la sección, y la tarjeta quedaba cortada arriba en el paso 3 (closer, 23/12/2026).
+  // offsetTop no cuenta la animación de entrada, así el lugar es siempre el mismo.
+  const pasoAnterior = useRef(0)
+  useEffect(() => {
+    if (pasoAnterior.current === paso) return
+    pasoAnterior.current = paso
+    const tarjeta = document.getElementById('formulario-pasos')?.parentElement
+    const base = tarjeta?.offsetParent
+    if (tarjeta && base) window.scrollTo({ top: base.getBoundingClientRect().top + window.scrollY + tarjeta.offsetTop - 104, behavior: 'smooth' })
+  }, [paso])
 
   const siguiente = async () => {
     if (!(await trigger(PASOS[paso].campos))) return
@@ -178,7 +188,6 @@ export default function Formulario({ pagina, tipo }: { pagina: string; tipo?: st
         pagina,
       })
     setPaso(paso + 1)
-    arribaDelFormulario()
   }
 
   const agendado = useCallback(
@@ -215,7 +224,7 @@ export default function Formulario({ pagina, tipo }: { pagina: string; tipo?: st
 
   if (agenda) {
     return (
-      <section id="contacto" className="relative overflow-hidden bg-noche-fondo px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+      <section id="contacto" className="relative overflow-hidden supports-[overflow:clip]:overflow-clip bg-noche-fondo px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
         <LuzVioleta />
         <div className="relative mx-auto max-w-5xl">
           <div className="mb-8 text-center">
@@ -232,7 +241,7 @@ export default function Formulario({ pagina, tipo }: { pagina: string; tipo?: st
   }
 
   return (
-    <section id="contacto" className="relative overflow-hidden bg-noche-fondo px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+    <section id="contacto" className="relative overflow-hidden supports-[overflow:clip]:overflow-clip bg-noche-fondo px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
       <LuzVioleta />
       <div className="relative mx-auto grid max-w-5xl items-start gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-14">
         <motion.div {...aparecer} className="text-center lg:sticky lg:top-28 lg:text-left">
@@ -245,10 +254,12 @@ export default function Formulario({ pagina, tipo }: { pagina: string; tipo?: st
           </p>
         </motion.div>
 
-        <motion.div {...aparecer} className="overflow-hidden rounded-tarjeta bg-surface-card p-6 shadow-[0_30px_80px_-30px_rgba(164,107,198,0.45)] sm:p-8">
+        <motion.div {...aparecer} className="overflow-hidden rounded-tarjeta bg-surface-card supports-[overflow:clip]:overflow-clip p-6 shadow-[0_30px_80px_-30px_rgba(164,107,198,0.45)] sm:p-8">
           <form
             id="formulario-pasos"
             onSubmit={(e) => {
+              // Desde acá el navegador no corre la página solo cuando el formulario cambia de alto (pasos y avisos en rojo).
+              document.documentElement.style.setProperty('overflow-anchor', 'none')
               if (!ultimo) {
                 e.preventDefault()
                 void siguiente()
@@ -256,7 +267,7 @@ export default function Formulario({ pagina, tipo }: { pagina: string; tipo?: st
               }
               void handleSubmit(enviar)(e)
             }}
-            className="relative flex scroll-mt-28 flex-col gap-4"
+            className="relative flex flex-col gap-4"
           >
             <div>
               <div className="flex items-center justify-between text-sm">
@@ -379,10 +390,7 @@ export default function Formulario({ pagina, tipo }: { pagina: string; tipo?: st
               {paso > 0 && (
                 <button
                   type="button"
-                  onClick={() => {
-                    setPaso(paso - 1)
-                    arribaDelFormulario()
-                  }}
+                  onClick={() => setPaso(paso - 1)}
                   className="flex items-center gap-1 px-2 py-3 text-sm font-medium text-text-secondary hover:text-text-heading"
                 >
                   <ArrowLeft size={16} /> Atrás

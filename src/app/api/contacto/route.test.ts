@@ -14,7 +14,7 @@ const bueno = {
   email: 'persona@ejemplo.test',
   url_tienda: '@negocio.inventado',
   facturacion: 'Mayorista o distribuidora',
-  invierte_ads: 'menos_500k',
+  invierte_ads: 'menos_300usd',
   acepto_contacto: true,
   sitio_web: '',
   id_envio: 'envio-inventado-0001',

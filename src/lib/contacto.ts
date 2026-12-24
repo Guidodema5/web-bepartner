@@ -15,6 +15,7 @@ import {
   FACTURACION_META,
   IMPEDIMENTO,
   INVERSION_ADS,
+  INVERSION_ADS_EN_PESOS,
   OBJETIVO,
   PREGUNTA_DECISOR_QUIEN,
   PREGUNTA_PUNTUALIDAD,
@@ -40,7 +41,10 @@ export const PREGUNTAS: { clave: Campo; pregunta: string }[] = [
   { clave: 'decisor_quien', pregunta: PREGUNTA_DECISOR_QUIEN },
   { clave: 'puntualidad', pregunta: PREGUNTA_PUNTUALIDAD },
 ]
-export const INVERSION: Record<string, string> = Object.fromEntries(INVERSION_ADS.opciones.map((o) => [o.valor, o.texto]))
+export const INVERSION: Record<string, string> = {
+  ...INVERSION_ADS_EN_PESOS,
+  ...Object.fromEntries(INVERSION_ADS.opciones.map((o) => [o.valor, o.texto])),
+}
 
 const texto = (v: unknown, max = 2000) => (typeof v === 'string' || typeof v === 'number' ? String(v).trim().slice(0, max) : '')
 
