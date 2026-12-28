@@ -1,8 +1,8 @@
 // Preguntas del formulario de contacto (pedido del closer, 22/12/2026), iguales para empresas e inmobiliario.
 // Cada pregunta guarda el texto de la opción elegida, así la planilla se lee sin traducir nada.
 // Todos los montos van en dólares (closer y Guido, 23/12/2026): el WhatsApp acepta países de toda Latinoamérica.
-// Guido, 23/12/2026: para bajar la fricción se dejaron de mostrar OBJETIVO, URGENCIA, DECISOR y PUNTUALIDAD (y el tipo
-// de negocio, que sale de la página). Quedan acá, con sus columnas, por si vuelven.
+// Guido, 23/12/2026: para bajar la fricción se dejaron de mostrar OBJETIVO y PUNTUALIDAD (y el tipo de negocio, que sale
+// de la página). Quedan acá, con sus columnas, por si vuelven. URGENCIA y DECISOR volvieron el 28/12/2026 (Diego).
 
 export type Opciones = { id: string; pregunta: string; opciones: string[] }
 

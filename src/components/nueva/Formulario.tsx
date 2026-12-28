@@ -19,6 +19,9 @@ import {
   FACTURACION_HOY,
   FACTURACION_META,
   IMPEDIMENTO,
+  URGENCIA,
+  DECISOR,
+  PREGUNTA_DECISOR_QUIEN,
   type Opciones,
 } from '@/lib/preguntas'
 
@@ -55,7 +58,7 @@ const PASOS: { titulo: string; campos: (keyof Datos)[] }[] = [
   },
   {
     titulo: 'Adónde querés llegar',
-    campos: ['facturacion_meta', 'impedimento', 'capital'],
+    campos: ['facturacion_meta', 'impedimento', 'capital', 'urgencia', 'decisor', 'decisor_quien'],
   },
 ]
 
@@ -71,6 +74,9 @@ type Datos = {
   facturacion_meta: string
   impedimento: string
   capital: string
+  urgencia: string
+  decisor: string
+  decisor_quien: string
 } & CamposDeCuidado
 
 /** El teléfono completo con su país ("+5491155550142"), o null si no está bien escrito. */
@@ -112,6 +118,9 @@ export default function Formulario({ pagina, tipo }: { pagina: string; tipo?: st
       facturacion_meta: '',
       impedimento: '',
       capital: '',
+      urgencia: '',
+      decisor: '',
+      decisor_quien: '',
       acepto_contacto: false,
       ref_interna: '',
     },
@@ -119,6 +128,7 @@ export default function Formulario({ pagina, tipo }: { pagina: string; tipo?: st
   const [paso, setPaso] = useState(0)
   const ultimo = paso === PASOS.length - 1
   const pais = watch('pais')
+  const decideConOtro = watch('decisor') === 'Sí'
 
   const enviar = async (data: Datos) => {
     setEnviando(true)
@@ -132,7 +142,7 @@ export default function Formulario({ pagina, tipo }: { pagina: string; tipo?: st
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         // El tipo de negocio sale de la página: en la portada no se sabe.
-        body: JSON.stringify(paraEnviar({ ...resto, facturacion: tipo ?? SIN_TIPO, telefono, seccion: pagina }, datosDeLaPagina(idEnvio.current))),
+        body: JSON.stringify(paraEnviar({ ...resto, decisor_quien: data.decisor === 'Sí' ? data.decisor_quien : '', facturacion: tipo ?? SIN_TIPO, telefono, seccion: pagina }, datosDeLaPagina(idEnvio.current))),
       })
       guardado = r.ok
     } catch (e) {
@@ -222,17 +232,18 @@ export default function Formulario({ pagina, tipo }: { pagina: string; tipo?: st
     </div>
   )
 
+  // Compacto a propósito: en una notebook la agenda tiene que entrar entera debajo del menú (Diego, 28/12/2026). Con más
+  // de 1000 px de ancho, Cal.com pega la columna de horarios al borde.
   if (agenda) {
     return (
-      <section id="contacto" className="relative overflow-hidden supports-[overflow:clip]:overflow-clip bg-noche-fondo px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+      <section id="contacto" className="relative overflow-hidden supports-[overflow:clip]:overflow-clip bg-noche-fondo px-4 pb-16 pt-20 sm:px-6 lg:px-8 lg:pb-24 lg:pt-[92px]">
         <LuzVioleta />
-        <div className="relative mx-auto max-w-5xl">
-          <div className="mb-8 text-center">
-            <span className="section-label-noche">Último paso</span>
-            <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-noche-texto sm:text-4xl">
+        <div className="relative mx-auto max-w-[976px]">
+          <div className="mb-5 text-center">
+            <h2 className="font-display text-2xl font-semibold tracking-tight text-noche-texto sm:text-3xl">
               {agenda.nombre.split(/\s+/)[0]}, elegí día y horario para la llamada
             </h2>
-            <p className="mt-4 text-lg text-noche-suave">Ya tenemos tus datos. Reservá el horario que te quede mejor.</p>
+            <p className="mt-1.5 text-base text-noche-suave">Ya tenemos tus datos. Reservá el horario que te quede mejor.</p>
           </div>
           <Agenda nombre={agenda.nombre} email={agenda.email} telefono={agenda.telefono} alAgendar={agendado} />
         </div>
@@ -380,6 +391,23 @@ export default function Formulario({ pagina, tipo }: { pagina: string; tipo?: st
               {opciones(FACTURACION_META)}
               {opciones(IMPEDIMENTO)}
               {opciones(CAPITAL)}
+              {opciones(URGENCIA)}
+              {opciones(DECISOR)}
+              {decideConOtro && (
+                <div>
+                  <label htmlFor="decisor_quien" className={etiqueta}>
+                    {PREGUNTA_DECISOR_QUIEN}
+                  </label>
+                  <input
+                    id="decisor_quien"
+                    {...register('decisor_quien', { validate: (v, d) => d.decisor !== 'Sí' || !!v.trim() || 'Contanos quién' })}
+                    placeholder="Por ejemplo: mi socio"
+                    maxLength={200}
+                    className={campo}
+                  />
+                  {error(errors.decisor_quien?.message)}
+                </div>
+              )}
             </div>
 
             <div className={ultimo ? '' : 'hidden'}>
