@@ -17,7 +17,7 @@ export default function VideoPrevio({ video }: { video: DatosVideo }) {
       <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-noche-texto sm:text-4xl lg:text-[44px] lg:leading-[1.1]">
         {video.titulo}
       </h2>
-      <div className="relative mt-8 aspect-video overflow-hidden rounded-2xl bg-white shadow-2xl ring-1 ring-white/15">
+      <div className="relative mt-8 aspect-[1920/1206] overflow-hidden rounded-2xl bg-white shadow-2xl ring-1 ring-white/15">
         <video
           ref={ref}
           src={video.archivo}

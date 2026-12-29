@@ -11,7 +11,7 @@ export default function GraciasInmobiliarias() {
             archivo: '/videos/antes-de-la-reunion-inmobiliarias.mp4',
             portada: '/images/video-reunion-inmobiliarias.webp',
             titulo: 'Mirá este video antes de la reunión',
-            duracion: '5 min',
+            duracion: '4 min',
           },
         }}
       />

@@ -11,7 +11,7 @@ export default function GraciasEmpresas() {
             archivo: '/videos/antes-de-la-reunion-empresas.mp4',
             portada: '/images/video-reunion-empresas.webp',
             titulo: 'Mirá este video antes de la reunión',
-            duracion: '4 min y medio',
+            duracion: '4 min',
           },
         }}
       />
