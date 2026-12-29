@@ -21,6 +21,9 @@ import VideoPrevio, { type DatosVideo } from './VideoPrevio'
 // `casos` lleva el orden: los mismos en las dos páginas, primero los del rubro. 'charla' es la de Coldwell Banker.
 export type RutaGracias = { casos: string[]; video: DatosVideo }
 
+// Casos de éxito ocultos por el momento en las dos páginas (Guido, 29/12/2026). Para volver a mostrarlos: true.
+const MOSTRAR_CASOS: boolean = false
+
 const QUE_SIGUE = [
   { titulo: 'Mirá el video completo', texto: 'Así llegás a la reunión sabiendo cómo trabajamos y si es para vos.' },
   { titulo: 'Te escribimos por WhatsApp', texto: 'Diego, de nuestro equipo, te escribe para confirmar la reunión. Contale que ya viste el video.' },
@@ -109,23 +112,25 @@ export default function Gracias({ ruta }: { ruta?: RutaGracias }) {
               </li>
             ))}
           </ol>
-        </section>
-        <Seccion etiqueta="Mientras tanto" titulo="Conocé un poco más de nuestro trabajo">
-          <div className="space-y-6">
-            {ruta.casos.map((id) => (id === 'charla' ? <Charla key={id} /> : <TarjetaCaso key={id} caso={CASOS_GRACIAS[id]} />))}
-          </div>
-          <p className="mt-10 text-center text-lg text-text-secondary">
+          <p className="relative mt-10 text-center text-lg text-noche-suave">
             También podés ver más de nuestro trabajo en Instagram:{' '}
             <a
               href="https://www.instagram.com/bepartner.lat/"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-brand-violet underline underline-offset-4"
+              className="font-semibold text-violeta-200 underline underline-offset-4"
             >
               @bepartner.lat
             </a>
           </p>
-        </Seccion>
+        </section>
+        {MOSTRAR_CASOS && (
+          <Seccion etiqueta="Mientras tanto" titulo="Conocé un poco más de nuestro trabajo">
+            <div className="space-y-6">
+              {ruta.casos.map((id) => (id === 'charla' ? <Charla key={id} /> : <TarjetaCaso key={id} caso={CASOS_GRACIAS[id]} />))}
+            </div>
+          </Seccion>
+        )}
       </main>
       <Pie />
     </>
