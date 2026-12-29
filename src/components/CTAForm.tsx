@@ -35,7 +35,7 @@ export default function CTAForm() {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm<FormData>({ defaultValues: { acepto_contacto: false, ref_interna: '' } })
+  } = useForm<FormData>({ defaultValues: { ref_interna: '' } })
 
   const onSubmit = async (data: FormData) => {
     setSubmitting(true)
@@ -171,7 +171,7 @@ export default function CTAForm() {
                   </div>
 
 
-                  <CuidadosFormulario register={register} error={errors.acepto_contacto?.message} />
+                  <CuidadosFormulario register={register} />
                   <button type="submit" disabled={submitting} className="btn-primary w-full gap-2">
                     {submitting ? <Loader2 size={18} className="animate-spin" /> : <>Enviar <ArrowRight size={18} /></>}
                   </button>

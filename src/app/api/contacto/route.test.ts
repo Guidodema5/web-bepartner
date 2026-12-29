@@ -84,10 +84,9 @@ describe('formulario de contacto: lo que guarda', () => {
     expect(pedidos).toEqual([])
   })
 
-  it('sin tildar la casilla: no se guarda en ningún lado', async () => {
-    expect(await enviar({ ...bueno, acepto_contacto: false })).toEqual({ estado: 400, cuerpo: { ok: false, campos: ['acepto_contacto'] } })
-    expect(await enviar({ ...bueno, acepto_contacto: undefined, acepto_privacidad: true })).toMatchObject({ estado: 400 })
-    expect(pedidos).toEqual([])
+  it('sin el aviso: se guarda, y queda anotado que no dio ese permiso', async () => {
+    expect(await enviar({ ...bueno, acepto_contacto: undefined })).toMatchObject({ estado: 200 })
+    expect(aLaPlanilla()[0]).toMatchObject({ acepto_contacto: 'no', texto_contacto: '' })
   })
 
   it('robot (campo trampa completo): se le dice que sí, no va a la planilla y el CRM lo recibe marcado', async () => {

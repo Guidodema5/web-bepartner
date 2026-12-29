@@ -2,10 +2,11 @@ import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
+import AvisoPrivacidad from '@/components/AvisoPrivacidad'
 import CuidadosFormulario from '@/components/CuidadosFormulario'
+import { TEXTO_CONSENTIMIENTO } from './legal'
 import { cayoEnLaTrampa, CAMPO_TRAMPA } from './contacto'
 import { ETIQUETA_TRAMPA, paraEnviar, TRAMPA_AL_ENVIAR, TRAMPA_EN_LA_PAGINA } from './formulario'
-import { TEXTO_CONTACTO } from './legal'
 
 const registro = ((nombre: string) => ({ name: nombre, onChange: async () => {}, onBlur: async () => {}, ref: () => {} })) as never
 const html = renderToStaticMarkup(<CuidadosFormulario register={registro} />)
@@ -50,23 +51,18 @@ describe('campo trampa: que no lo llene el autocompletado de una persona real', 
   })
 })
 
-describe('casilla para aceptar el contacto', () => {
-  it('el texto es el aprobado por Guido, y la casilla no viene marcada', () => {
-    expect(TEXTO_CONTACTO).toBe('Acepto que Bepartner me contacte por WhatsApp o mail por esta consulta y por sus servicios. Puedo pedir la baja cuando quiera.')
-    expect(html).toContain(`<span>${TEXTO_CONTACTO}</span>`)
-    expect(html).toMatch(/<input type="checkbox"[^>]*name="acepto_contacto"/)
-    expect(html).not.toMatch(/<input type="checkbox"[^>]*checked/)
-    for (const archivo of ['../components/nueva/Formulario.tsx', '../components/CTAForm.tsx']) expect(leer(archivo), archivo).toContain('acepto_contacto: false')
+describe('aviso debajo del botón, sin casilla (Guido, 29/12/2026)', () => {
+  it('lo que se ve es exactamente lo que se guarda, y los dos formularios lo muestran', () => {
+    expect(html).not.toContain('checkbox')
+    expect(renderToStaticMarkup(<AvisoPrivacidad />).replace(/<[^>]+>/g, '')).toBe(TEXTO_CONSENTIMIENTO)
+    expect(TEXTO_CONSENTIMIENTO).toBe('Al enviar, aceptás que Bepartner te contacte por WhatsApp o mail por tu consulta y sus servicios, y nuestra Política de privacidad.')
+    for (const archivo of ['../components/nueva/Formulario.tsx', '../components/CTAForm.tsx']) expect(leer(archivo), archivo).toContain('<AvisoPrivacidad />')
   })
 
-  it('la política de privacidad dice lo mismo: el texto exacto de la casilla, para qué se usa y cómo pedir la baja', () => {
+  it('la política de privacidad dice lo mismo y cómo pedir la baja', () => {
     const pagina = leer('../app/privacidad/page.tsx')
-    expect(pagina).toContain('«{TEXTO_CONTACTO}»')
-    expect(pagina).toContain('Para responderte por tu consulta')
-    expect(pagina).toContain('Para escribirte por nuestros servicios')
-    expect(pagina).toContain('que no viene marcada')
+    expect(pagina).not.toContain('casilla')
+    expect(pagina).toContain('Lo aceptás al enviar el formulario')
     expect(pagina).toMatch(/Podés pedir la baja cuando quieras/)
-    // Ya no dice que alcanza con enviar el formulario para aceptar el contacto.
-    expect(pagina).not.toContain('y con que te contactemos por WhatsApp o mail.')
   })
 })

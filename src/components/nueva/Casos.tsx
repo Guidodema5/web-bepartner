@@ -48,7 +48,7 @@ export default function Casos({
   )
 }
 
-function TarjetaCaso({ caso }: { caso: Caso }) {
+export function TarjetaCaso({ caso }: { caso: Caso }) {
   const Icono = ICONOS[caso.id]
   const n = caso.numeros
   const columnas = n ? [n.antes && { ...n.antes, cuando: 'Antes' }, n.hoy && { ...n.hoy, cuando: 'Hoy' }, n.extra && { ...n.extra, cuando: 'Además' }].filter(Boolean) : []

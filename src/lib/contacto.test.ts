@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { armarEnvio, armarFila, cayoEnLaTrampa, crearLimite, crmConfigurado, enviarAlCrm, firmar, leerRespuesta, mismoSecreto, revisar, type Pedir } from './contacto'
-import { TEXTO_CONTACTO } from './legal'
+import { TEXTO_CONSENTIMIENTO, TEXTO_CONTACTO } from './legal'
 
 // Todos los datos son inventados.
 const bueno = {
@@ -40,14 +40,25 @@ describe('lo que llega del formulario', () => {
     for (const telefono of ['abc', '+54 5555', '', '+54 11 1111 1111']) expect(revisar({ ...bueno, telefono })).toEqual({ ok: false, campos: ['telefono'] })
   })
 
-  it('sin la casilla tildada no se guarda: la aceptación nunca se da por hecha', () => {
-    for (const acepto_contacto of [false, undefined, 'true', 'si', 1]) expect(revisar({ ...bueno, acepto_contacto })).toEqual({ ok: false, campos: ['acepto_contacto'] })
-    // El dato viejo ("acepto_privacidad: true", que se mandaba siempre) ya no alcanza.
-    expect(revisar({ ...bueno, acepto_contacto: undefined, acepto_privacidad: true }).ok).toBe(false)
+  it('si no llega que vio el aviso, se guarda igual, pero la aceptación nunca se da por hecha', () => {
+    for (const acepto_contacto of [false, undefined, 'true', 'si', 1]) {
+      const r = revisar({ ...bueno, acepto_contacto, acepto_privacidad: true })
+      expect(r.ok && r.contacto.aceptoContacto).toBe(false)
+      if (!r.ok) throw new Error('no se guardó')
+      expect(armarEnvio(r.contacto, { ahora: new Date() }).consentimiento).toMatchObject({ acepto: false, texto: '' })
+      expect(armarFila(r.contacto, { fecha: '', crm: 'ok', envio: '' })).toMatchObject({ acepto_contacto: 'no', texto_contacto: '' })
+    }
+  })
+
+  it('con el aviso debajo del botón, queda la aceptación con el texto exacto', () => {
+    const r = revisar({ ...bueno, acepto_contacto: 'aviso' })
+    if (!r.ok) throw new Error('no se guardó')
+    expect(armarEnvio(r.contacto, { ahora: new Date() }).consentimiento).toMatchObject({ acepto: true, texto: TEXTO_CONSENTIMIENTO })
+    expect(armarFila(r.contacto, { fecha: '', crm: 'ok', envio: '' })).toMatchObject({ acepto_contacto: 'si', texto_contacto: TEXTO_CONSENTIMIENTO })
   })
 
   it('dice todos los campos que están mal', () => {
-    expect(revisar({})).toEqual({ ok: false, campos: ['nombre', 'telefono', 'email', 'acepto_contacto'] })
+    expect(revisar({})).toEqual({ ok: false, campos: ['nombre', 'telefono', 'email'] })
     expect(revisar({ ...bueno, email: 'sin-arroba' })).toEqual({ ok: false, campos: ['email'] })
   })
 

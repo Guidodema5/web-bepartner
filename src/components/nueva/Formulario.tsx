@@ -86,12 +86,15 @@ function armarTelefono(pais: string, numero: string): string | null {
   return pais === '54' ? telefonoCompleto(n) : telefonoCompleto(`+${pais} ${n}`)
 }
 
-function irAGracias(nombre: string, inicio?: string) {
+/** Cada landing tiene su página de gracias (Guido, 29/12/2026). La portada usa la general. */
+const GRACIAS: Record<string, string> = { Empresas: '/gracias/empresas', Inmobiliario: '/gracias/inmobiliarias' }
+
+function irAGracias(pagina: string, nombre: string, inicio?: string) {
   const q = new URLSearchParams({
     nombre: nombre.trim().split(/\s+/)[0] ?? '',
   })
   if (inicio) q.set('inicio', inicio)
-  window.location.assign(`/gracias?${q.toString()}`)
+  window.location.assign(`${GRACIAS[pagina] ?? '/gracias'}?${q.toString()}`)
 }
 
 export default function Formulario({ pagina, tipo }: { pagina: string; tipo?: string }) {
@@ -121,7 +124,6 @@ export default function Formulario({ pagina, tipo }: { pagina: string; tipo?: st
       urgencia: '',
       decisor: '',
       decisor_quien: '',
-      acepto_contacto: false,
       ref_interna: '',
     },
   })
@@ -166,7 +168,7 @@ export default function Formulario({ pagina, tipo }: { pagina: string; tipo?: st
 
     if (!CALCOM_LINK) {
       // Un momento para que salgan los eventos antes de cambiar de página.
-      setTimeout(() => irAGracias(data.nombre), 400)
+      setTimeout(() => irAGracias(pagina, data.nombre), 400)
       return
     }
     setEnviando(false)
@@ -203,7 +205,7 @@ export default function Formulario({ pagina, tipo }: { pagina: string; tipo?: st
   const agendado = useCallback(
     (inicio?: string) => {
       if (typeof window.fbq === 'function') window.fbq('track', 'Schedule', { content_name: 'Agenda', pagina })
-      setTimeout(() => irAGracias(agenda?.nombre ?? '', inicio), 400)
+      setTimeout(() => irAGracias(pagina, agenda?.nombre ?? '', inicio), 400)
     },
     [agenda, pagina],
   )
@@ -410,9 +412,7 @@ export default function Formulario({ pagina, tipo }: { pagina: string; tipo?: st
               )}
             </div>
 
-            <div className={ultimo ? '' : 'hidden'}>
-              <CuidadosFormulario register={register} error={errors.acepto_contacto?.message} />
-            </div>
+            <CuidadosFormulario register={register} />
 
             <div className="mt-2 flex items-center gap-3">
               {paso > 0 && (

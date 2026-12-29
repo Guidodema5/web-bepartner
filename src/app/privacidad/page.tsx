@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import PaginaInterna from '@/components/PaginaInterna'
-import { TITULAR, CUIT, EMAIL_CONTACTO, ACTUALIZADO_PRIVACIDAD, TEXTO_CONTACTO } from '@/lib/legal'
+import { TITULAR, CUIT, EMAIL_CONTACTO, ACTUALIZADO_PRIVACIDAD } from '@/lib/legal'
 
 // Política de privacidad (Guido, 18/12/2026). Describe solo lo que el sitio hace de verdad: el formulario de contacto
 // (src/app/api/contacto/route.ts → Google Sheet por Apps Script), el píxel de Meta (src/app/layout.tsx y los eventos de
@@ -63,8 +63,8 @@ export default function Privacidad() {
             <li>Si ya trabajaste con una agencia, qué te frena hoy y cuánto podrías invertir (en rangos).</li>
           </ul>
           <p>
-            Junto con eso guardamos la fecha y hora en que lo enviaste, que aceptaste esta política al enviarlo y lo que
-            elegiste en la casilla para que te contactemos por WhatsApp o mail, con el texto exacto que tildaste.
+            Junto con eso guardamos la fecha y hora en que lo enviaste, que aceptaste esta política y que te contactemos, y el texto
+            exacto del aviso que viste al enviarlo.
           </p>
           <p>
             También guardamos la dirección de la página desde la que lo enviaste, que puede decir de qué anuncio venís.
@@ -96,8 +96,8 @@ export default function Privacidad() {
           <ul className="list-disc space-y-1 pl-6">
             <li>Para responderte por tu consulta y coordinar una llamada, por WhatsApp o por email.</li>
             <li>
-              Para escribirte por nuestros servicios, por WhatsApp o por email. Solo si lo aceptaste: en el formulario hay una
-              casilla, que no viene marcada, con este texto: «{TEXTO_CONTACTO}»
+              Para escribirte por nuestros servicios, por WhatsApp o por email. Lo aceptás al enviar el formulario,
+              como dice el aviso que está debajo del botón.
             </li>
             <li>Para ver si tu negocio encaja con lo que hacemos antes de hablar.</li>
             <li>Para guardar constancia de que aceptaste esta política al enviar el formulario.</li>

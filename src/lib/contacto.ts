@@ -60,8 +60,12 @@ export type Contacto = {
   respuestas: Record<(typeof CAMPOS_NUEVOS)[number], string>
   /** El nombre corto de la página, para la planilla. */
   seccion: string
-  /** Lo que la persona eligió de verdad en la casilla. Nunca se da por hecho. */
+  /**
+   * Si aceptó que la contactemos, y el texto exacto que vio: el aviso debajo del botón ('aviso') o la casilla que hubo
+   * hasta el 29/12/2026 (true). Si no llega ninguno de los dos, no aceptó: nunca se da por hecho.
+   */
   aceptoContacto: boolean
+  textoContacto: string
   pagina: string
   referente: string
   /** Cómo llegó al sitio: el anuncio que tocó, aunque haya sido días antes (lib/llegada). */
@@ -99,6 +103,8 @@ export function leerLlegada(v: unknown): LlegadaRecibida | null {
   return { ...vale, ...(primera ? { primera } : {}), ...(fbc ? { fbc } : {}), ...(fbp ? { fbp } : {}) }
 }
 
+const textoAceptado = (v: unknown) => (v === 'aviso' ? TEXTO_CONSENTIMIENTO : v === true ? TEXTO_CONTACTO : '')
+
 export function revisar(cuerpo: Record<string, unknown>): Revision {
   const campos: string[] = []
   const nombre = texto(cuerpo.nombre, 120)
@@ -107,8 +113,6 @@ export function revisar(cuerpo: Record<string, unknown>): Revision {
   if (!nombre) campos.push('nombre')
   if (!telefono) campos.push('telefono')
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) campos.push('email')
-  // Sin la casilla tildada no se guarda nada: no podríamos escribirle.
-  if (cuerpo.acepto_contacto !== true) campos.push('acepto_contacto')
   if (campos.length) return { ok: false, campos }
   return {
     ok: true,
@@ -122,7 +126,8 @@ export function revisar(cuerpo: Record<string, unknown>): Revision {
       invierte_ads: texto(cuerpo.invierte_ads, 40),
       respuestas: Object.fromEntries(CAMPOS_NUEVOS.map((k) => [k, texto(cuerpo[k], 500)])) as Contacto['respuestas'],
       seccion: texto(cuerpo.seccion, 120),
-      aceptoContacto: true,
+      aceptoContacto: !!textoAceptado(cuerpo.acepto_contacto),
+      textoContacto: textoAceptado(cuerpo.acepto_contacto),
       pagina: texto(cuerpo.pagina),
       referente: texto(cuerpo.referente),
       llegada: leerLlegada(cuerpo.llegada),
@@ -187,7 +192,7 @@ export function armarEnvio(c: Contacto, o: { ahora: Date; remitente?: string; tr
     ...(c.llegada ? { llegada: c.llegada } : {}),
     contacto: { nombre: c.nombre, telefono: c.telefono, email: c.email },
     respuestas,
-    consentimiento: { acepto: c.aceptoContacto, texto: c.aceptoContacto ? TEXTO_CONTACTO : '', fecha },
+    consentimiento: { acepto: c.aceptoContacto, texto: c.textoContacto, fecha },
     ...(o.remitente ? { remitente: o.remitente } : {}),
     ...(o.trampa ? { [CAMPO_TRAMPA]: o.trampa.slice(0, 200) } : {}),
   }
@@ -282,7 +287,7 @@ export function armarFila(c: Contacto, o: { fecha: string; crm: EstadoCrm | ''; 
     acepto_privacidad: 'si',
     texto_aceptado: TEXTO_CONSENTIMIENTO,
     acepto_contacto: c.aceptoContacto ? 'si' : 'no',
-    texto_contacto: c.aceptoContacto ? TEXTO_CONTACTO : '',
+    texto_contacto: c.textoContacto,
     id_envio: c.idEnvio,
     crm: o.crm,
     // El envío exacto se guarda solo mientras está pendiente: es lo que se vuelve a mandar al CRM.

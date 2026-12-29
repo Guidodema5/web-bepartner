@@ -3,8 +3,8 @@ import { armarEnvio, armarFila, cayoEnLaTrampa, CAMPO_TRAMPA, crearLimite, crmCo
 
 // Recibe el formulario de contacto. Cuidados (Guido, 18/12/2026):
 //   · tamaño máximo, límite de envíos y trampa para robots;
-//   · el teléfono se valida acá también (no alcanza con el navegador) y la aceptación de contacto es la que la
-//     persona eligió en la casilla: se guarda eso y el texto exacto;
+//   · el teléfono se valida acá también (no alcanza con el navegador) y la aceptación de contacto nunca se da
+//     por hecha: llega solo si el formulario mostró el aviso, y se guarda con su texto exacto;
 //   · se guarda como fila en el Google Sheet de contactos (Apps Script, variable SHEET_WEBHOOK_URL), como siempre;
 //   · si el CRM está conectado (CRM_ENTRADAS_URL y CRM_ENTRADAS_SECRETO), además se le manda firmado. Si el CRM no
 //     responde, la planilla guarda igual y el envío queda "pendiente": se reintenta solo (api/contacto/reintentar).
@@ -58,7 +58,7 @@ export async function POST(req: Request) {
   // Robot: no va a la planilla. Se le contesta que sí, para que no aprenda. El CRM lo guarda aparte, sin avisar.
   if (cayoEnLaTrampa(body)) {
     if (crm) {
-      const r = revisar({ ...body, acepto_contacto: true })
+      const r = revisar(body)
       if (r.ok) await enviarAlCrm(JSON.stringify(armarEnvio(r.contacto, { ahora: new Date(), remitente, trampa: String(body[CAMPO_TRAMPA]) })), { ...crm, intentos: 1 })
     }
     return responder(200, { ok: true })
