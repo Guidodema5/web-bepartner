@@ -15,7 +15,8 @@ export const TIPOS_DE_NEGOCIO = [TIPO_EMPRESA, TIPO_INMOBILIARIO]
 
 // Casos con el mismo formato de la web publicada (Guido, 17/12/2026): logo a la izquierda, a qué se dedica y qué
 // cambió a la derecha, y abajo los números grandes de antes y hoy.
-type Numero = { numero: string; detalle: string }
+// `cuando` reemplaza el rótulo de la columna (si no, "Antes", "Hoy" y "Además").
+type Numero = { numero: string; detalle: string; cuando?: string }
 export type Caso = {
   id: string
   nombre: string
@@ -23,6 +24,7 @@ export type Caso = {
   logo?: string
   logoClase?: string
   logoPlaca?: boolean
+  foto?: string
   texto: string
   hicimos: string
   numeros?: { antes?: Numero; hoy?: Numero; extra?: Numero }
@@ -86,6 +88,50 @@ export const CASOS: Record<string, Caso> = {
     texto: 'Una joyería mayorista que sumó negocios que le compran por mayor gracias a la publicidad digital.',
     hicimos: 'Le conseguimos negocios que compran por mayor con publicidad digital.',
     numeros: { hoy: { numero: 'x10', detalle: 'su facturación mensual' } },
+  },
+}
+
+// Los casos de las páginas de gracias (Guido, 29/12/2026): todos en las dos, con el antes y el después más claro que en
+// las landings. Datos de Martín: autorizó contar sus números. Para Casa ya no es cliente, por eso no dice "Hoy".
+export const CASOS_GRACIAS: Record<string, Caso> = {
+  martin: {
+    id: 'martin',
+    nombre: 'Martín Atienza',
+    rubro: 'Agente inmobiliario',
+    foto: '/images/martin-atienza.webp',
+    texto:
+      'Dependía de los portales y de los referidos. Publicitaba fotos de propiedades y le escribía mucha gente que no calificaba.',
+    hicimos: 'Cambiamos su mensaje, lo enfocamos en el Corredor Norte y filtramos a los interesados con un formulario.',
+    numeros: {
+      antes: { numero: 'Casi no vendía', detalle: 'dependía de portales y referidos' },
+      hoy: { cuando: 'En un mes', numero: '5 captadas y 3 vendidas', detalle: 'propiedades' },
+    },
+  },
+  derentas: CASOS.derentas,
+  paracasa: {
+    ...CASOS.paracasaMayorista,
+    texto: 'Una empresa grande, muy fuerte en la venta tradicional, que quería llevar su venta mayorista a internet.',
+    numeros: {
+      antes: { numero: 'Venta tradicional', detalle: 'así vendía por mayor' },
+      hoy: { cuando: 'Con nosotros', numero: 'También por internet', detalle: 'negocios que le compran por mayor' },
+    },
+  },
+  repuestos: {
+    ...CASOS.repuestos,
+    texto: 'Dependía de sus vendedores y no salía de Buenos Aires. Hoy tiene unos 80 clientes, entre casas de repuestos y talleres.',
+    numeros: {
+      antes: { numero: 'Solo Buenos Aires', detalle: 'con sus vendedores' },
+      hoy: { numero: 'Todo el país', detalle: 'de Río Negro a Salta' },
+    },
+  },
+  joyeria: {
+    ...CASOS.joyeria,
+    texto: 'Hacía anuncios que no le hablaban a nadie en particular, y no sabía qué productos le convenía vender.',
+    hicimos: 'Ordenamos sus números, definimos a qué negocios les vende y rehicimos los anuncios para ellos.',
+    numeros: {
+      antes: { numero: 'No funcionaban', detalle: 'los anuncios que hacía' },
+      hoy: { numero: 'x10', detalle: 'en su facturación mensual' },
+    },
   },
 }
 

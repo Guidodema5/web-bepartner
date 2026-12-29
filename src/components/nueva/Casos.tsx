@@ -51,12 +51,16 @@ export default function Casos({
 export function TarjetaCaso({ caso }: { caso: Caso }) {
   const Icono = ICONOS[caso.id]
   const n = caso.numeros
-  const columnas = n ? [n.antes && { ...n.antes, cuando: 'Antes' }, n.hoy && { ...n.hoy, cuando: 'Hoy' }, n.extra && { ...n.extra, cuando: 'Además' }].filter(Boolean) : []
+  const columnas = n ? [n.antes && { ...n.antes, rotulo: n.antes.cuando, cuando: 'Antes' }, n.hoy && { ...n.hoy, rotulo: n.hoy.cuando, cuando: 'Hoy' }, n.extra && { ...n.extra, rotulo: n.extra.cuando, cuando: 'Además' }].filter(Boolean) : []
   return (
     <motion.article {...aparecer} className="tarjeta-noche overflow-hidden">
       <div className="grid md:grid-cols-[300px_1fr]">
         <div className="flex items-center justify-center border-b border-noche-linea bg-noche-superficie-2 p-8 md:border-b-0 md:border-r">
-          {caso.logo ? (
+          {caso.foto ? (
+            <div className="relative h-36 w-36 overflow-hidden rounded-full">
+              <Image src={caso.foto} alt={caso.nombre} fill sizes="144px" className="object-cover" />
+            </div>
+          ) : caso.logo ? (
             caso.logoPlaca ? (
               <div className="rounded-2xl bg-white p-4">
                 <div className="relative h-28 w-44">
@@ -101,7 +105,7 @@ export function TarjetaCaso({ caso }: { caso: Caso }) {
                   i < columnas.length - 1 ? 'border-b border-noche-linea sm:border-b-0 sm:border-r' : ''
                 }`}
               >
-                <p className="section-label-noche">{x.cuando}</p>
+                <p className="section-label-noche">{x.rotulo ?? x.cuando}</p>
                 <p
                   className={`mt-2 font-display text-3xl font-semibold tracking-tight sm:text-4xl ${
                     x.cuando === 'Antes' ? 'text-noche-suave' : 'text-violeta-200'

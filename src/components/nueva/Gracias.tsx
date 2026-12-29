@@ -7,7 +7,8 @@ import Image from 'next/image'
 import Navbar from '@/components/Navbar'
 import { LuzVioleta, Pie, Seccion } from './Bloques'
 import { TarjetaCaso } from './Casos'
-import { CASOS } from './datos'
+import { CASOS_GRACIAS } from './datos'
+import VideoPrevio, { type DatosVideo } from './VideoPrevio'
 
 // Gracias (pedido del closer, 22/12/2026): "Listo, [nombre], tu reunión quedó para [día y hora]. En las próximas 48
 // horas te escribimos por WhatsApp". El nombre y el horario llegan en la dirección (?nombre=…&inicio=…) desde la agenda.
@@ -15,7 +16,16 @@ import { CASOS } from './datos'
 //
 // Desde el 29/12/2026 hay una por landing (Guido): /gracias/empresas y /gracias/inmobiliarias, con casos para ese
 // negocio. /gracias queda para la portada. Sin menú en las dos nuevas, igual que en las páginas de los anuncios.
-export type RutaGracias = { tituloCasos: string; casos: string[]; charla?: boolean }
+//
+// Arriba de todo va el video de Guido para ver antes de la reunión, y qué sigue después (29/12/2026).
+// `casos` lleva el orden: los mismos en las dos páginas, primero los del rubro. 'charla' es la de Coldwell Banker.
+export type RutaGracias = { casos: string[]; video: DatosVideo }
+
+const QUE_SIGUE = [
+  { titulo: 'Mirá el video completo', texto: 'Así llegás a la reunión sabiendo cómo trabajamos y si es para vos.' },
+  { titulo: 'Te escribimos por WhatsApp', texto: 'Diego, de nuestro equipo, te escribe para confirmar la reunión. Contale que ya viste el video.' },
+  { titulo: 'Sumá a quien decide con vos', texto: 'Si las decisiones las tomás con un socio o un familiar, avisale a Diego para que entren los dos.' },
+]
 
 /** "martes 23 de diciembre a las 15:00", o null si el horario no se entiende. */
 function horarioLegible(inicio: string | null): string | null {
@@ -47,15 +57,17 @@ export default function Gracias({ ruta }: { ruta?: RutaGracias }) {
       transition={{ duration: 0.6, ease: 'easeOut' }}
       className="relative mx-auto max-w-lg text-center"
     >
-      <div className={`mb-6 inline-flex h-20 w-20 items-center justify-center rounded-full ${ruta ? 'bg-brand-violet/30' : 'bg-brand-violet/10'}`}>
-        <Check size={40} className={ruta ? 'text-violeta-200' : 'text-brand-violet'} />
+      <div
+        className={`inline-flex items-center justify-center rounded-full ${ruta ? 'mb-4 h-14 w-14 bg-brand-violet/30' : 'mb-6 h-20 w-20 bg-brand-violet/10'}`}
+      >
+        <Check size={ruta ? 28 : 40} className={ruta ? 'text-violeta-200' : 'text-brand-violet'} />
       </div>
       <h1 className={`mb-4 font-display text-4xl font-semibold sm:text-5xl ${fuerte}`}>{listo}</h1>
       <p className={`text-lg ${suave}`}>
         {datos.horario ? (
           <>
-            Tu reunión quedó para el <strong className={`font-semibold ${fuerte}`}>{datos.horario}</strong>. En las próximas 48 horas te escribimos por
-            WhatsApp.
+            Tu reunión quedó para el <strong className={`font-semibold ${fuerte}`}>{datos.horario}</strong>.
+            {!ruta && ' En las próximas 48 horas te escribimos por WhatsApp.'}
           </>
         ) : (
           'Recibimos tus datos. En las próximas 48 horas te escribimos por WhatsApp para coordinar la llamada y ver si podemos trabajar juntos.'
@@ -81,20 +93,38 @@ export default function Gracias({ ruta }: { ruta?: RutaGracias }) {
   return (
     <>
       <main>
-        <section className="relative overflow-hidden bg-noche-fondo px-4 pb-20 pt-8 sm:px-6 lg:pb-24">
+        <section className="relative overflow-hidden bg-noche-fondo px-4 pb-20 pt-5 sm:px-6 lg:pb-24">
           <LuzVioleta />
-          <div className="relative mx-auto mb-14 h-10 w-[150px] overflow-hidden sm:h-12 sm:w-[190px]">
+          <div className="relative mx-auto mb-4 h-10 w-[150px] overflow-hidden sm:h-12 sm:w-[190px]">
             <Image src="/logo-white.png" alt="Bepartner" fill sizes="190px" className="scale-[2.2] object-contain" priority />
           </div>
           {mensaje}
-        </section>
-        <Seccion etiqueta="Mientras tanto" titulo={ruta.tituloCasos}>
-          <div className="space-y-6">
-            {ruta.casos.map((id) => (
-              <TarjetaCaso key={id} caso={CASOS[id]} />
+          <VideoPrevio video={ruta.video} />
+          <ol className="relative mx-auto mt-12 grid max-w-4xl gap-4 md:grid-cols-3">
+            {QUE_SIGUE.map((paso, i) => (
+              <li key={paso.titulo} className="rounded-2xl border border-white/10 bg-white/5 p-6">
+                <span className="font-display text-2xl font-semibold text-violeta-200">{i + 1}</span>
+                <h3 className="mt-2 text-lg font-semibold text-noche-texto">{paso.titulo}</h3>
+                <p className="mt-1 text-noche-suave">{paso.texto}</p>
+              </li>
             ))}
-            {ruta.charla && <Charla />}
+          </ol>
+        </section>
+        <Seccion etiqueta="Mientras tanto" titulo="Conocé un poco más de nuestro trabajo">
+          <div className="space-y-6">
+            {ruta.casos.map((id) => (id === 'charla' ? <Charla key={id} /> : <TarjetaCaso key={id} caso={CASOS_GRACIAS[id]} />))}
           </div>
+          <p className="mt-10 text-center text-lg text-text-secondary">
+            También podés ver más de nuestro trabajo en Instagram:{' '}
+            <a
+              href="https://www.instagram.com/bepartner.lat/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-brand-violet underline underline-offset-4"
+            >
+              @bepartner.lat
+            </a>
+          </p>
         </Seccion>
       </main>
       <Pie />
