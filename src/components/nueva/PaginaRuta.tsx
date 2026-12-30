@@ -17,7 +17,7 @@ export type Ruta = {
   aQuien: string
   titulo: React.ReactNode
   bajada: string
-  fotoGrande?: boolean
+  charla?: boolean
   etiquetaIdentificacion: string
   tituloIdentificacion: React.ReactNode
   identificacion: string[]
@@ -34,7 +34,7 @@ export default function PaginaRuta({ r }: { r: Ruta }) {
     <>
       <Cabecera pagina={r.pagina} />
       <main>
-        <Portada aQuien={r.aQuien} titulo={r.titulo} bajada={r.bajada} pagina={r.pagina} video={r.video} fotoGrande={r.fotoGrande} />
+        <Portada aQuien={r.aQuien} titulo={r.titulo} bajada={r.bajada} pagina={r.pagina} video={r.video} charla={r.charla} />
         <Identificacion etiqueta={r.etiquetaIdentificacion} titulo={r.tituloIdentificacion} items={r.identificacion} costo={r.costo} />
         <Casos pagina={r.pagina} />
         <Sistema pasos={r.sistema} />

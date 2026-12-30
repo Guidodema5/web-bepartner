@@ -27,6 +27,7 @@ export default function Inmobiliarias() {
           </>
         ),
         bajada: 'Clientes calificados con publicidad digital, sin perder plata con curiosos.',
+        charla: true,
         etiquetaIdentificacion: '¿Te pasa esto?',
         tituloIdentificacion: 'Trabajás un montón, pero dependés de que te llegue el cliente',
         identificacion: [

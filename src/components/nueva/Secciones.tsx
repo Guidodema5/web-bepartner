@@ -12,10 +12,9 @@ const entrar = (delay: number) => ({
 })
 
 /**
- * Arriba de todo, igual en las 3 páginas (Guido, 17/12/2026, con la referencia de la página de BYF): a la izquierda a
- * quién le habla, la promesa con el deseo resaltado, los botones y los logos; a la derecha, chica y como una pegatina,
- * la foto de la charla para Coldwell Banker. `video`: lugar previsto para el video de ventas; mientras no haya, no se
- * muestra nada.
+ * Arriba de todo, igual en las 3 páginas: a la izquierda a quién le habla, la promesa con el deseo resaltado, los
+ * botones y los logos; a la derecha, la foto grande de Guido exponiendo con los números de Bepartner (Guido,
+ * 30/12/2026). `video`: lugar previsto para el video de ventas; mientras no haya, no se muestra nada.
  */
 export function Portada({
   aQuien,
@@ -23,15 +22,15 @@ export function Portada({
   bajada,
   pagina,
   video,
-  fotoGrande,
+  charla,
 }: {
   aQuien: string
   titulo: React.ReactNode
   bajada: string
   pagina: string
   video?: string
-  /** La foto grande con los números de Bepartner, sin nombrar a Coldwell Banker abajo (Guido, 30/12/2026). */
-  fotoGrande?: boolean
+  /** Nombra la charla para Coldwell Banker debajo de la foto: solo en inmobiliarias (Guido, 30/12/2026). */
+  charla?: boolean
 }) {
   return (
     <section className="relative overflow-hidden bg-noche-fondo px-4 pb-16 pt-32 sm:px-6 lg:px-8 lg:pb-24 lg:pt-40">
@@ -46,11 +45,7 @@ export function Portada({
       />
       <div className="pointer-events-none absolute bottom-[-320px] left-1/2 h-[640px] w-[1100px] -translate-x-1/2 rounded-full bg-brand-violet opacity-40 blur-[140px]" />
 
-      <div
-        className={`relative mx-auto grid grid-cols-1 items-center gap-14 ${
-          fotoGrande ? 'max-w-[1240px] lg:grid-cols-[1fr_420px] xl:grid-cols-[1fr_500px]' : 'max-w-6xl lg:grid-cols-[1fr_320px] lg:gap-16'
-        }`}
-      >
+      <div className="relative mx-auto grid max-w-[1240px] grid-cols-1 items-center gap-14 lg:grid-cols-[1fr_420px] xl:grid-cols-[1fr_500px]">
         <div className="min-w-0">
           <motion.p
             {...entrar(0)}
@@ -94,34 +89,7 @@ export function Portada({
           </motion.div>
         </div>
 
-        {fotoGrande ? (
-          <FotoConNumeros />
-        ) : (
-          // La foto de la charla, chica, como una pegatina
-          <motion.figure
-            initial={{ opacity: 0, y: 20, rotate: 0 }}
-            animate={{ opacity: 1, y: 0, rotate: 3 }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.3 }}
-            className="mx-auto w-full max-w-[280px] rounded-2xl bg-white p-3 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.6)] lg:max-w-none"
-          >
-            <div className="relative aspect-[4/3] overflow-hidden rounded-xl">
-              <Image
-                src="/images/guido-coldwell-banker.webp"
-                alt="Guido Demaria, fundador de Bepartner, dando una charla al equipo de Coldwell Banker Wings"
-                fill
-                priority
-                sizes="320px"
-                className="object-cover object-[75%_35%]"
-              />
-            </div>
-            <figcaption className="px-2 pb-2 pt-4">
-              <p className="text-sm text-text-secondary">Charla para el equipo de</p>
-              <span className="relative mt-2 block h-6 w-44">
-                <Image src="/images/logo-coldwell-banker.svg" alt="Coldwell Banker" fill sizes="176px" className="object-contain object-left brightness-0" />
-              </span>
-            </figcaption>
-          </motion.figure>
-        )}
+        <FotoConNumeros charla={charla} />
       </div>
     </section>
   )
@@ -133,14 +101,14 @@ const NUMEROS = [
 ]
 
 /** Guido exponiendo, con la inversión y los años sobre la foto. */
-function FotoConNumeros() {
+function FotoConNumeros({ charla }: { charla?: boolean }) {
   return (
     <motion.div {...entrar(0.3)} className="relative mx-auto w-full max-w-[520px]">
       <div className="pointer-events-none absolute -inset-6 rounded-[40px] bg-brand-violet/40 blur-3xl" />
       <div className="relative aspect-square overflow-hidden rounded-[28px] ring-1 ring-white/15">
         <Image
           src="/images/guido-coldwell-banker.webp"
-          alt="Guido Demaria, fundador de Bepartner, exponiendo ante un equipo comercial"
+          alt={`Guido Demaria, fundador de Bepartner, ${charla ? 'dando una charla al equipo de Coldwell Banker Wings' : 'exponiendo ante un equipo comercial'}`}
           fill
           priority
           sizes="(min-width: 1280px) 500px, (min-width: 1024px) 420px, 100vw"
@@ -148,14 +116,24 @@ function FotoConNumeros() {
         />
         <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-noche-fondo/70 to-transparent" />
       </div>
-      <dl className="relative mx-4 -mt-14 grid grid-cols-2 divide-x divide-noche-linea-fuerte rounded-2xl border border-noche-linea-fuerte bg-noche-superficie py-5 shadow-[0_24px_50px_-16px_rgba(0,0,0,0.9)] sm:mx-8">
-        {NUMEROS.map((n) => (
-          <div key={n.texto} className="flex flex-col-reverse justify-end px-3 text-center">
-            <dt className="mt-1 text-sm leading-snug text-noche-suave sm:text-[15px]">{n.texto}</dt>
-            <dd className="whitespace-nowrap font-display text-3xl font-semibold tracking-tight text-violeta-200 sm:text-[40px] sm:leading-tight">{n.numero}</dd>
+      <div className="relative mx-4 -mt-14 rounded-2xl border border-noche-linea-fuerte bg-noche-superficie shadow-[0_24px_50px_-16px_rgba(0,0,0,0.9)] sm:mx-8">
+        {charla && (
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 border-b border-noche-linea-fuerte px-4 py-4">
+            <p className="text-sm text-noche-suave sm:text-[15px]">Charla para el equipo de</p>
+            <span className="relative block h-6 w-44">
+              <Image src="/images/logo-coldwell-banker.svg" alt="Coldwell Banker" fill sizes="176px" className="object-contain brightness-0 invert" />
+            </span>
           </div>
-        ))}
-      </dl>
+        )}
+        <dl className="grid grid-cols-2 divide-x divide-noche-linea-fuerte py-5">
+          {NUMEROS.map((n) => (
+            <div key={n.texto} className="flex flex-col-reverse justify-end px-3 text-center">
+              <dt className="mt-1 text-sm leading-snug text-noche-suave sm:text-[15px]">{n.texto}</dt>
+              <dd className="whitespace-nowrap font-display text-3xl font-semibold tracking-tight text-violeta-200 sm:text-[40px] sm:leading-tight">{n.numero}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
     </motion.div>
   )
 }
