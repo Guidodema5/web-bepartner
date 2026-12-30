@@ -3,13 +3,13 @@
 import { motion } from 'framer-motion'
 import { ArrowRight, Factory, Home } from 'lucide-react'
 import { aparecer, Cabecera, Cierre, Pie, Resaltado, Seccion, WhatsAppFlotante } from './Bloques'
-import Image from 'next/image'
-import { Portada, Tarjetas } from './Secciones'
+import { Portada } from './Secciones'
+import { Diferencial, Historia, NoEsParaVos, Situacion, type DatosSituacion } from './Comunes'
 import { AppBepartner, QueCambia, Sistema } from './Sistema'
 import Casos from './Casos'
 import Formulario from './Formulario'
 import Preguntas from './Preguntas'
-import { PREGUNTAS_PORTADA, RUTAS } from './datos'
+import { DIFERENCIAL, PREGUNTAS_PORTADA, RUTAS } from './datos'
 import { medir } from '../Llamado'
 
 const PAGINA = 'Portada'
@@ -34,25 +34,23 @@ const tipos = [
 ]
 
 // La única vez que aparece el problema.
-const situaciones = [
+const situaciones: DatosSituacion[] = [
   {
     titulo: 'Dependés de los métodos tradicionales para vender',
-    texto:
-      'Vendés con vendedores, referidos o boca en boca, siempre a tu misma red. Hay meses buenos y meses muertos. Sabés que tenés que estar en digital y sentís que te estás quedando atrás.',
+    puntos: [
+      { icono: 'red', texto: 'Le vendés siempre a la misma red.' },
+      { icono: 'meses', texto: 'Tenés meses buenos y meses muertos.' },
+      { icono: 'reloj', texto: 'Sentís que te estás quedando atrás en lo digital.' },
+    ],
   },
   {
     titulo: 'Lo probaste y no funcionó',
-    texto:
-      'Pusiste plata con una agencia, un freelancer o por tu cuenta. Se te llenó el WhatsApp de curiosos que preguntan el precio y desaparecen. Tus vendedores perdieron tiempo y no viste ventas.',
+    puntos: [
+      { icono: 'plata', texto: 'Pusiste plata en publicidad y no viste ventas.' },
+      { icono: 'mensajes', texto: 'Se te llenó el WhatsApp de curiosos.' },
+      { icono: 'tiempo', texto: 'Tus vendedores perdieron tiempo.' },
+    ],
   },
-]
-
-// Lo más importante de la oferta, sin desglosar (Guido, 17/12/2026): el foco está en que tenemos un sistema.
-const diferencial = [
-  'Otras agencias llenan tu WhatsApp y miden mensajes; nosotros medimos ventas.',
-  'Un sistema propio que trabaja antes de la publicidad, durante y después de cada contacto.',
-  'Trabajamos con tu equipo después de cada contacto, hasta la venta.',
-  'Trabajamos con pocas empresas, y nos involucramos en cada una.',
 ]
 
 const sistema = [
@@ -111,30 +109,11 @@ export default function PaginaPortada() {
           </div>
         </Seccion>
 
-        <Seccion id="situacion" etiqueta="Tu situación" titulo="Seguramente estás en una de estas dos">
-          <div className="grid gap-5 md:grid-cols-2">
-            {situaciones.map((s, i) => (
-              <motion.div key={s.titulo} {...aparecer} className="tarjeta p-7 sm:p-8">
-                <span className="section-label text-violeta-600">Situación {i + 1}</span>
-                <h3 className="mt-3 font-display text-2xl font-semibold tracking-tight text-text-heading">{s.titulo}</h3>
-                <p className="mt-3 text-[17px] leading-relaxed text-text-secondary">{s.texto}</p>
-              </motion.div>
-            ))}
-          </div>
+        <Situacion situaciones={situaciones}>
           <Cierre ubicacion="Situacion" pagina={PAGINA} />
-        </Seccion>
+        </Situacion>
 
-        <Seccion
-          id="diferencial"
-          etiqueta="Por qué Bepartner"
-          titulo={
-            <>
-              Tenemos un sistema que se enfoca en <span className="text-violeta-600">tus ventas</span>, no en la cantidad de consultas
-            </>
-          }
-        >
-          <Tarjetas items={diferencial} />
-        </Seccion>
+        <Diferencial items={DIFERENCIAL} />
 
         <Casos pagina={PAGINA} />
 
@@ -146,10 +125,7 @@ export default function PaginaPortada() {
 
         <Historia />
 
-        <Seccion id="no-es-para-vos" etiqueta="Antes de escribirnos" titulo="Esto no es para vos si…" ancho="max-w-4xl">
-          <Tarjetas items={noEsParaVos} icono="x" />
-          <Cierre ubicacion="No es para vos" pagina={PAGINA} />
-        </Seccion>
+        <NoEsParaVos items={noEsParaVos} pagina={PAGINA} />
 
         <Formulario pagina={PAGINA} />
 
@@ -158,36 +134,5 @@ export default function PaginaPortada() {
       <Pie />
       <WhatsAppFlotante pagina={PAGINA} />
     </>
-  )
-}
-
-/** Nuestra historia (Guido, 17/12/2026: con foto, más explicada y con el título de la web anterior). */
-function Historia() {
-  return (
-    <section id="historia" className="px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-      <motion.div {...aparecer} className="tarjeta mx-auto grid max-w-5xl items-center gap-2 p-7 sm:p-10 md:grid-cols-[240px_1fr] md:gap-12">
-        <div className="relative mx-auto aspect-[4/5] w-44 overflow-hidden rounded-2xl md:w-full">
-          <Image src="/demaria.jpg" alt="Guido Demaria, fundador de Bepartner" fill sizes="240px" className="object-cover object-[35%_30%]" />
-        </div>
-        <div className="mt-6 flex flex-col justify-center md:mt-0">
-          <span className="section-label text-violeta-600">Nuestra historia</span>
-          <h2 className="mt-3 font-display text-3xl font-semibold leading-tight tracking-tight text-text-heading sm:text-4xl">
-            No somos una agencia más
-          </h2>
-          <p className="mt-5 text-[17px] leading-relaxed text-text-secondary">
-            Hace 6 años arrancamos como cualquier agencia: packs de publicidad, muchas consultas y reportes de mensajes. Los
-            mensajes llegaban, pero las ventas de nuestros clientes no crecían.
-          </p>
-          <p className="mt-4 text-[17px] leading-relaxed text-text-secondary">
-            Por eso reconstruimos Bepartner desde cero, con un sistema que se enfoca en lo único que importa: que vendas.
-          </p>
-          <blockquote className="mt-7 border-l-2 border-violeta-500 pl-5 text-lg font-medium leading-snug tracking-tight text-text-heading">
-            “Creé Bepartner porque me cansé de ver agencias que cobran por prender campañas y no se involucran en si el
-            negocio crece o no.”
-          </blockquote>
-          <p className="mt-3 pl-5 text-sm text-text-secondary">Guido Demaria, fundador</p>
-        </div>
-      </motion.div>
-    </section>
   )
 }

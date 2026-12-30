@@ -28,13 +28,25 @@ export default function Inmobiliarias() {
         ),
         bajada: 'Clientes calificados con publicidad digital, sin perder plata con curiosos.',
         charla: true,
-        etiquetaIdentificacion: '¿Te pasa esto?',
-        tituloIdentificacion: 'Trabajás un montón, pero dependés de que te llegue el cliente',
-        identificacion: [
-          'Dependés de portales y referidos: si este mes nadie te recomienda, no tenés a quién venderle.',
-          'Perdés tiempo saliendo a buscar propiedades y compradores.',
-          'Hiciste publicidad y te escribieron curiosos que no compran ni venden.',
-          'Hay meses que cerrás varias operaciones y meses que no cerrás ninguna.',
+        situaciones: [
+          {
+            titulo: 'Dependés de los métodos tradicionales para captar y vender',
+            puntos: [
+              { icono: 'red', texto: 'Dependés de portales y referidos.' },
+              { icono: 'vendedor', texto: 'Si nadie te recomienda, no tenés a quién venderle.' },
+              { icono: 'buscar', texto: 'Perdés tiempo saliendo a buscar propiedades.' },
+              { icono: 'meses', texto: 'Hay meses que no cerrás ninguna operación.' },
+            ],
+          },
+          {
+            titulo: 'Lo probaste y no funcionó',
+            puntos: [
+              { icono: 'plata', texto: 'Pusiste plata en publicidad y no cerraste operaciones.' },
+              { icono: 'mensajes', texto: 'Se te llenó el WhatsApp de curiosos.' },
+              { icono: 'particular', texto: 'Te escribió gente que no compra ni vende.' },
+              { icono: 'tiempo', texto: 'Perdiste tiempo contestando mensajes.' },
+            ],
+          },
         ],
         // Costo de oportunidad, sin cifras inventadas (Guido, 23/12/2026).
         costo: {
@@ -45,6 +57,12 @@ export default function Inmobiliarias() {
             'Tu mes sigue dependiendo de que alguien te recomiende.',
           ],
         },
+        diferencial: [
+          'Otras agencias llenan tu WhatsApp y miden mensajes; nosotros medimos operaciones.',
+          'Un sistema propio que trabaja antes de la publicidad, durante y después de cada contacto.',
+          'Te acompañamos después de cada contacto, hasta que captás o vendés.',
+          'Trabajamos con pocos agentes e inmobiliarias, y nos involucramos con cada uno.',
+        ],
         sistema: [
           { titulo: 'A quién le hablás', texto: 'Qué propiedades querés captar y qué es un buen comprador para vos.' },
           { titulo: 'Por qué te eligen', texto: 'Por qué un propietario te tiene que dar su propiedad a vos y no a otro.' },
@@ -59,6 +77,7 @@ export default function Inmobiliarias() {
             'Sabés de dónde sale tu próxima operación.',
           ],
         },
+        noEsParaVos: ['Todavía no cerraste ninguna operación.', 'No tenés quién atienda las consultas.', 'No vas a invertir en publicidad.', 'Buscás magia sin proceso.'],
         tipo: TIPO_INMOBILIARIO,
         preguntas: PREGUNTAS_INMOBILIARIO,
       }}

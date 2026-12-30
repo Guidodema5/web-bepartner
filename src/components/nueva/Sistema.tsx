@@ -10,57 +10,27 @@ export type Paso = { titulo: string; texto: string }
 export type Costo = { titulo: string; items: string[] }
 export type Cambio = { hoy: string[]; con: string[] }
 
-/**
- * Para que el cliente se sienta identificado (Guido, 17/12/2026): lo que le pasa, y abajo, grande, lo que le cuesta
- * seguir igual. Siempre en dos columnas y con una cantidad par de tarjetas, para que no quede un hueco.
- */
-export function Identificacion({
-  etiqueta,
-  titulo,
-  items,
-  costo,
-}: {
-  etiqueta: string
-  titulo: React.ReactNode
-  items: string[]
-  costo: Costo
-}) {
+/** Lo que pierde cada mes que sigue igual. Va debajo de las dos situaciones (Guido, 30/12/2026). */
+export function CostoDeSeguirIgual({ costo }: { costo: Costo }) {
   return (
-    <Seccion id="identificacion" etiqueta={etiqueta} titulo={titulo}>
-      <ul className="grid gap-4 sm:grid-cols-2">
-        {items.map((t, i) => (
-          <motion.li
-            key={t}
-            {...aparecer}
-            transition={{ ...aparecer.transition, delay: i * 0.05 }}
-            className="tarjeta flex items-start gap-3 p-6 text-[17px] leading-relaxed text-text-primary"
-          >
-            <Minus size={20} className="mt-1 flex-shrink-0 text-violeta-400" />
-            <span>{t}</span>
-          </motion.li>
-        ))}
-      </ul>
-
-      {/* El costo de oportunidad: qué pierde cada mes que sigue igual */}
-      <motion.div {...aparecer} className="mt-14 overflow-hidden rounded-tarjeta bg-noche-fondo">
-        <div className="relative px-6 py-10 sm:px-10 sm:py-14">
-          <LuzVioleta />
-          <div className="relative">
-            <p className="section-label-noche text-center">Lo que te cuesta no hacerlo</p>
-            <h3 className="mx-auto mt-3 max-w-3xl text-center font-display text-3xl font-semibold leading-tight tracking-tight text-noche-texto sm:text-4xl">
-              {costo.titulo}
-            </h3>
-            <ul className="mt-10 grid gap-8 md:grid-cols-3">
-              {costo.items.map((t) => (
-                <li key={t} className="border-t-2 border-violeta-400 pt-5 text-lg leading-relaxed text-noche-texto">
-                  {t}
-                </li>
-              ))}
-            </ul>
-          </div>
+    <motion.div {...aparecer} className="mt-14 overflow-hidden rounded-tarjeta bg-noche-fondo">
+      <div className="relative px-6 py-10 sm:px-10 sm:py-14">
+        <LuzVioleta />
+        <div className="relative">
+          <p className="section-label-noche text-center">Lo que te cuesta no hacerlo</p>
+          <h3 className="mx-auto mt-3 max-w-3xl text-center font-display text-3xl font-semibold leading-tight tracking-tight text-noche-texto sm:text-4xl">
+            {costo.titulo}
+          </h3>
+          <ul className="mt-10 grid gap-8 md:grid-cols-3">
+            {costo.items.map((t) => (
+              <li key={t} className="border-t-2 border-violeta-400 pt-5 text-lg leading-relaxed text-noche-texto">
+                {t}
+              </li>
+            ))}
+          </ul>
         </div>
-      </motion.div>
-    </Seccion>
+      </div>
+    </motion.div>
   )
 }
 

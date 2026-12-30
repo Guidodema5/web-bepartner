@@ -116,15 +116,18 @@ function FotoConNumeros({ charla }: { charla?: boolean }) {
         />
         <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-noche-fondo/70 to-transparent" />
       </div>
-      <div className="relative mx-4 -mt-14 rounded-2xl border border-noche-linea-fuerte bg-noche-superficie shadow-[0_24px_50px_-16px_rgba(0,0,0,0.9)] sm:mx-8">
-        {charla && (
-          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 border-b border-noche-linea-fuerte px-4 py-4">
-            <p className="text-sm text-noche-suave sm:text-[15px]">Charla para el equipo de</p>
-            <span className="relative block h-6 w-44">
-              <Image src="/images/logo-coldwell-banker.svg" alt="Coldwell Banker" fill sizes="176px" className="object-contain brightness-0 invert" />
-            </span>
-          </div>
-        )}
+      {/* La charla en su propia placa, separada de los números (Guido, 30/12/2026) */}
+      {charla && (
+        <div className="relative mx-auto -mt-9 flex w-fit max-w-[92%] flex-wrap items-center justify-center gap-x-4 gap-y-1.5 rounded-2xl bg-white px-5 py-4 shadow-[0_18px_40px_-12px_rgba(0,0,0,0.7)]">
+          <p className="text-sm text-text-secondary sm:text-[15px]">Charla para el equipo de</p>
+          <span className="relative block h-6 w-44">
+            <Image src="/images/logo-coldwell-banker.svg" alt="Coldwell Banker" fill sizes="176px" className="object-contain brightness-0" />
+          </span>
+        </div>
+      )}
+      <div
+        className={`relative mx-4 rounded-2xl border border-noche-linea-fuerte bg-noche-superficie shadow-[0_24px_50px_-16px_rgba(0,0,0,0.9)] sm:mx-8 ${charla ? 'mt-5' : '-mt-14'}`}
+      >
         <dl className="grid grid-cols-2 divide-x divide-noche-linea-fuerte py-5">
           {NUMEROS.map((n) => (
             <div key={n.texto} className="flex flex-col-reverse justify-end px-3 text-center">

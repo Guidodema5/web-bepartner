@@ -133,6 +133,14 @@ export const CASOS_GRACIAS: Record<string, Caso> = {
   },
 }
 
+// Por qué Bepartner, en la portada y en empresas. Inmobiliarias tiene el suyo, adaptado.
+export const DIFERENCIAL = [
+  'Otras agencias llenan tu WhatsApp y miden mensajes; nosotros medimos ventas.',
+  'Un sistema propio que trabaja antes de la publicidad, durante y después de cada contacto.',
+  'Trabajamos con tu equipo después de cada contacto, hasta la venta.',
+  'Trabajamos con pocas empresas, y nos involucramos en cada una.',
+]
+
 export type Pregunta = { pregunta: string; respuesta: string }
 
 const CUANTO_CUESTA: Pregunta = { pregunta: '¿Cuánto cuesta?', respuesta: 'Depende de tu negocio. Lo vemos en la llamada.' }
