@@ -26,7 +26,7 @@ export type Caso = {
   logoPlaca?: boolean
   foto?: string
   texto: string
-  hicimos: string
+  hicimos?: string
   numeros?: { antes?: Numero; hoy?: Numero; extra?: Numero }
   nota?: string
 }
@@ -53,7 +53,6 @@ export const CASOS: Record<string, Caso> = {
     rubro: 'Empresa grande y tradicional · Sponsor de la camiseta de Argentinos Juniors',
     logo: '/images/logo-paracasa.png',
     texto: 'Una empresa grande y tradicional que confió en nosotros para su venta mayorista por internet.',
-    hicimos: 'Nos encargamos de toda su venta mayorista digital.',
   },
   // Contado desde la venta mayorista, para la página de empresas.
   paracasaMayorista: {
@@ -62,7 +61,6 @@ export const CASOS: Record<string, Caso> = {
     rubro: 'Vende por mayor · Sponsor de la camiseta de Argentinos Juniors',
     logo: '/images/logo-paracasa.png',
     texto: 'Una empresa grande y tradicional que vende por mayor. Los negocios que le compran le llegan por internet.',
-    hicimos: 'Nos encargamos de toda su venta mayorista digital.',
   },
   repuestos: {
     id: 'repuestos',

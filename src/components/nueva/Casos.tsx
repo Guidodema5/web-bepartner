@@ -88,9 +88,11 @@ export function TarjetaCaso({ caso }: { caso: Caso }) {
             {caso.nombre} · {caso.rubro}
           </p>
           <p className="mt-3 text-lg leading-relaxed text-noche-texto">{caso.texto}</p>
-          <p className="mt-4 text-[15px] text-noche-suave">
-            <span className="font-medium text-violeta-200">Qué hicimos:</span> {caso.hicimos}
-          </p>
+          {caso.hicimos && (
+            <p className="mt-4 text-[15px] text-noche-suave">
+              <span className="font-medium text-violeta-200">Qué hicimos:</span> {caso.hicimos}
+            </p>
+          )}
           {caso.nota && <p className="mt-2 text-sm text-violeta-300">{caso.nota}</p>}
         </div>
       </div>
