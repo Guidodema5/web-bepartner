@@ -53,12 +53,7 @@ const situaciones: DatosSituacion[] = [
   },
 ]
 
-const sistema = [
-  { titulo: 'A quién le vendés', texto: 'Quién te compra de verdad y dónde está.' },
-  { titulo: 'Por qué te eligen', texto: 'Por qué te tiene que elegir a vos y no a tu competencia.' },
-  { titulo: 'Qué le decís y dónde', texto: 'Anuncios que le hablan solo a ese cliente y que venden.' },
-  { titulo: 'Una página que filtra', texto: 'Para que te escriban los que pueden comprar, no curiosos.' },
-]
+const antes = ['Definimos a quién venderle.', 'Definimos por qué te eligen a vos.', 'Definimos qué decirle y dónde.', 'Armamos una página que filtra curiosos.']
 
 const cambio = {
   hoy: ['Le vendés siempre a la misma red.', 'Perdés tiempo con curiosos que preguntan y desaparecen.', 'No sabés qué te trae ventas.'],
@@ -117,7 +112,7 @@ export default function PaginaPortada() {
 
         <Casos pagina={PAGINA} />
 
-        <Sistema pasos={sistema} />
+        <Sistema antes={antes} />
 
         <QueCambia cambio={cambio} />
 

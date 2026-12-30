@@ -63,12 +63,7 @@ export default function Inmobiliarias() {
           'Te acompañamos después de cada contacto, hasta que captás o vendés.',
           'Trabajamos con pocos agentes e inmobiliarias, y nos involucramos con cada uno.',
         ],
-        sistema: [
-          { titulo: 'A quién le hablás', texto: 'Qué propiedades querés captar y qué es un buen comprador para vos.' },
-          { titulo: 'Por qué te eligen', texto: 'Por qué un propietario te tiene que dar su propiedad a vos y no a otro.' },
-          { titulo: 'Qué les decís y dónde', texto: 'Anuncios para propietarios y para compradores, no para curiosos.' },
-          { titulo: 'Una página que filtra', texto: 'Para que te escriban los que pueden vender o comprar de verdad.' },
-        ],
+        antes: ['Definimos a quién hablarle.', 'Definimos por qué te eligen a vos.', 'Definimos qué decirles y dónde.', 'Armamos una página que filtra curiosos.'],
         cambio: {
           hoy: ['Esperás un referido o un portal.', 'Perdés tiempo con curiosos.', 'Meses buenos y meses en cero.'],
           con: [

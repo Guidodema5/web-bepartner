@@ -57,12 +57,7 @@ export default function Empresas() {
           ],
         },
         diferencial: DIFERENCIAL,
-        sistema: [
-          { titulo: 'A quién le vendés', texto: 'Qué negocios que compran por mayor son un buen cliente para vos y dónde están.' },
-          { titulo: 'Por qué te eligen', texto: 'Por qué un comercio te tiene que comprar a vos y no a tu competencia.' },
-          { titulo: 'Qué les decís y dónde', texto: 'Anuncios que le hablan solo a ese cliente, no a particulares.' },
-          { titulo: 'Una página que filtra', texto: 'Para que te escriban negocios listos para comprar, no curiosos.' },
-        ],
+        antes: ['Definimos a qué negocios venderles.', 'Definimos por qué te eligen a vos.', 'Definimos qué decirles y dónde.', 'Armamos una página que filtra curiosos.'],
         cambio: {
           hoy: ['Le vendés a tu red de siempre.', 'Dependés de que tus vendedores salgan a buscar.', 'No sabés qué te trae ventas.'],
           con: ['Te compran negocios de todo el país.', 'Tus vendedores reciben interesados y se dedican a cerrar.', 'Sabés qué anuncio trae clientes.'],

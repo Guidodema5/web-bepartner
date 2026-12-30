@@ -90,17 +90,17 @@ export function NoEsParaVos({ items, pagina }: { items: string[]; pagina: string
 export function Historia() {
   return (
     <section id="historia" className="px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-      <motion.div {...aparecer} className="tarjeta mx-auto grid max-w-6xl items-stretch overflow-hidden lg:grid-cols-2">
-        <div className="relative aspect-[11/10] w-full lg:aspect-auto lg:h-full">
+      <motion.div {...aparecer} className="tarjeta mx-auto grid max-w-5xl items-center gap-8 p-7 sm:p-10 md:grid-cols-[300px_1fr] md:gap-12">
+        <div className="relative mx-auto aspect-[4/5] w-full max-w-[230px] overflow-hidden rounded-2xl md:max-w-none">
           <Image
             src="/images/guido-hablando.webp"
             alt="Guido, fundador de Bepartner, hablando en una charla sobre cómo conseguir clientes"
             fill
-            sizes="(min-width: 1024px) 576px, 100vw"
-            className="object-cover object-[80%_50%]"
+            sizes="300px"
+            className="object-cover object-[88%_50%]"
           />
         </div>
-        <div className="flex flex-col justify-center p-7 sm:p-10">
+        <div className="flex flex-col justify-center">
           <span className="section-label text-violeta-600">Quiénes somos</span>
           <h2 className="mt-3 font-display text-3xl font-semibold leading-tight tracking-tight text-text-heading sm:text-4xl">
             No somos una agencia más

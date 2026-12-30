@@ -2,7 +2,7 @@
 
 import { Cabecera, Pie, WhatsAppFlotante } from './Bloques'
 import { Portada } from './Secciones'
-import { AppBepartner, CostoDeSeguirIgual, QueCambia, Sistema, type Cambio, type Costo, type Paso } from './Sistema'
+import { AppBepartner, CostoDeSeguirIgual, QueCambia, Sistema, type Cambio, type Costo } from './Sistema'
 import { Diferencial, Historia, NoEsParaVos, Situacion, type DatosSituacion } from './Comunes'
 import Casos from './Casos'
 import Formulario from './Formulario'
@@ -22,7 +22,7 @@ export type Ruta = {
   situaciones: DatosSituacion[]
   costo: Costo
   diferencial: string[]
-  sistema: Paso[]
+  antes: string[]
   cambio: Cambio
   noEsParaVos: string[]
   tipo: string
@@ -41,7 +41,7 @@ export default function PaginaRuta({ r }: { r: Ruta }) {
         </Situacion>
         <Diferencial items={r.diferencial} />
         <Casos pagina={r.pagina} />
-        <Sistema pasos={r.sistema} />
+        <Sistema antes={r.antes} />
         <QueCambia cambio={r.cambio} />
         <AppBepartner pagina={r.pagina} />
         <Historia />

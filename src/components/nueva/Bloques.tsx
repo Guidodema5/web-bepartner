@@ -91,7 +91,7 @@ export function Seccion({
         <motion.div {...aparecer} className="mx-auto mb-10 max-w-3xl text-center">
           {etiqueta && <span className={oscura ? 'section-label-noche' : 'section-label text-violeta-600'}>{etiqueta}</span>}
           <h2
-            className={`[text-wrap:balance] mt-3 font-display text-3xl font-semibold tracking-tight sm:text-4xl lg:text-[44px] lg:leading-[1.1] ${
+            className={`[text-wrap:balance] [text-wrap:balance] mt-3 font-display text-3xl font-semibold tracking-tight sm:text-4xl lg:text-[44px] lg:leading-[1.1] ${
               oscura ? 'text-noche-texto' : 'text-text-heading'
             }`}
           >
