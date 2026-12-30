@@ -27,7 +27,7 @@ export default function Empresas() {
           </>
         ),
         bajada: 'Sin depender de los métodos tradicionales: tus vendedores, los referidos y tu red de contactos de siempre.',
-        fotoSinMarca: true,
+        fotoGrande: true,
         etiquetaIdentificacion: '¿Te pasa esto?',
         tituloIdentificacion: 'Vendés bien, pero siempre a los mismos',
         identificacion: [
