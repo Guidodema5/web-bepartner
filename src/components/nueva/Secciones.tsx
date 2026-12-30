@@ -23,12 +23,15 @@ export function Portada({
   bajada,
   pagina,
   video,
+  fotoSinMarca,
 }: {
   aQuien: string
   titulo: React.ReactNode
   bajada: string
   pagina: string
   video?: string
+  /** La foto entera de Guido exponiendo, sin el texto ni el logo de Coldwell Banker abajo (Guido, 30/12/2026). */
+  fotoSinMarca?: boolean
 }) {
   return (
     <section className="relative overflow-hidden bg-noche-fondo px-4 pb-16 pt-32 sm:px-6 lg:px-8 lg:pb-24 lg:pt-40">
@@ -87,29 +90,44 @@ export function Portada({
           </motion.div>
         </div>
 
-        {/* La charla para Coldwell Banker, chica, como una pegatina */}
+        {/* La foto de la charla, chica, como una pegatina */}
         <motion.figure
           initial={{ opacity: 0, y: 20, rotate: 0 }}
           animate={{ opacity: 1, y: 0, rotate: 3 }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.3 }}
           className="mx-auto w-full max-w-[280px] rounded-2xl bg-white p-3 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.6)] lg:max-w-none"
         >
-          <div className="relative aspect-[4/3] overflow-hidden rounded-xl">
-            <Image
-              src="/images/guido-coldwell-banker.webp"
-              alt="Guido Demaria, fundador de Bepartner, dando una charla al equipo de Coldwell Banker Wings"
-              fill
-              priority
-              sizes="320px"
-              className="object-cover object-[75%_35%]"
-            />
-          </div>
-          <figcaption className="px-2 pb-2 pt-4">
-            <p className="text-sm text-text-secondary">Charla para el equipo de</p>
-            <span className="relative mt-2 block h-6 w-44">
-              <Image src="/images/logo-coldwell-banker.svg" alt="Coldwell Banker" fill sizes="176px" className="object-contain object-left brightness-0" />
-            </span>
-          </figcaption>
+          {fotoSinMarca ? (
+            <div className="relative aspect-square overflow-hidden rounded-xl">
+              <Image
+                src="/images/guido-coldwell-banker.webp"
+                alt="Guido Demaria, fundador de Bepartner, exponiendo ante un equipo comercial"
+                fill
+                priority
+                sizes="320px"
+                className="object-cover"
+              />
+            </div>
+          ) : (
+            <>
+              <div className="relative aspect-[4/3] overflow-hidden rounded-xl">
+                <Image
+                  src="/images/guido-coldwell-banker.webp"
+                  alt="Guido Demaria, fundador de Bepartner, dando una charla al equipo de Coldwell Banker Wings"
+                  fill
+                  priority
+                  sizes="320px"
+                  className="object-cover object-[75%_35%]"
+                />
+              </div>
+              <figcaption className="px-2 pb-2 pt-4">
+                <p className="text-sm text-text-secondary">Charla para el equipo de</p>
+                <span className="relative mt-2 block h-6 w-44">
+                  <Image src="/images/logo-coldwell-banker.svg" alt="Coldwell Banker" fill sizes="176px" className="object-contain object-left brightness-0" />
+                </span>
+              </figcaption>
+            </>
+          )}
         </motion.figure>
       </div>
     </section>

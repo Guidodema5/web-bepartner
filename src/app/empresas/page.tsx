@@ -23,10 +23,11 @@ export default function Empresas() {
         aQuien: 'Para mayoristas, distribuidores y fábricas',
         titulo: (
           <>
-            Vendé en todo el país <Resaltado>sin depender de tus vendedores ni de tu red de siempre</Resaltado>
+            Conseguí clientes de todo el país <Resaltado>con publicidad digital</Resaltado>
           </>
         ),
-        bajada: 'Con publicidad digital que te trae negocios que compran, no curiosos.',
+        bajada: 'Sin depender de los métodos tradicionales: tus vendedores, los referidos y tu red de contactos de siempre.',
+        fotoSinMarca: true,
         etiquetaIdentificacion: '¿Te pasa esto?',
         tituloIdentificacion: 'Vendés bien, pero siempre a los mismos',
         identificacion: [
