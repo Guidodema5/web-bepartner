@@ -72,7 +72,7 @@ export default function Inmobiliarias() {
             'Sabés de dónde sale tu próxima operación.',
           ],
         },
-        noEsParaVos: ['Todavía no cerraste ninguna operación.', 'No tenés quién atienda las consultas.', 'No vas a invertir en publicidad.', 'Buscás magia sin proceso.'],
+        noTrabajamos: 'agentes e inmobiliarias chicas',
         tipo: TIPO_INMOBILIARIO,
         preguntas: PREGUNTAS_INMOBILIARIO,
       }}

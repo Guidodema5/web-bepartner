@@ -1,9 +1,10 @@
 'use client'
 
-import { Cabecera, Pie, WhatsAppFlotante } from './Bloques'
+import { Cierre, Cabecera, Pie } from './Bloques'
+import WhatsAppFlotante from './WhatsAppFlotante'
 import { Portada } from './Secciones'
 import { AppBepartner, CostoDeSeguirIgual, QueCambia, Sistema, type Cambio, type Costo } from './Sistema'
-import { Diferencial, Historia, NoEsParaVos, Situacion, type DatosSituacion } from './Comunes'
+import { Diferencial, Historia, NoTrabajamos, Situacion, type DatosSituacion } from './Comunes'
 import Casos from './Casos'
 import Formulario from './Formulario'
 import Preguntas from './Preguntas'
@@ -24,7 +25,8 @@ export type Ruta = {
   diferencial: string[]
   antes: string[]
   cambio: Cambio
-  noEsParaVos: string[]
+  /** Con quién no trabajamos: "empresas chicas", por ejemplo. */
+  noTrabajamos: string
   tipo: string
   preguntas: Pregunta[]
   video?: string
@@ -38,6 +40,7 @@ export default function PaginaRuta({ r }: { r: Ruta }) {
         <Portada aQuien={r.aQuien} titulo={r.titulo} bajada={r.bajada} pagina={r.pagina} video={r.video} charla={r.charla} />
         <Situacion situaciones={r.situaciones}>
           <CostoDeSeguirIgual costo={r.costo} />
+          <Cierre ubicacion="Lo que te cuesta" pagina={r.pagina} />
         </Situacion>
         <Diferencial items={r.diferencial} />
         <Casos pagina={r.pagina} />
@@ -45,7 +48,7 @@ export default function PaginaRuta({ r }: { r: Ruta }) {
         <QueCambia cambio={r.cambio} />
         <AppBepartner pagina={r.pagina} />
         <Historia />
-        <NoEsParaVos items={r.noEsParaVos} pagina={r.pagina} />
+        <NoTrabajamos con={r.noTrabajamos} />
         <Formulario pagina={r.pagina} tipo={r.tipo} />
         <Preguntas preguntas={r.preguntas} pagina={r.pagina} />
       </main>

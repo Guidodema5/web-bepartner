@@ -91,7 +91,7 @@ export function Seccion({
         <motion.div {...aparecer} className="mx-auto mb-10 max-w-3xl text-center">
           {etiqueta && <span className={oscura ? 'section-label-noche' : 'section-label text-violeta-600'}>{etiqueta}</span>}
           <h2
-            className={`[text-wrap:balance] [text-wrap:balance] mt-3 font-display text-3xl font-semibold tracking-tight sm:text-4xl lg:text-[44px] lg:leading-[1.1] ${
+            className={`[text-wrap:balance] mt-3 font-display text-3xl font-semibold tracking-tight sm:text-4xl lg:text-[44px] lg:leading-[1.1] ${
               oscura ? 'text-noche-texto' : 'text-text-heading'
             }`}
           >
@@ -142,12 +142,4 @@ export function Pie() {
       <Legales className="mx-auto mt-4 max-w-6xl text-center text-text-secondary sm:text-left" />
     </footer>
   )
-}
-
-/**
- * Sin WhatsApp flotante desde el 22/12/2026 (pedido del closer): todos pasan por el formulario y la agenda. Se deja el
- * componente vacío para que las páginas que lo usan no cambien.
- */
-export function WhatsAppFlotante(_: { pagina: string }) {
-  return null
 }

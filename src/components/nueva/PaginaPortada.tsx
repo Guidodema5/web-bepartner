@@ -2,9 +2,10 @@
 
 import { motion } from 'framer-motion'
 import { ArrowRight, Factory, Home } from 'lucide-react'
-import { aparecer, Cabecera, Cierre, Pie, Resaltado, Seccion, WhatsAppFlotante } from './Bloques'
+import { aparecer, Cabecera, Cierre, Pie, Resaltado, Seccion } from './Bloques'
+import WhatsAppFlotante from './WhatsAppFlotante'
 import { Portada } from './Secciones'
-import { Diferencial, Historia, NoEsParaVos, Situacion, type DatosSituacion } from './Comunes'
+import { Diferencial, Historia, NoTrabajamos, Situacion, type DatosSituacion } from './Comunes'
 import { AppBepartner, QueCambia, Sistema } from './Sistema'
 import Casos from './Casos'
 import Formulario from './Formulario'
@@ -15,7 +16,7 @@ import { medir } from '../Llamado'
 const PAGINA = 'Portada'
 
 // Portada con la oferta madre (Guido, 17/12/2026), la principal de bepartner.lat. Botones en una sección sí y otra
-// no: portada, situación, casos, App y no es para vos; al final, el formulario.
+// no: portada, situación, casos y App; al final, el formulario.
 // La sección de tipo de negocio reparte a cada uno a su página.
 
 const tipos = [
@@ -59,8 +60,6 @@ const cambio = {
   hoy: ['Le vendés siempre a la misma red.', 'Perdés tiempo con curiosos que preguntan y desaparecen.', 'No sabés qué te trae ventas.'],
   con: ['Te compran clientes nuevos que hoy no te conocen.', 'Tu equipo habla con gente que puede comprar.', 'Sabés qué anuncio te trae clientes.'],
 }
-
-const noEsParaVos = ['Todavía no vendés.', 'No tenés quién atienda las consultas.', 'No vas a invertir en publicidad.', 'Buscás magia sin proceso.']
 
 export default function PaginaPortada() {
   return (
@@ -120,7 +119,7 @@ export default function PaginaPortada() {
 
         <Historia />
 
-        <NoEsParaVos items={noEsParaVos} pagina={PAGINA} />
+        <NoTrabajamos con="empresas chicas" />
 
         <Formulario pagina={PAGINA} />
 

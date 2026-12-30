@@ -3,7 +3,7 @@
 import { motion } from 'framer-motion'
 import Image from 'next/image'
 import { CalendarX2, Clock, Hourglass, MapPin, MessageCircleQuestion, Search, UserMinus, UserX, Users, Wallet } from 'lucide-react'
-import { aparecer, Cierre, Seccion } from './Bloques'
+import { aparecer, Seccion } from './Bloques'
 import { Tarjetas } from './Secciones'
 
 // Secciones que van en las 3 páginas con el texto adaptado a cada negocio (Guido, 30/12/2026).
@@ -29,10 +29,16 @@ export function Situacion({ situaciones, children }: { situaciones: DatosSituaci
     <Seccion id="situacion" etiqueta="Tu situación" titulo="Seguramente estás en una de estas dos">
       <div className="grid gap-5 md:grid-cols-2">
         {situaciones.map((s, i) => (
-          <motion.div key={s.titulo} {...aparecer} className="tarjeta p-7 sm:p-8">
+          // Las dos tarjetas comparten filas: así cada ítem queda a la altura del de al lado (Guido, 30/12/2026).
+          <motion.div
+            key={s.titulo}
+            {...aparecer}
+            style={{ gridRow: `span ${s.puntos.length + 2}` }}
+            className="tarjeta grid gap-y-3 p-7 [grid-template-rows:subgrid] sm:p-8"
+          >
             <span className="section-label text-violeta-600">Situación {i + 1}</span>
-            <h3 className="mt-3 font-display text-2xl font-semibold tracking-tight text-text-heading">{s.titulo}</h3>
-            <ul className="mt-6 space-y-3">
+            <h3 className="mb-3 font-display text-2xl font-semibold tracking-tight text-text-heading">{s.titulo}</h3>
+            <ul className="contents">
               {s.puntos.map((p, n) => {
                 const Icono = ICONOS[p.icono]
                 return (
@@ -77,12 +83,15 @@ export function Diferencial({ items }: { items: string[] }) {
   )
 }
 
-export function NoEsParaVos({ items, pagina }: { items: string[]; pagina: string }) {
+/** Con quién no trabajamos, en un solo párrafo antes del formulario (Guido, 30/12/2026). */
+export function NoTrabajamos({ con }: { con: string }) {
   return (
-    <Seccion id="no-es-para-vos" etiqueta="Antes de escribirnos" titulo="Esto no es para vos si…" ancho="max-w-4xl">
-      <Tarjetas items={items} icono="x" />
-      <Cierre ubicacion="No es para vos" pagina={pagina} />
-    </Seccion>
+    <section id="no-trabajamos" className="px-4 pb-16 sm:px-6 lg:px-8 lg:pb-24">
+      <motion.p {...aparecer} className="mx-auto max-w-3xl text-center text-lg leading-relaxed text-text-secondary [text-wrap:balance] sm:text-xl">
+        <strong className="font-semibold text-text-heading">Con quién no trabajamos:</strong> {con} que todavía no venden o que están recién
+        arrancando.
+      </motion.p>
+    </section>
   )
 }
 
@@ -90,14 +99,14 @@ export function NoEsParaVos({ items, pagina }: { items: string[]; pagina: string
 export function Historia() {
   return (
     <section id="historia" className="px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-      <motion.div {...aparecer} className="tarjeta mx-auto grid max-w-5xl items-center gap-8 p-7 sm:p-10 md:grid-cols-[300px_1fr] md:gap-12">
-        <div className="relative mx-auto aspect-[4/5] w-full max-w-[230px] overflow-hidden rounded-2xl md:max-w-none">
+      <motion.div {...aparecer} className="tarjeta mx-auto grid max-w-5xl items-center gap-8 p-7 sm:p-10 md:grid-cols-[340px_1fr] md:gap-12">
+        <div className="relative mx-auto aspect-square w-full max-w-[320px] overflow-hidden rounded-2xl md:max-w-none">
           <Image
             src="/images/guido-hablando.webp"
             alt="Guido, fundador de Bepartner, hablando en una charla sobre cómo conseguir clientes"
             fill
-            sizes="300px"
-            className="object-cover object-[88%_50%]"
+            sizes="340px"
+            className="object-cover object-left"
           />
         </div>
         <div className="flex flex-col justify-center">

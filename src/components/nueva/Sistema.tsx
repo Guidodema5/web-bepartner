@@ -51,7 +51,7 @@ export function Sistema({ antes }: { antes: string[] }) {
       id="sistema"
       ancho="max-w-6xl"
       etiqueta="Nuestro sistema"
-      titulo="No hacemos solo publicidad. Trabajamos antes, durante y después."
+      titulo="No hacemos solo publicidad"
     >
       <div className="grid gap-5 lg:grid-cols-3">
         {etapas.map((e, n) => (

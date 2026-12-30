@@ -62,7 +62,7 @@ export default function Empresas() {
           hoy: ['Le vendés a tu red de siempre.', 'Dependés de que tus vendedores salgan a buscar.', 'No sabés qué te trae ventas.'],
           con: ['Te compran negocios de todo el país.', 'Tus vendedores reciben interesados y se dedican a cerrar.', 'Sabés qué anuncio trae clientes.'],
         },
-        noEsParaVos: ['Todavía no vendés.', 'No tenés quién atienda las consultas.', 'No vas a invertir en publicidad.', 'Buscás magia sin proceso.'],
+        noTrabajamos: 'empresas chicas',
         tipo: TIPO_EMPRESA,
         preguntas: PREGUNTAS_EMPRESAS,
       }}
